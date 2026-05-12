@@ -1,0 +1,395 @@
+/* ============== Design System ============== */
+:root {
+  --brand-bg: #2c3e50;
+  --brand-fg: #e3f2ff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --surface: #ffffff;
+  --card: #f8fafc;
+  --accent: #ff6b35;
+  --accent-2: #0ea5e9;
+
+  --radius: 16px;
+  --shadow: 0 10px 24px rgba(0,0,0,.08);
+
+  --spacing-xs: .375rem;
+  --spacing-sm: .625rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2.25rem;
+  --spacing-2xl: 3.5rem;
+}
+
+/* ============== Reset Minimal ============== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============== Base Typographie ============== */
+body {
+  font-family: "Work Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/* ============== Header ============== */
+.main-header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) 0;
+}
+
+.logo {
+  height: 64px;
+  width: auto;
+}
+
+.header-text h1 {
+  font-family: "Rajdhani", sans-serif;
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem);
+  font-weight: 700;
+  margin: .1rem 0 .25rem;
+  color: var(--brand-bg);
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ============== Hero Section ============== */
+.hero {
+  background: linear-gradient(135deg, #f6f9fc 0%, #eef5fb 100%);
+  padding: var(--spacing-xl) 0;
+  border-bottom: 1px solid #e0ebf5;
+}
+
+.hero-title {
+  margin: 0 0 .5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--brand-bg);
+}
+
+.hero-description {
+  color: var(--muted);
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* ============== Cards System ============== */
+.level-cards {
+  display: grid;
+  gap: var(--spacing-xl);
+  grid-template-columns: 1fr;
+  padding: var(--spacing-xl) 0;
+}
+
+@media (min-width: 860px) {
+  .level-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.level-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.level-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.12);
+  border-color: rgba(0,0,0,0.08);
+}
+
+.card-header {
+  padding: var(--spacing-lg) var(--spacing-lg) 0;
+}
+
+.level-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #b91c1c;
+  font-weight: 700;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  letter-spacing: 0.5px;
+}
+
+.card-title {
+  margin: .75rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-body {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.card-description {
+  color: var(--muted);
+  margin: var(--spacing-md) 0;
+  line-height: 1.6;
+}
+
+/* ============== Subject Links ============== */
+.subjects {
+  display: grid;
+  gap: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+}
+
+.subject-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #e5e7eb;
+  transition: all .2s ease;
+  font-weight: 500;
+}
+
+.subject-link:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.subject-icon {
+  font-size: 1.25rem;
+}
+
+.subject-name {
+  flex: 1;
+  margin-left: var(--spacing-md);
+}
+
+.arrow {
+  opacity: .5;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.subject-link:hover .arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ============== Info Badges ============== */
+.card-footer {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid #f1f5f9;
+}
+
+.info-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #0c4a6e;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  margin-right: .5rem;
+  margin-bottom: .5rem;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+}
+
+/* ============== FOOTER ÉLÉGANT ============== */
+.main-footer {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ecf0f1;
+  margin-top: var(--spacing-2xl);
+  padding: var(--spacing-2xl) var(--spacing-md);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.main-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff6b35 0%, #0ea5e9 50%, #ff6b35 100%);
+}
+
+.footer-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-main {
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid rgba(236, 240, 241, 0.15);
+}
+
+.footer-copyright {
+  font-size: 1.05rem;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.footer-copyright strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-editor {
+  font-size: 0.95rem;
+  color: #bdc3c7;
+  margin-top: var(--spacing-sm);
+}
+
+.footer-editor strong {
+  color: var(--brand-fg);
+  font-weight: 600;
+}
+
+.footer-secondary {
+  padding-top: var(--spacing-md);
+}
+
+.footer-institution {
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.6;
+  color: #bdc3c7;
+}
+
+.footer-institution strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.footer-program {
+  font-size: 0.85rem;
+  color: #95a5a6;
+  font-style: italic;
+  margin-top: var(--spacing-sm);
+  letter-spacing: 0.5px;
+}
+
+/* Liens du footer */
+.main-footer a,
+.main-footer a:link,
+.main-footer a:visited {
+  color: var(--brand-fg);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: all .25s ease;
+  font-weight: 600;
+  padding-bottom: 2px;
+}
+
+.main-footer a:hover,
+.main-footer a:focus {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+  text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* ============== Responsive Footer ============== */
+@media (max-width: 768px) {
+  .main-footer {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+  
+  .footer-main,
+  .footer-secondary {
+    padding: var(--spacing-md) 0;
+  }
+  
+  .footer-copyright,
+  .footer-editor,
+  .footer-institution {
+    font-size: 0.9rem;
+  }
+  
+  .footer-program {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-copyright,
+  .footer-editor,
+  .footer-institution,
+  .footer-program {
+    font-size: 0.85rem;
+  }
+}
+
+/* ================================
+   ✅ AJOUT MINIMAL : BOUTONS PÉRIODES
+   (rien d'autre n'est modifié)
+   ================================ */
+.period-actions{
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.period-actions a,
+.btn{
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.btn:hover{ transform: translateY(-2px); filter: brightness(1.08); }
+
+.btn-primary{ background: #2c3e50; }
+.btn-secondary{ background: #7f8c8d; }
+.btn-accent{ background: #0ea5e9; }
+
+/* Sécurité : les boutons passent devant tout élément flottant (ex. footer injecté) */
+.period-actions a{ position: relative; z-index: 10; }

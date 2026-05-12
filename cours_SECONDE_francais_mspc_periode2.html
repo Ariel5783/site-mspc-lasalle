@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livret de Cours - Période 2 - Compte-rendu d'intervention</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f093fb;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #f093fb;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #f5576c;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .meta-info {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe0e6 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .meta-info p {
+            margin: 5px 0;
+            font-weight: 500;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #f093fb;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #f093fb;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #f5576c;
+            font-size: 1.4em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .objectifs {
+            background: #fff3f3;
+            border-left: 5px solid #f5576c;
+        }
+        
+        .activites {
+            background: #fff9e6;
+            border-left: 5px solid #ffb347;
+        }
+        
+        .exemple {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #f093fb;
+        }
+        
+        .exemple h4 {
+            color: #f093fb;
+            margin-bottom: 10px;
+        }
+        
+        .bon-exemple {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .bon-exemple h4 {
+            color: #28a745;
+        }
+        
+        .mauvais-exemple {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        
+        .mauvais-exemple h4 {
+            color: #dc3545;
+        }
+        
+        .structure-cr {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .etape-cr {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe0e6 100%);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #f093fb;
+        }
+        
+        .etape-numero {
+            display: inline-block;
+            background: #f093fb;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .temps-verbaux {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .temps-item {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 3px solid #f5576c;
+        }
+        
+        .temps-item strong {
+            color: #f093fb;
+        }
+        
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .production {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .production h2 {
+            color: white;
+        }
+        
+        .astuce {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .astuce strong {
+            color: #0c5460;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        .tableau-connecteurs {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tableau-connecteurs th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .tableau-connecteurs td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tableau-connecteurs tr:nth-child(even) {
+            background: #fff0f3;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas">
+            </div>
+            <h1>Livret de cours – Période 2</h1>
+            <p class="subtitle">Co-intervention : Français / MSPC</p>
+        </div>
+        
+        <div class="meta-info">
+            <p><strong>Classe :</strong> Seconde MSPC (Maintenance des Systèmes de Production Connectés)</p>
+            <p><strong>Période :</strong> Novembre – Décembre</p>
+            <p><strong>Thème :</strong> Rédiger un compte-rendu d'intervention</p>
+        </div>
+        
+        <div class="section objectifs">
+            <h2><span class="emoji">🎯</span> Compétences visées</h2>
+            <ul>
+                <li>Structurer un texte court et informatif</li>
+                <li>Employer un lexique précis et adapté au domaine technique</li>
+                <li>Respecter les temps verbaux (passé composé / imparfait / présent)</li>
+                <li>Rédiger un compte-rendu professionnel exploitable</li>
+            </ul>
+        </div>
+        
+        <div class="section activites">
+            <h2><span class="emoji">🔧</span> Activités proposées</h2>
+            <ul>
+                <li>Étude de comptes-rendus d'intervention réels ou fictifs</li>
+                <li>Exercices de transformation : passage de l'oral vers l'écrit</li>
+                <li>Prise de notes structurée lors d'interventions simulées</li>
+                <li>Dictée à l'adulte pour apprendre la formulation professionnelle</li>
+                <li>Apprentissage de la structure : contexte → action → résultat → suites</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">📋</span> Qu'est-ce qu'un compte-rendu d'intervention ?</h2>
+            <p>Le compte-rendu (CR) d'intervention est un <strong>document professionnel écrit</strong> qui permet de :</p>
+            <ul>
+                <li>Garder une <strong>trace</strong> de l'intervention effectuée</li>
+                <li>Assurer la <strong>traçabilité</strong> des opérations de maintenance</li>
+                <li>Permettre le <strong>suivi</strong> de l'historique de l'équipement</li>
+                <li><strong>Communiquer</strong> avec l'équipe et la hiérarchie</li>
+                <li>Faciliter le <strong>diagnostic</strong> en cas de nouvelle panne</li>
+            </ul>
+            
+            <div class="astuce">
+                <p><strong>💡 Astuce :</strong> Un bon compte-rendu doit pouvoir être lu et compris par un technicien qui n'était pas présent lors de l'intervention.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">📝</span> Structure d'un compte-rendu d'intervention</h2>
+            
+            <div class="structure-cr">
+                <div class="etape-cr">
+                    <span class="etape-numero">1</span>
+                    <strong>CONTEXTE</strong>
+                    <p style="margin: 10px 0 0 45px;">Qui ? Quoi ? Quand ? Où ? Pourquoi ?</p>
+                    <p style="margin: 5px 0 0 45px; font-style: italic; color: #666;">
+                        "Le 15 novembre 2025, intervention sur le compresseur de l'atelier principal suite à un signalement de bruit anormal."
+                    </p>
+                </div>
+                
+                <div class="etape-cr">
+                    <span class="etape-numero">2</span>
+                    <strong>ACTIONS RÉALISÉES</strong>
+                    <p style="margin: 10px 0 0 45px;">Qu'avez-vous fait ? Dans quel ordre ?</p>
+                    <p style="margin: 5px 0 0 45px; font-style: italic; color: #666;">
+                        "J'ai mis le compresseur hors tension, puis j'ai vérifié le niveau d'huile et l'état du filtre à air."
+                    </p>
+                </div>
+                
+                <div class="etape-cr">
+                    <span class="etape-numero">3</span>
+                    <strong>RÉSULTATS / OBSERVATIONS</strong>
+                    <p style="margin: 10px 0 0 45px;">Qu'avez-vous constaté ? Quel était le problème ?</p>
+                    <p style="margin: 5px 0 0 45px; font-style: italic; color: #666;">
+                        "Le filtre à air était encrassé. Après son remplacement, le bruit a disparu."
+                    </p>
+                </div>
+                
+                <div class="etape-cr">
+                    <span class="etape-numero">4</span>
+                    <strong>SUITES À DONNER</strong>
+                    <p style="margin: 10px 0 0 45px;">Que faut-il faire ensuite ? Recommandations ?</p>
+                    <p style="margin: 5px 0 0 45px; font-style: italic; color: #666;">
+                        "Prévoir un remplacement du filtre tous les 3 mois. Prochaine vérification en février 2026."
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">⏰</span> Les temps verbaux à utiliser</h2>
+            
+            <div class="temps-verbaux">
+                <div class="temps-item">
+                    <strong>PASSÉ COMPOSÉ</strong> → Actions ponctuelles terminées
+                    <p style="margin: 8px 0 0 0; color: #555;">
+                        ✅ "J'ai remplacé le filtre." / "J'ai vérifié les connexions."
+                    </p>
+                </div>
+                
+                <div class="temps-item">
+                    <strong>IMPARFAIT</strong> → Descriptions, états, situations
+                    <p style="margin: 8px 0 0 0; color: #555;">
+                        ✅ "Le compresseur faisait un bruit anormal." / "Le niveau d'huile était bas."
+                    </p>
+                </div>
+                
+                <div class="temps-item">
+                    <strong>PRÉSENT</strong> → Constatations actuelles, recommandations
+                    <p style="margin: 8px 0 0 0; color: #555;">
+                        ✅ "Le compresseur fonctionne normalement." / "Il est nécessaire de surveiller..."
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔗</span> Les connecteurs logiques utiles</h2>
+            
+            <table class="tableau-connecteurs">
+                <thead>
+                    <tr>
+                        <th>Fonction</th>
+                        <th>Connecteurs</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ordre chronologique</strong></td>
+                        <td>D'abord, ensuite, puis, enfin</td>
+                        <td>"D'abord, j'ai coupé l'alimentation."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cause</strong></td>
+                        <td>Car, parce que, en raison de</td>
+                        <td>"Le moteur s'est arrêté car le fusible avait grillé."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conséquence</strong></td>
+                        <td>Donc, par conséquent, ainsi</td>
+                        <td>"Le filtre était bouché, donc je l'ai remplacé."</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Addition</strong></td>
+                        <td>De plus, également, aussi</td>
+                        <td>"J'ai vérifié la pression. De plus, j'ai purgé le réservoir."</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">✅</span> Exemples : Bon vs Mauvais CR</h2>
+            
+            <div class="exemple mauvais-exemple">
+                <h4>❌ Mauvais exemple (imprécis, incomplet)</h4>
+                <p style="margin-top: 10px; font-style: italic;">
+                    "J'ai réparé le compresseur qui était en panne. Ça marche maintenant."
+                </p>
+                <p style="margin-top: 10px; color: #721c24;">
+                    <strong>Problèmes :</strong> Pas de date, pas de détails, pas de cause identifiée, pas de suites.
+                </p>
+            </div>
+            
+            <div class="exemple bon-exemple">
+                <h4>✅ Bon exemple (précis, complet, professionnel)</h4>
+                <p style="margin-top: 10px; font-style: italic;">
+                    "Le 18 novembre 2025, intervention sur le compresseur ABAC de l'atelier suite à un arrêt intempestif. 
+                    Après vérification, j'ai constaté que le pressostat était défaillant. J'ai remplacé le pressostat 
+                    (réf. PST-200) et testé le fonctionnement. Le compresseur redémarre normalement à 6 bar et s'arrête à 8 bar. 
+                    Prochaine vérification prévue dans 1 mois."
+                </p>
+                <p style="margin-top: 10px; color: #155724;">
+                    <strong>Qualités :</strong> Date précise, contexte clair, actions détaillées, pièce référencée, résultat vérifié, suivi programmé.
+                </p>
+            </div>
+        </div>
+        
+        <div class="production">
+            <h2><span class="emoji">🛠️</span> Production finale</h2>
+            <p style="margin-top: 15px; line-height: 1.8;">
+                Chaque élève doit rédiger un <strong>compte-rendu d'intervention</strong> à partir d'un scénario donné 
+                (panne simple). Le CR sera évalué selon une grille d'auto-évaluation comprenant :
+            </p>
+            <ul style="margin-top: 15px; color: white;">
+                <li>Présence des 4 parties (contexte, actions, résultats, suites)</li>
+                <li>Utilisation correcte des temps verbaux</li>
+                <li>Précision du vocabulaire technique</li>
+                <li>Clarté et lisibilité du document</li>
+                <li>Respect des conventions professionnelles</li>
+            </ul>
+        </div>
+        
+        <div class="astuce">
+            <p><strong>📌 Conseil final :</strong> Un compte-rendu professionnel est factuel, précis et exploitable. 
+            Évitez les jugements personnels et concentrez-vous sur les faits observables et les actions réalisées.</p>
+        </div>
+    
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #ddd;">
+            <a href="seconde-francais.html" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); color: white; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s; box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);">
+                ← Retour au programme Français/MSPC
+            </a>
+        </div>
+    </div>
+</body>
+</html>

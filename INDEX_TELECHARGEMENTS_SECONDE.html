@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téléchargements - Seconde MSPC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .info {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .file-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .file-card.maths {
+            border-left-color: #764ba2;
+        }
+        
+        .file-card.francais {
+            border-left-color: #11998e;
+        }
+        
+        .file-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .file-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        
+        .file-size {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .file-description {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .badge-maths {
+            background: #e8e3ff;
+            color: #764ba2;
+        }
+        
+        .badge-francais {
+            background: #d4f4f1;
+            color: #11998e;
+        }
+        
+        .badge-doc {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .summary-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3f7c3 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 6px solid #28a745;
+        }
+        
+        .summary-box h3 {
+            color: #155724;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #28a745;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #155724;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .file-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📥 Centre de Téléchargements</h1>
+            <p class="subtitle">Seconde MSPC - Co-interventions</p>
+            <p class="info">La Salle Saint-Nicolas • Année 2025-2026</p>
+        </div>
+        
+        <div class="summary-box">
+            <h3>✅ Récapitulatif</h3>
+            <div class="summary-stats">
+                <div class="stat">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Cours HTML</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Matières</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Documents d'aide</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Fichiers total</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION MATHS -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>📐</span> Co-intervention Maths / MSPC
+            </h2>
+            
+            <div class="file-grid">
+                <div class="file-card maths">
+                    <span class="badge badge-maths">Période 4 • Mars-Avril</span>
+                    <div class="file-icon">🔥</div>
+                    <div class="file-name">cours_SECONDE_maths_mspc_fonctions_four_industriel.html</div>
+                    <div class="file-size">📊 Taille : 15 Ko</div>
+                    <div class="file-description">
+                        Cours complet sur les fonctions avec application industrielle (température d'un four). 
+                        Contient : relevés, courbes, modélisation, analyse professionnelle.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION FRANÇAIS -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>✍️</span> Co-intervention Français / MSPC
+            </h2>
+            
+            <div class="file-grid">
+                <div class="file-card francais">
+                    <span class="badge badge-francais">Période 1 • Sept-Oct</span>
+                    <div class="file-icon">📘</div>
+                    <div class="file-name">cours_SECONDE_francais_mspc_periode1.html</div>
+                    <div class="file-size">📊 Taille : 8,4 Ko</div>
+                    <div class="file-description">
+                        Livret de cours complet - 4 séances progressives sur la lecture de documents techniques 
+                        et la création d'une affiche de sécurité.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+                
+                <div class="file-card francais">
+                    <span class="badge badge-francais">Support Pédagogique</span>
+                    <div class="file-icon">📖</div>
+                    <div class="file-name">scenario_technique_compresseur_SECONDE.html</div>
+                    <div class="file-size">📊 Taille : 14 Ko</div>
+                    <div class="file-description">
+                        Scénario pédagogique fictif - Mise en situation professionnelle dans l'entreprise TechPro Industries. 
+                        Mission : maintenance d'un compresseur.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+                
+                <div class="file-card francais">
+                    <span class="badge badge-francais">Support Élève</span>
+                    <div class="file-icon">📝</div>
+                    <div class="file-name">fiche_maintenance_compresseur_eleve_SECONDE.html</div>
+                    <div class="file-size">📊 Taille : 12 Ko</div>
+                    <div class="file-description">
+                        Fiche de maintenance vierge à remplir par les élèves. 
+                        Contient : contexte, contrôles, actions, conclusion.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+                
+                <div class="file-card francais">
+                    <span class="badge badge-francais">Corrigé Enseignant</span>
+                    <div class="file-icon">✔️</div>
+                    <div class="file-name">fiche_maintenance_compresseur_CORRIGE_SECONDE.html</div>
+                    <div class="file-size">📊 Taille : 15 Ko</div>
+                    <div class="file-description">
+                        Exemple de fiche correctement remplie avec observations détaillées, 
+                        actions précises et notes pédagogiques pour l'enseignant.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECTION DOCUMENTS D'ORGANISATION -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>📚</span> Documents d'organisation
+            </h2>
+            
+            <div class="file-grid">
+                <div class="file-card">
+                    <span class="badge badge-doc">Documentation</span>
+                    <div class="file-icon">📄</div>
+                    <div class="file-name">ORGANISATION_SECONDE_MSPC_COMPLETE.md</div>
+                    <div class="file-size">📊 Taille : 6,3 Ko</div>
+                    <div class="file-description">
+                        Document Markdown récapitulatif complet : organisation, calendrier, 
+                        structure recommandée, prochaines étapes.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+                
+                <div class="file-card">
+                    <span class="badge badge-doc">Visualisation</span>
+                    <div class="file-icon">📊</div>
+                    <div class="file-name">TABLEAU_ORGANISATION_SECONDE_MSPC.html</div>
+                    <div class="file-size">📊 Taille : 17 Ko</div>
+                    <div class="file-description">
+                        Tableau HTML interactif avec vue d'ensemble, cartes par période, 
+                        statistiques et récapitulatif annuel.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+                
+                <div class="file-card">
+                    <span class="badge badge-doc">Synthèse</span>
+                    <div class="file-icon">📋</div>
+                    <div class="file-name">SYNTHESE_FINALE_SECONDE_FRANCAIS_MSPC.md</div>
+                    <div class="file-size">📊 Taille : ~7 Ko</div>
+                    <div class="file-description">
+                        Synthèse finale de la session : réalisations, bilan chiffré, 
+                        contenu détaillé, prochaines étapes.
+                    </div>
+                    <button class="download-btn" onclick="alert('Téléchargez ce fichier depuis votre dossier outputs/')">
+                        📥 Télécharger
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #e0f7ff 0%, #cff4fc 100%); padding: 30px; border-radius: 15px; margin-top: 50px; border-left: 6px solid #0dcaf0;">
+            <h3 style="color: #0a5b6d; margin-bottom: 15px; font-size: 1.8em;">
+                📌 Instructions d'utilisation
+            </h3>
+            <ol style="color: #0a5b6d; line-height: 2; font-size: 1.1em; margin-left: 20px;">
+                <li>Téléchargez tous les fichiers depuis le dossier <code>/mnt/user-data/outputs/</code></li>
+                <li>Placez-les dans votre dossier <code>C:\Users\PC\Downloads\site-mspc\</code></li>
+                <li>Créez l'arborescence recommandée (seconde/maths-mspc/ et seconde/francais-mspc/)</li>
+                <li>N'oubliez pas le logo <code>logolassalestnicolas.png</code> dans chaque dossier</li>
+                <li>Testez l'affichage sur mobile, tablette et desktop</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

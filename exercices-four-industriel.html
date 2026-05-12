@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices : Four Industriel - MSPC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    
+    <link rel="stylesheet" href="cours.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<script src="script.js" defer></script>
+<body>
+    <!-- Navigation -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html" class="breadcrumb-link">🏠 Accueil</a>
+            <span class="separator">›</span>
+            <a href="seconde-maths.html" class="breadcrumb-link">Seconde Maths</a>
+            <span class="separator">›</span>
+            <a href="cours-four-industriel-v2.html" class="breadcrumb-link">Cours Four Industriel</a>
+            <span class="separator">›</span>
+            <span class="current">Exercices</span>
+        </div>
+    </nav>
+
+    <!-- En-tête -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge">Seconde MSPC</span>
+                <span class="badge">Exercices</span>
+                <span class="badge">Maths & MSPC</span>
+            </div>
+            <h1 class="cours-title">Exercices : Fonctions & Four Industriel</h1>
+            <p class="cours-description">5 exercices progressifs pour maîtriser les courbes de chauffe</p>
+        </div>
+    </header>
+
+    <!-- Instructions -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <h2>📝 Consignes de travail</h2>
+                <div class="info-box">
+                    <strong>Comment utiliser ce livret :</strong>
+                    <ul>
+                        <li>Les exercices sont <strong>progressifs</strong> : commencez par l'exercice 1</li>
+                        <li>Lisez bien l'énoncé et les données fournies</li>
+                        <li>Rédigez vos réponses sur une feuille séparée</li>
+                        <li>Utilisez la grille d'auto-évaluation pour chaque exercice</li>
+                        <li>En cas de blocage, relisez le cours ou demandez de l'aide</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- Exercice 1 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    Lecture de courbe - Niveau débutant
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Compétence travaillée :</strong> Lire des valeurs sur une courbe
+                    </div>
+
+                    <h3>Contexte</h3>
+                    <p>Un technicien a mesuré la température d'un four pendant 30 minutes. Voici la courbe obtenue :</p>
+
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Temps (min)</th>
+                                    <th>0</th>
+                                    <th>5</th>
+                                    <th>10</th>
+                                    <th>15</th>
+                                    <th>20</th>
+                                    <th>25</th>
+                                    <th>30</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Température (°C)</strong></td>
+                                    <td>20</td>
+                                    <td>80</td>
+                                    <td>140</td>
+                                    <td>200</td>
+                                    <td>240</td>
+                                    <td>260</td>
+                                    <td>265</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Questions</h3>
+                    <ol>
+                        <li>Quelle est la température au début de la mesure (t = 0 min) ?</li>
+                        <li>Quelle est la température après 10 minutes ?</li>
+                        <li>Quelle est la température après 25 minutes ?</li>
+                        <li>À quel instant le four atteint-il 200°C ?</li>
+                        <li>Entre quels instants la température monte-t-elle le plus rapidement ?</li>
+                    </ol>
+
+                    <div class="info-box" style="margin-top: 2rem;">
+                        <strong>💡 Aide :</strong>
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 600;">Cliquer pour voir l'aide</summary>
+                            <ul style="margin-top: 0.5rem;">
+                                <li>Pour lire une valeur, repérez le temps sur l'axe horizontal</li>
+                                <li>Remontez verticalement jusqu'à la courbe</li>
+                                <li>Lisez la température sur l'axe vertical</li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <div class="rapport-box" style="margin-top: 2rem;">
+                        <h3>📊 Grille d'auto-évaluation</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Critère</th>
+                                    <th>✅ Acquis</th>
+                                    <th>🔄 En cours</th>
+                                    <th>❌ Non acquis</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Je sais lire une valeur sur le tableau</td>
+                                    <td>5/5 correct</td>
+                                    <td>3-4/5 correct</td>
+                                    <td>&lt; 3/5 correct</td>
+                                </tr>
+                                <tr>
+                                    <td>Je comprends la variation de température</td>
+                                    <td>Question 5 correcte</td>
+                                    <td>Réponse partielle</td>
+                                    <td>Pas de réponse</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 2 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    Calcul de taux moyen - Niveau intermédiaire
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Compétences travaillées :</strong> Calculer un taux de variation, interpréter un résultat
+                    </div>
+
+                    <h3>Contexte</h3>
+                    <p>Dans une boulangerie industrielle, le four à pain doit monter en température rapidement. Voici les relevés :</p>
+
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Temps (min)</th>
+                                    <th>0</th>
+                                    <th>8</th>
+                                    <th>16</th>
+                                    <th>24</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Température (°C)</strong></td>
+                                    <td>25</td>
+                                    <td>145</td>
+                                    <td>225</td>
+                                    <td>245</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Questions</h3>
+                    <ol>
+                        <li>Calculez le taux moyen de montée en température entre 0 et 8 minutes.</li>
+                        <li>Calculez le taux moyen entre 8 et 16 minutes.</li>
+                        <li>Calculez le taux moyen entre 16 et 24 minutes.</li>
+                        <li>Que constatez-vous sur l'évolution du taux ? Expliquez pourquoi.</li>
+                        <li>Le constructeur indique qu'un taux moyen inférieur à 10°C/min sur les 8 premières minutes révèle un problème. Ce four est-il conforme ?</li>
+                    </ol>
+
+                    <div class="info-box" style="margin-top: 2rem;">
+                        <strong>💡 Rappel formule :</strong>
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 600;">Cliquer pour voir la formule</summary>
+                            <p class="formula" style="margin-top: 0.5rem;">
+                                Taux moyen = (T<sub>finale</sub> − T<sub>initiale</sub>) / (t<sub>final</sub> − t<sub>initial</sub>)
+                            </p>
+                            <p style="margin-top: 0.5rem;">N'oubliez pas l'unité : °C/min</p>
+                        </details>
+                    </div>
+
+                    <div class="rapport-box" style="margin-top: 2rem;">
+                        <h3>📊 Grille d'auto-évaluation</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Critère</th>
+                                    <th>✅ Acquis</th>
+                                    <th>🔄 En cours</th>
+                                    <th>❌ Non acquis</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Je sais calculer un taux moyen</td>
+                                    <td>Formule correcte + résultats justes</td>
+                                    <td>Formule correcte, erreurs de calcul</td>
+                                    <td>Formule incorrecte</td>
+                                </tr>
+                                <tr>
+                                    <td>Je sais interpréter le résultat</td>
+                                    <td>Explication claire et correcte (Q4-Q5)</td>
+                                    <td>Réponse partielle</td>
+                                    <td>Pas d'interprétation</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 3 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    Modélisation affine - Niveau intermédiaire
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Compétences travaillées :</strong> Déterminer une fonction affine, utiliser un modèle
+                    </div>
+
+                    <h3>Contexte</h3>
+                    <p>Un four de traitement thermique fonctionne selon le tableau suivant :</p>
+
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Temps (min)</th>
+                                    <th>0</th>
+                                    <th>6</th>
+                                    <th>12</th>
+                                    <th>18</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Température (°C)</strong></td>
+                                    <td>30</td>
+                                    <td>90</td>
+                                    <td>150</td>
+                                    <td>210</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Questions</h3>
+                    <ol>
+                        <li>Calculez le coefficient directeur <var>a</var> de la fonction affine en utilisant les points (0 ; 30) et (18 ; 210).</li>
+                        <li>Déterminez l'ordonnée à l'origine <var>b</var>.</li>
+                        <li>Écrivez la fonction affine T(t) qui modélise cette montée en température.</li>
+                        <li>Utilisez votre modèle pour calculer T(10). Comparez avec la valeur réelle (environ 130°C). Que constatez-vous ?</li>
+                        <li>Utilisez votre modèle pour estimer à quel instant le four atteindra 250°C.</li>
+                    </ol>
+
+                    <div class="info-box" style="margin-top: 2rem;">
+                        <strong>💡 Méthode :</strong>
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 600;">Cliquer pour voir la méthode</summary>
+                            <ol style="margin-top: 0.5rem;">
+                                <li>Coefficient directeur : a = (T₂ − T₁) / (t₂ − t₁)</li>
+                                <li>Ordonnée à l'origine : à t = 0, T = b</li>
+                                <li>Fonction : T(t) = at + b</li>
+                                <li>Pour trouver t quand on connaît T : résoudre T = at + b</li>
+                            </ol>
+                        </details>
+                    </div>
+
+                    <div class="rapport-box" style="margin-top: 2rem;">
+                        <h3>📊 Grille d'auto-évaluation</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Critère</th>
+                                    <th>✅ Acquis</th>
+                                    <th>🔄 En cours</th>
+                                    <th>❌ Non acquis</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Je sais déterminer une fonction affine</td>
+                                    <td>Q1-Q3 correctes</td>
+                                    <td>1-2 erreurs</td>
+                                    <td>Méthode incorrecte</td>
+                                </tr>
+                                <tr>
+                                    <td>Je sais utiliser le modèle</td>
+                                    <td>Q4-Q5 correctes avec interprétation</td>
+                                    <td>Calculs corrects sans interprétation</td>
+                                    <td>Erreurs de calcul</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 4 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    Diagnostic professionnel - Niveau avancé
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Compétences travaillées :</strong> Analyser une courbe, diagnostiquer une anomalie, rédiger un rapport
+                    </div>
+
+                    <h3>Contexte</h3>
+                    <p>Vous êtes technicien MSPC. Trois fours de l'atelier ont été testés. Voici leurs courbes de chauffe :</p>
+
+                    <div class="two-columns">
+                        <div>
+                            <h4>Four A</h4>
+                            <div class="data-table">
+                                <table>
+                                    <thead>
+                                        <tr><th>t (min)</th><th>T (°C)</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>0</td><td>20</td></tr>
+                                        <tr><td>10</td><td>140</td></tr>
+                                        <tr><td>20</td><td>240</td></tr>
+                                        <tr><td>30</td><td>265</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div>
+                            <h4>Four B</h4>
+                            <div class="data-table">
+                                <table>
+                                    <thead>
+                                        <tr><th>t (min)</th><th>T (°C)</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>0</td><td>20</td></tr>
+                                        <tr><td>10</td><td>55</td></tr>
+                                        <tr><td>20</td><td>90</td></tr>
+                                        <tr><td>30</td><td>125</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem;">
+                        <h4>Four C</h4>
+                        <div class="data-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>t (min)</th>
+                                        <th>0</th>
+                                        <th>5</th>
+                                        <th>10</th>
+                                        <th>15</th>
+                                        <th>20</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>T (°C)</strong></td>
+                                        <td>20</td>
+                                        <td>180</td>
+                                        <td>150</td>
+                                        <td>190</td>
+                                        <td>160</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" style="margin-top: 1rem;">
+                        <strong>⚙️ Consigne constructeur :</strong> Un four correct doit atteindre au minimum 200°C en 20 minutes et se stabiliser sans oscillations.
+                    </div>
+
+                    <h3>Questions</h3>
+                    <ol>
+                        <li>Pour chaque four, calculez le taux moyen de montée en température sur les 20 premières minutes.</li>
+                        <li>Quel(s) four(s) est/sont conforme(s) à la consigne constructeur ? Justifiez.</li>
+                        <li>Pour le(s) four(s) non conforme(s), identifiez le type d'anomalie :
+                            <ul>
+                                <li>Montée trop lente</li>
+                                <li>Oscillations importantes</li>
+                                <li>Autre problème</li>
+                            </ul>
+                        </li>
+                        <li>Rédigez un mini-rapport de maintenance (5-6 lignes) pour le Four B, en proposant une cause probable du dysfonctionnement.</li>
+                    </ol>
+
+                    <div class="info-box" style="margin-top: 2rem;">
+                        <strong>💡 Causes probables :</strong>
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 600;">Cliquer pour voir les causes possibles</summary>
+                            <ul style="margin-top: 0.5rem;">
+                                <li><strong>Montée lente :</strong> Résistance défectueuse, isolation abîmée, alimentation insuffisante</li>
+                                <li><strong>Oscillations :</strong> Capteur défaillant, régulation mal paramétrée</li>
+                                <li><strong>Montée trop rapide :</strong> Régulation hors service</li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <div class="rapport-box" style="margin-top: 2rem;">
+                        <h3>📊 Grille d'auto-évaluation</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Critère</th>
+                                    <th>✅ Acquis</th>
+                                    <th>🔄 En cours</th>
+                                    <th>❌ Non acquis</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Je sais analyser plusieurs courbes</td>
+                                    <td>Q1-Q2 correctes</td>
+                                    <td>Erreurs mineures</td>
+                                    <td>Analyse incomplète</td>
+                                </tr>
+                                <tr>
+                                    <td>Je sais diagnostiquer une anomalie</td>
+                                    <td>Q3 correcte avec justification</td>
+                                    <td>Diagnostic correct sans justification</td>
+                                    <td>Diagnostic erroné</td>
+                                </tr>
+                                <tr>
+                                    <td>Je sais rédiger un rapport pro</td>
+                                    <td>Rapport structuré, clair, vocabulaire technique</td>
+                                    <td>Rapport simple mais compréhensible</td>
+                                    <td>Rapport confus ou incomplet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 5 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    Cas pratique complet - Niveau expert
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Compétences travaillées :</strong> Synthèse complète - Lecture, calcul, modélisation, diagnostic, rapport
+                    </div>
+
+                    <h3>Mise en situation</h3>
+                    <p>Vous intervenez dans une entreprise de fabrication de composants électroniques. Un four de recuit (cuisson) présente des temps de cycle anormalement longs. Votre mission : analyser les données et proposer des solutions.</p>
+
+                    <div class="alert alert-warning">
+                        <strong>⚙️ Données constructeur :</strong>
+                        <ul>
+                            <li>Température de consigne : 280°C</li>
+                            <li>Temps maximum pour atteindre 280°C : 25 minutes</li>
+                            <li>Stabilité requise : ± 5°C autour de la consigne</li>
+                        </ul>
+                    </div>
+
+                    <h4>Relevés effectués :</h4>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Temps (min)</th>
+                                    <th>0</th>
+                                    <th>5</th>
+                                    <th>10</th>
+                                    <th>15</th>
+                                    <th>20</th>
+                                    <th>25</th>
+                                    <th>30</th>
+                                    <th>35</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>T (°C)</strong></td>
+                                    <td>22</td>
+                                    <td>48</td>
+                                    <td>74</td>
+                                    <td>100</td>
+                                    <td>126</td>
+                                    <td>152</td>
+                                    <td>178</td>
+                                    <td>204</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Travail demandé</h3>
+                    <div class="calcul-box">
+                        <h4>Partie 1 : Analyse des données (6 points)</h4>
+                        <ol>
+                            <li>Tracez la courbe T = f(t) sur papier millimétré ou avec un logiciel.</li>
+                            <li>Calculez le taux moyen de montée en température sur les 20 premières minutes.</li>
+                            <li>À ce rythme, estimez à quel instant le four atteindra 280°C.</li>
+                            <li>Le four est-il conforme aux spécifications du constructeur ? Justifiez.</li>
+                        </ol>
+
+                        <h4>Partie 2 : Modélisation (4 points)</h4>
+                        <ol start="5">
+                            <li>Déterminez la fonction affine T(t) = at + b qui modélise cette montée en température (utilisez les points à t=0 et t=35).</li>
+                            <li>Utilisez ce modèle pour calculer T(12). Comparez avec la valeur mesurée. Le modèle est-il précis ?</li>
+                        </ol>
+
+                        <h4>Partie 3 : Diagnostic et solutions (6 points)</h4>
+                        <ol start="7">
+                            <li>Rédigez un constat de l'anomalie (2-3 phrases).</li>
+                            <li>Proposez deux causes probables de ce dysfonctionnement.</li>
+                            <li>Pour chaque cause, proposez une action corrective concrète.</li>
+                        </ol>
+
+                        <h4>Partie 4 : Rapport professionnel (4 points)</h4>
+                        <ol start="10">
+                            <li>Rédigez un rapport de maintenance complet (10-12 lignes) comprenant :
+                                <ul>
+                                    <li>Contexte de l'intervention</li>
+                                    <li>Observations et mesures</li>
+                                    <li>Diagnostic</li>
+                                    <li>Actions recommandées</li>
+                                    <li>Conclusion (intervention urgente / à planifier / suivi à prévoir)</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 2rem;">
+                        <strong>💡 Conseils méthodologiques :</strong>
+                        <ul>
+                            <li>Prenez le temps de bien lire l'énoncé</li>
+                            <li>Faites les calculs au brouillon d'abord</li>
+                            <li>Soignez la rédaction de votre rapport</li>
+                            <li>Utilisez le vocabulaire technique approprié</li>
+                            <li>Relisez-vous avant de rendre</li>
+                        </ul>
+                    </div>
+
+                    <div class="rapport-box" style="margin-top: 2rem;">
+                        <h3>📊 Barème et critères d'évaluation</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Partie</th>
+                                    <th>Points</th>
+                                    <th>Critères de réussite</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Partie 1 - Analyse</td>
+                                    <td>6 pts</td>
+                                    <td>Courbe tracée, calculs corrects, analyse pertinente</td>
+                                </tr>
+                                <tr>
+                                    <td>Partie 2 - Modélisation</td>
+                                    <td>4 pts</td>
+                                    <td>Fonction correcte, utilisation appropriée, comparaison critique</td>
+                                </tr>
+                                <tr>
+                                    <td>Partie 3 - Diagnostic</td>
+                                    <td>6 pts</td>
+                                    <td>Constat clair, causes plausibles, solutions concrètes</td>
+                                </tr>
+                                <tr>
+                                    <td>Partie 4 - Rapport</td>
+                                    <td>4 pts</td>
+                                    <td>Structure, clarté, vocabulaire technique, conclusion</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TOTAL</strong></td>
+                                    <td><strong>20 pts</strong></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Bilan final -->
+    <section class="cours-actions" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 style="font-family: var(--font-display); color: var(--dark-gray); text-align: center; margin-bottom: 2rem;">🎯 Bilan de compétences</h2>
+            
+            <div class="rapport-box">
+                <h3>Auto-évaluation globale</h3>
+                <p>Une fois tous les exercices terminés, évaluez votre niveau global :</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétence</th>
+                            <th>✅ Maîtrisé</th>
+                            <th>🔄 En cours</th>
+                            <th>❌ À retravailler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lecture de courbe</td>
+                            <td>Ex 1 + 4 réussis</td>
+                            <td>Ex 1 réussi uniquement</td>
+                            <td>Ex 1 non réussi</td>
+                        </tr>
+                        <tr>
+                            <td>Calcul de taux moyen</td>
+                            <td>Ex 2 + 4 réussis</td>
+                            <td>Ex 2 réussi uniquement</td>
+                            <td>Ex 2 non réussi</td>
+                        </tr>
+                        <tr>
+                            <td>Modélisation affine</td>
+                            <td>Ex 3 + 5 réussis</td>
+                            <td>Ex 3 réussi uniquement</td>
+                            <td>Ex 3 non réussi</td>
+                        </tr>
+                        <tr>
+                            <td>Diagnostic professionnel</td>
+                            <td>Ex 4 + 5 réussis</td>
+                            <td>Ex 4 réussi uniquement</td>
+                            <td>Ex 4 non réussi</td>
+                        </tr>
+                        <tr>
+                            <td>Rédaction de rapport</td>
+                            <td>Ex 5 partie 4 réussie</td>
+                            <td>Rapport simple mais compréhensible</td>
+                            <td>Rapport incomplet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions-grid" style="margin-top: 2rem;">
+                <a href="cours-four-industriel-v2.html" class="action-card">
+                    <span class="action-icon">📖</span>
+                    <strong>Retour au cours</strong>
+                    <p>Relire les notions si besoin</p>
+                </a>
+                <a href="#" class="action-card" onclick="window.print(); return false;">
+                    <span class="action-icon">🖨️</span>
+                    <strong>Imprimer les exercices</strong>
+                    <p>Version papier pour travailler</p>
+                </a>
+                <a href="seconde-maths.html" class="action-card">
+                    <span class="action-icon">📚</span>
+                    <strong>Autres cours</strong>
+                    <p>Voir tous les cours de maths</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+      <!-- Footer injecté par script.js -->
+        <!-- Footer injecté par script.js -->
+
+    <script src="script.js"></script>
+</body>
+</html>

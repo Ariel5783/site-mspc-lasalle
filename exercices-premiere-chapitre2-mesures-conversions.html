@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices Chapitre 2 - Mesures et conversions | Première MSPC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .info-bar {
+            background: #3498db;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .info-item span {
+            margin-left: 8px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .exercise-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .exercise-title {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .question h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .answer-space {
+            background: #f8f9fa;
+            border: 2px dashed #3498db;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            min-height: 80px;
+        }
+
+        .answer-space p {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box h5 {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h5 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .tableau {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tableau th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .tableau td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tableau tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .tableau input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .context-box {
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .btn-container, .info-bar {
+                display: none;
+            }
+
+            .answer-space {
+                min-height: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✏️ Exercices - Mesures et conversions de grandeurs</h1>
+            <p>Chapitre 2 - Co-intervention Maths / MSPC - Première</p>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <span>📝</span>
+                <span>10 exercices progressifs</span>
+            </div>
+            <div class="info-item">
+                <span>⏱️</span>
+                <span>Durée estimée: 2h-3h</span>
+            </div>
+            <div class="info-item">
+                <span>🎯</span>
+                <span>Compétences: Conversions & Mesures</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- EXERCICE 1 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 1 - Conversions de longueur
+                    <span class="difficulty difficulty-easy">Facile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous devez vérifier les dimensions d'une pièce usinée.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 1.1</h4>
+                    <p>Convertir les mesures suivantes en mètres (m):</p>
+                    <ul>
+                        <li>a) 2,5 km = .................. m</li>
+                        <li>b) 450 mm = .................. m</li>
+                        <li>c) 15 cm = .................. m</li>
+                        <li>d) 0,05 km = .................. m</li>
+                        <li>e) 3 500 µm = .................. m</li>
+                    </ul>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 1.2</h4>
+                    <p>Convertir 0,0035 m en:</p>
+                    <ul>
+                        <li>a) millimètres (mm) = ....................</li>
+                        <li>b) centimètres (cm) = ....................</li>
+                        <li>c) micromètres (µm) = ....................</li>
+                    </ul>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 2 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 2 - Conversions de pression
+                    <span class="difficulty difficulty-easy">Facile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous relevez la pression d'un circuit pneumatique.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 2.1</h4>
+                    <p>Convertir en Pascal (Pa):</p>
+                    <ul>
+                        <li>a) 6 bar = .................. Pa</li>
+                        <li>b) 0,5 bar = .................. Pa</li>
+                        <li>c) 250 mbar = .................. Pa</li>
+                    </ul>
+                    <div class="tip-box">
+                        <h5>💡 Rappel</h5>
+                        <p>1 bar = 100 000 Pa = 10⁵ Pa</p>
+                        <p>1 mbar = 100 Pa</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 2.2</h4>
+                    <p>Convertir en bar:</p>
+                    <ul>
+                        <li>a) 800 000 Pa = .................. bar</li>
+                        <li>b) 2,5 × 10⁶ Pa = .................. bar</li>
+                        <li>c) 50 000 Pa = .................. bar</li>
+                    </ul>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 3 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 3 - Conversions de débit
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous vérifiez le débit d'une pompe hydraulique.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 3.1</h4>
+                    <p>Convertir les débits suivants en m³/s:</p>
+                    <ul>
+                        <li>a) 30 L/min = .................. m³/s</li>
+                        <li>b) 120 L/min = .................. m³/s</li>
+                        <li>c) 2,5 m³/h = .................. m³/s</li>
+                    </ul>
+                    <div class="tip-box">
+                        <h5>💡 Méthode</h5>
+                        <p>1 L = 0,001 m³ = 10⁻³ m³</p>
+                        <p>1 min = 60 s</p>
+                        <p>1 h = 3 600 s</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 3.2</h4>
+                    <p>Convertir 8,33 × 10⁻⁴ m³/s en:</p>
+                    <ul>
+                        <li>a) L/min = ....................</li>
+                        <li>b) L/h = ....................</li>
+                        <li>c) m³/h = ....................</li>
+                    </ul>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 4 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 4 - Conversions de température
+                    <span class="difficulty difficulty-easy">Facile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous surveillez la température d'un moteur électrique.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 4.1</h4>
+                    <p>Convertir en Kelvin (K):</p>
+                    <ul>
+                        <li>a) 25°C = .................. K</li>
+                        <li>b) 80°C = .................. K</li>
+                        <li>c) -15°C = .................. K</li>
+                        <li>d) 120°C = .................. K</li>
+                    </ul>
+                    <div class="tip-box">
+                        <h5>💡 Formule</h5>
+                        <p>T(K) = T(°C) + 273,15</p>
+                        <p>On utilise souvent 273 comme approximation</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 4.2</h4>
+                    <p>Convertir en degrés Celsius (°C):</p>
+                    <ul>
+                        <li>a) 300 K = .................. °C</li>
+                        <li>b) 373 K = .................. °C</li>
+                        <li>c) 250 K = .................. °C</li>
+                    </ul>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 5 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 5 - Conversions de vitesse
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous relevez la vitesse de rotation d'un moteur.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 5.1</h4>
+                    <p>Convertir les vitesses suivantes en tr/s:</p>
+                    <ul>
+                        <li>a) 1 500 tr/min = .................. tr/s</li>
+                        <li>b) 3 000 tr/min = .................. tr/s</li>
+                        <li>c) 750 tr/min = .................. tr/s</li>
+                    </ul>
+                    <div class="tip-box">
+                        <h5>💡 Rappel</h5>
+                        <p>1 min = 60 s</p>
+                        <p>Pour convertir tr/min → tr/s: diviser par 60</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 5.2</h4>
+                    <p>Un moteur tourne à 24,17 tr/s. Quelle est sa vitesse en tr/min?</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 6 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 6 - Tableau de relevés multiples
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous effectuez des relevés sur un compresseur et devez tout convertir en unités SI.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 6</h4>
+                    <p>Compléter le tableau en convertissant toutes les mesures en unités SI:</p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Grandeur</th>
+                            <th>Valeur relevée</th>
+                            <th>Unité relevée</th>
+                            <th>Valeur en unité SI</th>
+                            <th>Unité SI</th>
+                        </tr>
+                        <tr>
+                            <td>Pression sortie</td>
+                            <td>8</td>
+                            <td>bar</td>
+                            <td><input type="text" placeholder="..."></td>
+                            <td>Pa</td>
+                        </tr>
+                        <tr>
+                            <td>Débit air</td>
+                            <td>90</td>
+                            <td>L/min</td>
+                            <td><input type="text" placeholder="..."></td>
+                            <td>m³/s</td>
+                        </tr>
+                        <tr>
+                            <td>Température air</td>
+                            <td>45</td>
+                            <td>°C</td>
+                            <td><input type="text" placeholder="..."></td>
+                            <td>K</td>
+                        </tr>
+                        <tr>
+                            <td>Vitesse moteur</td>
+                            <td>2 850</td>
+                            <td>tr/min</td>
+                            <td><input type="text" placeholder="..."></td>
+                            <td>tr/s</td>
+                        </tr>
+                    </table>
+
+                    <div class="answer-space">
+                        <p>Espace pour détailler vos calculs...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 7 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 7 - Puissance électrique
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous vérifiez la puissance de moteurs électriques.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 7.1</h4>
+                    <p>Convertir les puissances suivantes en Watt (W):</p>
+                    <ul>
+                        <li>a) 5,5 kW = .................. W</li>
+                        <li>b) 0,75 kW = .................. W</li>
+                        <li>c) 11 kW = .................. W</li>
+                    </ul>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 7.2</h4>
+                    <p>Un moteur a une puissance de 3 ch (chevaux). Quelle est sa puissance en W et en kW?</p>
+                    <div class="tip-box">
+                        <h5>💡 Conversion</h5>
+                        <p>1 ch ≈ 735,5 W</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 8 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 8 - Vérification de cohérence
+                    <span class="difficulty difficulty-hard">Difficile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Un technicien a noté des mesures. Vous devez vérifier si elles sont cohérentes avec les valeurs de référence.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 8</h4>
+                    <p>Voici les relevés effectués sur une pompe hydraulique:</p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Grandeur</th>
+                            <th>Valeur relevée</th>
+                            <th>Valeur de référence</th>
+                        </tr>
+                        <tr>
+                            <td>Pression refoulement</td>
+                            <td>200 bar</td>
+                            <td>2 × 10⁷ Pa</td>
+                        </tr>
+                        <tr>
+                            <td>Débit huile</td>
+                            <td>75 L/min</td>
+                            <td>1,25 × 10⁻³ m³/s</td>
+                        </tr>
+                        <tr>
+                            <td>Température huile</td>
+                            <td>70°C</td>
+                            <td>345 K</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Travail à réaliser:</strong></p>
+                    <ol>
+                        <li>Convertir toutes les valeurs relevées en unités SI</li>
+                        <li>Comparer avec les valeurs de référence</li>
+                        <li>Indiquer si les mesures sont conformes (tolérance ± 2%)</li>
+                        <li>Rédiger une conclusion professionnelle</li>
+                    </ol>
+
+                    <div class="answer-space">
+                        <p>Espace pour vos calculs, comparaisons et conclusion...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 9 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 9 - Calcul de grandeurs dérivées
+                    <span class="difficulty difficulty-hard">Difficile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous devez calculer le débit massique d'un fluide.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 9</h4>
+                    <p>Une pompe débite 60 L/min d'huile. La masse volumique de l'huile est ρ = 850 kg/m³.</p>
+                    
+                    <p><strong>Calculer:</strong></p>
+                    <ol>
+                        <li>Le débit volumique en m³/s</li>
+                        <li>Le débit massique en kg/s (formule: Q<sub>m</sub> = Q<sub>v</sub> × ρ)</li>
+                        <li>La masse d'huile débitée en 1 heure (en kg)</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <h5>💡 Aide</h5>
+                        <p>Débit volumique = Volume / Temps</p>
+                        <p>Débit massique = Masse / Temps = Débit volumique × Masse volumique</p>
+                    </div>
+
+                    <div class="answer-space">
+                        <p>Espace pour vos calculs détaillés...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 10 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 10 - Situation professionnelle complète
+                    <span class="difficulty difficulty-hard">Difficile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous devez rédiger un rapport de maintenance préventive sur un circuit hydraulique.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 10</h4>
+                    <p><strong>Relevés effectués:</strong></p>
+                    <ul>
+                        <li>Pression au refoulement de la pompe: 180 bar</li>
+                        <li>Débit huile: 72 L/min</li>
+                        <li>Température huile: 68°C</li>
+                        <li>Vitesse moteur d'entraînement: 1 425 tr/min</li>
+                        <li>Puissance moteur: 7,5 kW</li>
+                    </ul>
+
+                    <p><strong>Valeurs de référence constructeur (toutes en SI):</strong></p>
+                    <ul>
+                        <li>Pression nominale: 1,8 × 10⁷ Pa (± 5%)</li>
+                        <li>Débit nominal: 1,2 × 10⁻³ m³/s (± 5%)</li>
+                        <li>Température max: 348 K</li>
+                        <li>Vitesse nominale: 23,75 tr/s (± 3%)</li>
+                        <li>Puissance nominale: 7 500 W</li>
+                    </ul>
+
+                    <p><strong>Travail à réaliser:</strong></p>
+                    <ol>
+                        <li>Convertir TOUS les relevés en unités SI</li>
+                        <li>Créer un tableau comparatif (relevé / référence / écart en %)</li>
+                        <li>Vérifier si chaque mesure est dans les tolérances</li>
+                        <li>Rédiger une conclusion professionnelle incluant:
+                            <ul>
+                                <li>L'état général du circuit (conforme ou non conforme)</li>
+                                <li>Les points d'attention éventuels</li>
+                                <li>Les actions à mener si nécessaire</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <div class="warning-box">
+                        <h5>⚠️ Attention</h5>
+                        <p>Formule de calcul de l'écart: Écart (%) = [(Valeur relevée - Valeur référence) / Valeur référence] × 100</p>
+                    </div>
+
+                    <div class="answer-space">
+                        <p>Espace pour votre tableau, calculs et rapport professionnel...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a href="cours-premiere-chapitre2-mesures-conversions.html" class="btn btn-secondary">← Retour au cours</a>
+                <a href="premiere-maths.html" class="btn btn-primary">Retour au sommaire →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>La Salle Saint-Nicolas - Issy-les-Moulineaux</strong></p>
+            <p>Co-intervention Maths / MSPC - Première</p>
+            <p>© 2025-2026 - Erick MORMIN - EKM Conseils</p>
+        </div>
+    </div>
+</body>
+</html>

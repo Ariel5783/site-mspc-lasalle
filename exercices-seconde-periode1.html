@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices : Lecture de plans - Seconde MSPC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    
+    <link rel="stylesheet" href="cours.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<script src="script.js" defer></script>
+<body>
+    <!-- Navigation -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html" class="breadcrumb-link">🏠 Accueil</a>
+            <span class="separator">›</span>
+            <a href="seconde-maths.html" class="breadcrumb-link">Seconde Maths</a>
+            <span class="separator">›</span>
+            <a href="cours-seconde-periode1-plans-reperage.html" class="breadcrumb-link">Cours Plans et repérage</a>
+            <span class="separator">›</span>
+            <span class="current">Exercices</span>
+        </div>
+    </nav>
+
+    <!-- En-tête -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge">Seconde MSPC</span>
+                <span class="badge">Exercices</span>
+                <span class="badge">Maths & MSPC</span>
+            </div>
+            <h1 class="cours-title">Exercices : Lecture de plans et repérage</h1>
+            <p class="cours-description">Période 1 - Intervention sur système de chauffage industriel</p>
+        </div>
+    </header>
+
+    <!-- Instructions -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <h2>📝 Consignes de travail</h2>
+                <div class="info-box">
+                    <strong>Comment utiliser ce livret :</strong>
+                    <ul>
+                        <li>Les exercices sont <strong>progressifs</strong> : commencez par l'exercice 1</li>
+                        <li>Lisez bien l'énoncé et les données fournies</li>
+                        <li>Utilisez les plans et la grille fournis ci-dessous</li>
+                        <li>Rédigez vos réponses sur une feuille séparée ou directement sur le plan imprimé</li>
+                        <li>Vérifiez vos calculs avec une calculatrice</li>
+                    </ul>
+                </div>
+                <div class="alert alert-warning" style="margin-top: 1rem;">
+                    <strong>🧰 Matériel nécessaire :</strong>
+                    <p>Règle graduée • Calculatrice • Rapporteur • Crayon et gomme</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans et grilles -->
+    <section class="intro-section" style="background: #F5F5F5;">
+        <div class="container">
+            <h2 style="color: var(--dark-gray); font-family: var(--font-display);">📋 Documents de travail</h2>
+            <p><strong>Ces plans seront utilisés pour tous les exercices.</strong> Vous pouvez les imprimer ou les consulter à l'écran.</p>
+            
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--primary-blue); margin-top: 0;">Plan technique - Système de chauffage industriel</h3>
+                <img src="annexe_plan_technique_mspc.png" alt="Plan technique du système de chauffage" style="width: 100%; max-width: 700px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; margin: 1rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--primary-blue); margin-top: 0;">Grille de repérage orthonormée</h3>
+                <img src="annexe_grille_reperage_mspc.png" alt="Grille de repérage" style="width: 100%; max-width: 500px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- Exercice 1 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    Lecture de plan et symboles
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Objectif :</strong> Identifier des éléments sur un schéma technique
+                    </div>
+
+                    <h3>📋 Document de référence</h3>
+                    <p>Utilisez le <strong>plan technique du système de chauffage</strong> fourni ci-dessus.</p>
+
+                    <h3>Questions</h3>
+                    <div class="calcul-box">
+                        <p><strong>1.</strong> Indique la signification des symboles suivants présents sur le plan :</p>
+                        <ul style="list-style-type: none;">
+                            <li>• □ : ............................................................</li>
+                            <li>• ▼ : ............................................................</li>
+                            <li>• 🔧 : ............................................................</li>
+                        </ul>
+
+                        <p><strong>2.</strong> Quel est l'élément situé à la position <strong>(5 ; 4)</strong> sur le plan ?</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 3rem;"></p>
+
+                        <p><strong>3.</strong> Quel composant est situé le plus proche de la chaudière ?</p>
+                        <p style="font-style: italic; color: #666;">Indice : Calcule les distances pour répondre avec précision.</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 4rem;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 2 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    Repérage dans un plan orthonormé
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Objectif :</strong> Savoir utiliser des coordonnées pour localiser des points
+                    </div>
+
+                    <h3>📐 Données</h3>
+                    <p>Voici les coordonnées de 3 composants :</p>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Composant</th>
+                                    <th>Coordonnées (x ; y)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Capteur C</strong></td>
+                                    <td>(2 ; 1)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pompe P</strong></td>
+                                    <td>(5 ; 1)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Vanne V</strong></td>
+                                    <td>(5 ; 4)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Travail demandé</h3>
+                    <div class="calcul-box">
+                        <p><strong>1.</strong> Représente ces points sur la <strong>grille de repérage</strong> fournie ci-dessus (ou sur du papier millimétré).</p>
+                        
+                        <p><strong>2.</strong> Trace les segments [C ; P], [P ; V] et [C ; V].</p>
+                        
+                        <p><strong>3.</strong> Quel triangle est formé ? Quelle est sa nature (rectangle, isocèle, équilatéral...) ?</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 4rem;"></p>
+
+                        <p><strong>4.</strong> Justifie ta réponse en expliquant les propriétés du triangle.</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 4rem;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 3 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    Calcul de distances sur le plan
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Objectif :</strong> Utiliser la formule mathématique dans un repère orthonormé
+                    </div>
+
+                    <div class="definition-box">
+                        <h3>📏 Formule de la distance</h3>
+                        <p class="formula">AB = √[(x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)²]</p>
+                    </div>
+
+                    <h3>Calculs à effectuer</h3>
+                    <div class="calcul-box">
+                        <p>Utilise les coordonnées de l'exercice 2 :</p>
+                        <ul>
+                            <li>Capteur C : (2 ; 1)</li>
+                            <li>Pompe P : (5 ; 1)</li>
+                            <li>Vanne V : (5 ; 4)</li>
+                        </ul>
+
+                        <p><strong>1.</strong> Calcule la distance entre le Capteur C et la Pompe P :</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 6rem;">
+                            <p style="margin: 0;">CP = √[(... − ...)² + (... − ...)²]</p>
+                            <p style="margin: 0;">CP = √[...² + ...²]</p>
+                            <p style="margin: 0;">CP = √... = <strong>... unités</strong></p>
+                        </div>
+
+                        <p><strong>2.</strong> Calcule la distance entre la Pompe P et la Vanne V :</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 6rem;">
+                        </div>
+
+                        <p><strong>3.</strong> Calcule la distance entre le Capteur C et la Vanne V :</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 6rem;">
+                        </div>
+
+                        <p><strong>4.</strong> Quel est le plus long tuyau à poser entre ces trois composants ?</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 3rem;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 4 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    Proportionnalité et échelle
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Objectif :</strong> Calculer la distance réelle à partir d'un plan
+                    </div>
+
+                    <h3>📊 Données du problème</h3>
+                    <div class="info-box">
+                        <ul>
+                            <li>Le plan est à l'<strong>échelle 1:25</strong></li>
+                            <li>La distance entre la chaudière et le capteur mesure <strong>4,2 cm</strong> sur le plan</li>
+                        </ul>
+                    </div>
+
+                    <div class="note" style="margin-top: 1rem;">
+                        <p><strong>💡 Rappel :</strong> Échelle 1:25 signifie que 1 cm sur le plan = 25 cm en réalité</p>
+                    </div>
+
+                    <h3>Questions</h3>
+                    <div class="calcul-box">
+                        <p><strong>1.</strong> Quelle est la distance réelle entre la chaudière et le capteur ?</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9;">
+                            <p style="margin: 0;">Distance réelle = Distance sur plan × Coefficient d'échelle</p>
+                            <p style="margin: 0;">Distance réelle = ... × ... = ... cm = ... m</p>
+                        </div>
+
+                        <p><strong>2.</strong> Si tu dois poser une gaine électrique entre ces deux composants, quelle longueur prévoir en mètres ?</p>
+                        <p style="font-style: italic; color: #666;">N'oublie pas de tenir compte d'une <strong>marge de 20%</strong> pour les courbures et fixations.</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9;">
+                            <p style="margin: 0;">Distance avec marge = Distance réelle × 1,20</p>
+                            <p style="margin: 0;">Distance avec marge = ... × 1,20 = ... m</p>
+                        </div>
+
+                        <p><strong>3.</strong> Arrondis ta réponse et indique la longueur de gaine à commander :</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 3rem;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice 5 -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    Étude de cas professionnelle
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>🎯 Objectif :</strong> Travailler sur un cas d'intervention réel
+                    </div>
+
+                    <h3>🔧 Mise en situation</h3>
+                    <div class="alert alert-warning">
+                        <p><strong>Contexte :</strong> Un client appelle pour un dysfonctionnement détecté par le capteur de température. Tu dois préparer l'intervention.</p>
+                    </div>
+
+                    <h3>Travail demandé</h3>
+                    <div class="calcul-box">
+                        <p><strong>1.</strong> Retrouve la position exacte du capteur sur le plan. Indique ses coordonnées :</p>
+                        <p style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 3rem;"></p>
+
+                        <p><strong>2.</strong> Le local technique est situé à l'origine du repère, en (0 ; 0). Calcule la distance à parcourir depuis le local technique jusqu'au capteur :</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 6rem;">
+                        </div>
+
+                        <p><strong>3.</strong> Liste les outils et matériels nécessaires pour cette intervention :</p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: #f9f9f9; min-height: 8rem;">
+                            <p style="margin: 0; color: #666; font-style: italic;">Exemples : règle, tournevis, câble électrique, multimètre...</p>
+                        </div>
+
+                        <p><strong>4.</strong> Propose un devis estimatif pour l'intervention :</p>
+                        <div class="data-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Élément</th>
+                                        <th>Quantité</th>
+                                        <th>Prix unitaire (€)</th>
+                                        <th>Total (€)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Câble électrique</td>
+                                        <td>... m</td>
+                                        <td>1,50 €/m</td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Main d'œuvre</td>
+                                        <td>... min</td>
+                                        <td>30 €/h</td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><strong>Total estimé</strong></td>
+                                        <td><strong>... €</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exercice bonus -->
+            <section class="cours-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; padding: 2rem;">
+                <h2 class="section-title" style="color: white; border-left-color: #FFD700;">
+                    <span class="section-number">💡</span>
+                    Exercice bonus - Question de synthèse
+                </h2>
+                <div class="section-content">
+                    <h3 style="color: white;">Réflexion professionnelle</h3>
+                    <p>Explique avec tes mots pourquoi il est important, en maintenance, de :</p>
+                    
+                    <div class="calcul-box" style="background: rgba(255,255,255,0.95); color: var(--dark-gray); padding: 1.5rem;">
+                        <p><strong>a) Savoir lire un plan technique :</strong></p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: white; min-height: 4rem; margin-bottom: 1rem;"></div>
+
+                        <p><strong>b) Utiliser des coordonnées pour localiser des composants :</strong></p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: white; min-height: 4rem; margin-bottom: 1rem;"></div>
+
+                        <p><strong>c) Comprendre et appliquer les échelles :</strong></p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: white; min-height: 4rem;"></div>
+
+                        <p style="margin-top: 1.5rem;"><strong>d) Donne un exemple concret en atelier où tu as utilisé un plan ou une mesure :</strong></p>
+                        <div style="border: 1px dashed #ccc; padding: 1rem; background: white; min-height: 5rem;"></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Bilan -->
+    <section class="cours-actions" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 style="font-family: var(--font-display); color: var(--dark-gray); text-align: center; margin-bottom: 2rem;">📊 Auto-évaluation</h2>
+            
+            <div class="rapport-box">
+                <h3>Vérifie tes acquis</h3>
+                <p>Une fois tous les exercices terminés, évalue ton niveau :</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétence</th>
+                            <th>✅ Acquis</th>
+                            <th>🔄 En cours</th>
+                            <th>❌ À retravailler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lire des symboles techniques</td>
+                            <td>Ex 1 réussi</td>
+                            <td>Quelques erreurs</td>
+                            <td>Difficultés majeures</td>
+                        </tr>
+                        <tr>
+                            <td>Placer des points dans un repère</td>
+                            <td>Ex 2 réussi</td>
+                            <td>Quelques erreurs</td>
+                            <td>Difficultés majeures</td>
+                        </tr>
+                        <tr>
+                            <td>Calculer une distance</td>
+                            <td>Ex 3 réussi</td>
+                            <td>Formule OK, erreurs calcul</td>
+                            <td>Formule incorrecte</td>
+                        </tr>
+                        <tr>
+                            <td>Appliquer une échelle</td>
+                            <td>Ex 4 réussi</td>
+                            <td>Quelques erreurs</td>
+                            <td>Difficultés majeures</td>
+                        </tr>
+                        <tr>
+                            <td>Cas professionnel complet</td>
+                            <td>Ex 5 réussi</td>
+                            <td>Réponse partielle</td>
+                            <td>Difficultés majeures</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions-grid" style="margin-top: 2rem;">
+                <a href="cours-seconde-periode1-plans-reperage.html" class="action-card">
+                    <span class="action-icon">📖</span>
+                    <strong>Retour au cours</strong>
+                    <p>Relire les notions si besoin</p>
+                </a>
+                <a href="#" class="action-card" onclick="window.print(); return false;">
+                    <span class="action-icon">🖨️</span>
+                    <strong>Imprimer les exercices</strong>
+                    <p>Version papier pour travailler</p>
+                </a>
+                <a href="seconde-maths.html" class="action-card">
+                    <span class="action-icon">📚</span>
+                    <strong>Autres périodes</strong>
+                    <p>Voir tous les cours de maths</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+      <!-- Footer injecté par script.js -->
+        <!-- Footer injecté par script.js -->
+
+    <script src="script.js"></script>
+</body>
+</html>

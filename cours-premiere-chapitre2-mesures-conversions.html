@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 2 - Mesures et conversions de grandeurs | Première MSPC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .info-bar {
+            background: #3498db;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .info-item span {
+            margin-left: 8px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .subsection-title {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #3498db;
+        }
+
+        .objectif-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .objectif-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .objectif-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .objectif-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .objectif-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .pedagogy-box {
+            background: #f8f9fa;
+            border-left: 5px solid #e74c3c;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .pedagogy-box h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .question-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .question-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .observe-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .observe-box h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .comprehension-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .comprehension-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .application-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .application-box h4 {
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+
+        .tableau {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tableau th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .tableau td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tableau tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .tableau tr:hover {
+            background: #e9ecef;
+        }
+
+        .example-box {
+            background: #e7f3ff;
+            border: 2px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .example-box h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .formula {
+            background: #fff;
+            border: 2px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .context-pro {
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .context-pro h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .btn-container, .info-bar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+
+            .info-bar {
+                flex-direction: column;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📏 Chapitre 2 - Mesures et conversions de grandeurs</h1>
+            <p>Co-intervention Maths / MSPC - Première</p>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <span>📅</span>
+                <span>Novembre - Décembre</span>
+            </div>
+            <div class="info-item">
+                <span>⏱️</span>
+                <span>Durée: 6-8 séances</span>
+            </div>
+            <div class="info-item">
+                <span>🎯</span>
+                <span>Niveau: Première MSPC</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="objectif-box">
+                <h3>🎯 Objectifs du chapitre</h3>
+                <ul>
+                    <li>Identifier les grandeurs physiques utilisées en maintenance industrielle</li>
+                    <li>Maîtriser les conversions entre unités du système international (SI)</li>
+                    <li>Interpréter des relevés de mesures (manomètres, capteurs de débit, thermomètres)</li>
+                    <li>Calculer des grandeurs composées (débit, pression, température)</li>
+                    <li>Vérifier la cohérence des mesures dans un contexte professionnel</li>
+                </ul>
+            </div>
+
+            <div class="context-pro">
+                <h3>🔧 Contexte professionnel</h3>
+                <p><strong>Situation de maintenance:</strong> Vous intervenez sur un circuit hydraulique d'une machine-outil. Pour diagnostiquer une anomalie, vous devez relever différentes mesures (pression, débit, température) et les convertir dans les bonnes unités pour les comparer aux valeurs de référence du constructeur.</p>
+            </div>
+
+            <!-- SECTION 1: JE ME QUESTIONNE -->
+            <div class="section">
+                <h2 class="section-title">1️⃣ Je me questionne</h2>
+                
+                <div class="question-box">
+                    <h4>❓ Questions de départ</h4>
+                    <p><strong>Question 1:</strong> Quelles sont les grandeurs physiques que je dois mesurer sur une installation industrielle?</p>
+                    <p><strong>Question 2:</strong> Pourquoi est-il essentiel de convertir les unités correctement?</p>
+                    <p><strong>Question 3:</strong> Que se passe-t-il si je compare des mesures exprimées dans des unités différentes?</p>
+                </div>
+
+                <div class="pedagogy-box">
+                    <h4>💡 Réflexion guidée</h4>
+                    <p>Prenez 5 minutes pour réfléchir aux situations où vous avez déjà rencontré des unités de mesure différentes. Dans votre atelier, quels instruments de mesure avez-vous utilisés? Quelles unités affichent-ils?</p>
+                </div>
+            </div>
+
+            <!-- SECTION 2: J'OBSERVE -->
+            <div class="section">
+                <h2 class="section-title">2️⃣ J'observe</h2>
+
+                <div class="observe-box">
+                    <h4>🔍 Observation de relevés réels</h4>
+                    <p>Voici les relevés effectués sur un circuit hydraulique:</p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Grandeur mesurée</th>
+                            <th>Valeur relevée</th>
+                            <th>Unité affichée</th>
+                            <th>Valeur de référence</th>
+                        </tr>
+                        <tr>
+                            <td>Pression pompe</td>
+                            <td>150</td>
+                            <td>bar</td>
+                            <td>15 000 000 Pa</td>
+                        </tr>
+                        <tr>
+                            <td>Débit huile</td>
+                            <td>45</td>
+                            <td>L/min</td>
+                            <td>0,00075 m³/s</td>
+                        </tr>
+                        <tr>
+                            <td>Température huile</td>
+                            <td>55</td>
+                            <td>°C</td>
+                            <td>328 K</td>
+                        </tr>
+                        <tr>
+                            <td>Volume réservoir</td>
+                            <td>200</td>
+                            <td>L</td>
+                            <td>0,2 m³</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="question-box">
+                    <h4>❓ Questions d'observation</h4>
+                    <ol>
+                        <li>Identifiez les différentes unités utilisées pour chaque grandeur.</li>
+                        <li>Pouvez-vous comparer directement les valeurs relevées avec les valeurs de référence?</li>
+                        <li>Quelles conversions sont nécessaires?</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- SECTION 3: JE COMPRENDS -->
+            <div class="section">
+                <h2 class="section-title">3️⃣ Je comprends</h2>
+
+                <h3 class="subsection-title">A. Les grandeurs physiques en maintenance</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Les grandeurs fondamentales</h4>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Grandeur</th>
+                            <th>Symbole</th>
+                            <th>Unité SI</th>
+                            <th>Applications MSPC</th>
+                        </tr>
+                        <tr>
+                            <td>Longueur</td>
+                            <td>L</td>
+                            <td>mètre (m)</td>
+                            <td>Dimensions pièces, jeux mécaniques</td>
+                        </tr>
+                        <tr>
+                            <td>Masse</td>
+                            <td>m</td>
+                            <td>kilogramme (kg)</td>
+                            <td>Charge machines, contrepoids</td>
+                        </tr>
+                        <tr>
+                            <td>Temps</td>
+                            <td>t</td>
+                            <td>seconde (s)</td>
+                            <td>Cycles, durées d'intervention</td>
+                        </tr>
+                        <tr>
+                            <td>Température</td>
+                            <td>T</td>
+                            <td>kelvin (K)</td>
+                            <td>Surchauffe moteurs, fours</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="comprehension-box">
+                    <h4>📚 Les grandeurs dérivées</h4>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Grandeur</th>
+                            <th>Formule</th>
+                            <th>Unité SI</th>
+                            <th>Autres unités courantes</th>
+                        </tr>
+                        <tr>
+                            <td>Pression</td>
+                            <td>P = Force / Surface</td>
+                            <td>Pascal (Pa)</td>
+                            <td>bar, mbar, PSI</td>
+                        </tr>
+                        <tr>
+                            <td>Débit volumique</td>
+                            <td>Q = Volume / Temps</td>
+                            <td>m³/s</td>
+                            <td>L/min, L/h, m³/h</td>
+                        </tr>
+                        <tr>
+                            <td>Vitesse</td>
+                            <td>v = Distance / Temps</td>
+                            <td>m/s</td>
+                            <td>km/h, tr/min (RPM)</td>
+                        </tr>
+                        <tr>
+                            <td>Puissance</td>
+                            <td>P = Énergie / Temps</td>
+                            <td>Watt (W)</td>
+                            <td>kW, ch, MW</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="subsection-title">B. Les préfixes du système international</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Tableau des préfixes</h4>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Préfixe</th>
+                            <th>Symbole</th>
+                            <th>Facteur multiplicatif</th>
+                            <th>Exemple</th>
+                        </tr>
+                        <tr>
+                            <td>méga</td>
+                            <td>M</td>
+                            <td>× 1 000 000 (10⁶)</td>
+                            <td>1 MPa = 1 000 000 Pa</td>
+                        </tr>
+                        <tr>
+                            <td>kilo</td>
+                            <td>k</td>
+                            <td>× 1 000 (10³)</td>
+                            <td>1 kg = 1 000 g</td>
+                        </tr>
+                        <tr>
+                            <td>hecto</td>
+                            <td>h</td>
+                            <td>× 100 (10²)</td>
+                            <td>1 hPa = 100 Pa</td>
+                        </tr>
+                        <tr>
+                            <td>déca</td>
+                            <td>da</td>
+                            <td>× 10 (10¹)</td>
+                            <td>1 dam = 10 m</td>
+                        </tr>
+                        <tr>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>× 1 (10⁰)</td>
+                            <td>Unité de base</td>
+                        </tr>
+                        <tr>
+                            <td>déci</td>
+                            <td>d</td>
+                            <td>÷ 10 (10⁻¹)</td>
+                            <td>1 dm = 0,1 m</td>
+                        </tr>
+                        <tr>
+                            <td>centi</td>
+                            <td>c</td>
+                            <td>÷ 100 (10⁻²)</td>
+                            <td>1 cm = 0,01 m</td>
+                        </tr>
+                        <tr>
+                            <td>milli</td>
+                            <td>m</td>
+                            <td>÷ 1 000 (10⁻³)</td>
+                            <td>1 mm = 0,001 m</td>
+                        </tr>
+                        <tr>
+                            <td>micro</td>
+                            <td>µ</td>
+                            <td>÷ 1 000 000 (10⁻⁶)</td>
+                            <td>1 µm = 0,000001 m</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 class="subsection-title">C. Méthode de conversion</h3>
+
+                <div class="tip-box">
+                    <h4>✅ Méthode générale de conversion</h4>
+                    <p><strong>Étape 1:</strong> Identifier l'unité de départ et l'unité d'arrivée</p>
+                    <p><strong>Étape 2:</strong> Déterminer le facteur de conversion</p>
+                    <p><strong>Étape 3:</strong> Multiplier ou diviser par ce facteur</p>
+                    <p><strong>Étape 4:</strong> Vérifier la cohérence du résultat</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>📖 Exemple 1: Conversion de pression</h4>
+                    <p><strong>Problème:</strong> Convertir 150 bar en Pascal (Pa)</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>1 bar = 100 000 Pa = 10⁵ Pa</p>
+                    <div class="formula">150 bar = 150 × 100 000 Pa = 15 000 000 Pa = 1,5 × 10⁷ Pa</div>
+                    <p><strong>Vérification:</strong> 15 000 000 Pa = 15 MPa ✓</p>
+                </div>
+
+                <div class="example-box">
+                    <h4>📖 Exemple 2: Conversion de débit</h4>
+                    <p><strong>Problème:</strong> Convertir 45 L/min en m³/s</p>
+                    <p><strong>Solution:</strong></p>
+                    <p>1 L = 0,001 m³ = 10⁻³ m³</p>
+                    <p>1 min = 60 s</p>
+                    <div class="formula">
+                        45 L/min = 45 × 0,001 m³ / 60 s<br>
+                        = 0,045 m³ / 60 s<br>
+                        = 0,00075 m³/s<br>
+                        = 7,5 × 10⁻⁴ m³/s
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>📖 Exemple 3: Conversion de température</h4>
+                    <p><strong>Problème:</strong> Convertir 55°C en Kelvin (K)</p>
+                    <p><strong>Solution:</strong></p>
+                    <div class="formula">
+                        T(K) = T(°C) + 273,15<br>
+                        T(K) = 55 + 273,15 = 328,15 K ≈ 328 K
+                    </div>
+                    <p><strong>Note:</strong> On utilise souvent 273 comme approximation.</p>
+                </div>
+
+                <h3 class="subsection-title">D. Conversions particulières en maintenance</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Tableau de conversions courantes</h4>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Grandeur</th>
+                            <th>Conversion</th>
+                            <th>Application</th>
+                        </tr>
+                        <tr>
+                            <td>Pression</td>
+                            <td>1 bar = 100 000 Pa = 10⁵ Pa<br>1 PSI ≈ 6 895 Pa</td>
+                            <td>Circuits hydrauliques</td>
+                        </tr>
+                        <tr>
+                            <td>Débit</td>
+                            <td>1 L/min = 0,001/60 m³/s<br>1 m³/h = 1/3600 m³/s</td>
+                            <td>Pompes, compresseurs</td>
+                        </tr>
+                        <tr>
+                            <td>Vitesse rotation</td>
+                            <td>1 tr/min = 1 RPM<br>1 tr/s = 60 RPM</td>
+                            <td>Moteurs, broches</td>
+                        </tr>
+                        <tr>
+                            <td>Puissance</td>
+                            <td>1 ch ≈ 735,5 W<br>1 kW = 1 000 W</td>
+                            <td>Moteurs électriques</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Erreurs fréquentes à éviter</h4>
+                    <ul>
+                        <li>Ne pas confondre masse (kg) et poids (N)</li>
+                        <li>Attention aux grandeurs composées: L/min ≠ L/s</li>
+                        <li>Bien distinguer puissance (W) et énergie (J ou Wh)</li>
+                        <li>Ne pas oublier de convertir TOUTES les unités dans les formules</li>
+                        <li>Vérifier la cohérence dimensionnelle des résultats</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 4: J'APPLIQUE -->
+            <div class="section">
+                <h2 class="section-title">4️⃣ J'applique</h2>
+
+                <div class="application-box">
+                    <h4>🔧 Situation professionnelle complète</h4>
+                    <p><strong>Contexte:</strong> Vous devez vérifier le bon fonctionnement d'un circuit hydraulique. Le constructeur fournit les valeurs de référence en unités SI, mais vos instruments affichent d'autres unités.</p>
+                    
+                    <h4>Relevés effectués:</h4>
+                    <ul>
+                        <li>Pression pompe: 180 bar</li>
+                        <li>Débit huile: 60 L/min</li>
+                        <li>Température huile: 65°C</li>
+                        <li>Vitesse moteur: 1 450 tr/min</li>
+                    </ul>
+
+                    <h4>Valeurs de référence (constructeur):</h4>
+                    <ul>
+                        <li>Pression nominale: 1,8 × 10⁷ Pa</li>
+                        <li>Débit nominal: 1 × 10⁻³ m³/s</li>
+                        <li>Température max: 343 K</li>
+                        <li>Vitesse nominale: 24,17 tr/s</li>
+                    </ul>
+
+                    <h4>Travail à réaliser:</h4>
+                    <ol>
+                        <li>Convertir tous vos relevés en unités SI</li>
+                        <li>Comparer avec les valeurs de référence</li>
+                        <li>Identifier les écarts éventuels</li>
+                        <li>Conclure sur le bon fonctionnement de l'installation</li>
+                    </ol>
+                </div>
+
+                <div class="tip-box">
+                    <h4>💡 Conseils pour la résolution</h4>
+                    <ul>
+                        <li>Procédez méthodiquement, une conversion à la fois</li>
+                        <li>Notez les facteurs de conversion utilisés</li>
+                        <li>Utilisez la notation scientifique pour les grands nombres</li>
+                        <li>Vérifiez vos calculs avec une calculatrice</li>
+                        <li>Présentez vos résultats de manière professionnelle</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 5: SYNTHÈSE -->
+            <div class="section">
+                <h2 class="section-title">5️⃣ Synthèse professionnelle</h2>
+
+                <div class="comprehension-box">
+                    <h4>📝 Points clés à retenir</h4>
+                    <ol>
+                        <li>Les grandeurs physiques en maintenance sont régies par le système international (SI)</li>
+                        <li>Les préfixes permettent d'exprimer facilement les multiples et sous-multiples</li>
+                        <li>La conversion nécessite une méthode rigoureuse et systématique</li>
+                        <li>La vérification des unités est essentielle pour la sécurité et le diagnostic</li>
+                        <li>Les instruments de mesure peuvent afficher différentes unités selon le contexte</li>
+                    </ol>
+                </div>
+
+                <div class="context-pro">
+                    <h3>🎯 Compétences professionnelles développées</h3>
+                    <ul>
+                        <li>✓ Lecture et interprétation de mesures industrielles</li>
+                        <li>✓ Conversion entre systèmes d'unités</li>
+                        <li>✓ Vérification de la cohérence des mesures</li>
+                        <li>✓ Communication technique précise</li>
+                        <li>✓ Diagnostic basé sur des données chiffrées</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a href="premiere-maths.html" class="btn btn-secondary">← Retour au sommaire</a>
+                <a href="exercices-premiere-chapitre2-mesures-conversions.html" class="btn btn-primary">Accéder aux exercices →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>La Salle Saint-Nicolas - Issy-les-Moulineaux</strong></p>
+            <p>Co-intervention Maths / MSPC - Première</p>
+            <p>© 2025-2026 - Erick MORMIN - EKM Conseils</p>
+        </div>
+    </div>
+</body>
+</html>

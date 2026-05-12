@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Corrigé – Co-Intervention Maths / MSPC – Période 1</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script type="text/javascript" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      padding: 2em;
+      max-width: 900px;
+      margin: auto;
+      background: #f4f4f4;
+    }
+    h1, h2, h3 {
+      color: #2c3e50;
+    }
+    .corrige {
+      background: #fff;
+      padding: 1.5em;
+      border-left: 6px solid #27ae60;
+      margin-bottom: 2em;
+      box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    }
+    code {
+      background: #eee;
+      padding: 0.1em 0.3em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>✅ Corrigé – Livret d’exercices</h1>
+<h2>Période 1 – Lecture de plans et repérage dans l’espace</h2>
+<p><strong>Classe :</strong> Première MSPC</p>
+
+<div class="corrige">
+  <h3>📝 Exercice 1 – Lecture de plan et symboles</h3>
+  <ul>
+    <li>🔲 : Capteur de température</li>
+    <li>🔻 : Vanne de régulation</li>
+    <li>🔧 : Pompe ou point d’intervention mécanique</li>
+  </ul>
+  <p><strong>Élément en (6 ; 4)</strong> : Capteur de température secondaire (par exemple sur le retour de circuit).</p>
+  <p><strong>Composant le plus proche de la chaudière</strong> : Très probablement la pompe ou la vanne située à (5 ; 1), selon le plan.</p>
+</div>
+
+<div class="corrige">
+  <h3>📐 Exercice 2 – Repérage dans un plan orthonormé</h3>
+  <ul>
+    <li>Points à placer : C (2 ; 1), P (5 ; 1), V (5 ; 4).</li>
+    <li>Segments : [C ; P] horizontal, [P ; V] vertical, [C ; V] diagonal.</li>
+    <li><strong>Triangle formé :</strong> Triangle rectangle en P.</li>
+    <li><strong>Justification :</strong> Les segments [C ; P] et [P ; V] sont perpendiculaires.</li>
+  </ul>
+</div>
+
+<div class="corrige">
+  <h3>📏 Exercice 3 – Calcul de distances</h3>
+  <p>Formule utilisée :</p>
+  <p>\[
+  AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+  \]</p>
+  <ul>
+    <li><strong>C → P :</strong>  
+      \[
+      \sqrt{(5 - 2)^2 + (1 - 1)^2} = \sqrt{9 + 0} = 3 \text{ unités}
+      \]</li>
+    <li><strong>P → V :</strong>  
+      \[
+      \sqrt{(5 - 5)^2 + (4 - 1)^2} = \sqrt{0 + 9} = 3 \text{ unités}
+      \]</li>
+    <li><strong>C → V :</strong>  
+      \[
+      \sqrt{(5 - 2)^2 + (4 - 1)^2} = \sqrt{9 + 9} = \sqrt{18} ≈ 4,24 \text{ unités}
+      \]</li>
+  </ul>
+  <p><strong>Réponse :</strong> Le tuyau le plus long est entre le Capteur C et la Vanne V.</p>
+</div>
+
+<div class="corrige">
+  <h3>🔢 Exercice 4 – Proportionnalité et échelle</h3>
+  <p><strong>Échelle 1:25</strong> → 1 cm sur le plan = 25 cm en réel.</p>
+  <p><strong>Distance réelle :</strong>  
+    \[
+    4,2 \times 25 = 105 \text{ cm} = 1,05 \text{ m}
+    \]</p>
+  <p><strong>Avec 20% de marge :</strong>  
+    \[
+    1,05 \times 1,20 = 1,26 \text{ m}
+    \]</p>
+  <p><strong>Réponse :</strong> Il faut prévoir environ <strong>1,30 m</strong> de gaine.</p>
+</div>
+
+<div class="corrige">
+  <h3>🧪 Exercice 5 – Étude de cas professionnelle</h3>
+  <ul>
+    <li><strong>Position du capteur :</strong> (6 ; 4)</li>
+    <li><strong>Distance depuis (0 ; 0) :</strong>  
+      \[
+      \sqrt{(6)^2 + (4)^2} = \sqrt{36 + 16} = \sqrt{52} ≈ 7,21 \text{ unités}
+      \]</li>
+    <li><strong>Outils nécessaires :</strong> Règle, tournevis, clé à molette, multimètre, câble électrique.</li>
+    <li><strong>Devis estimatif :</strong>  
+      - Câble : 7,21 m arrondi à 8 m  
+      - Prix câble : 2 €/m → 16 €  
+      - Main d'œuvre (1h) : 40 €  
+      - <strong>Total estimé :</strong> 56 € HT</li>
+  </ul>
+</div>
+
+<div class="corrige">
+  <h3>🧠 Exercice bonus – Synthèse</h3>
+  <p>Réponse type attendue :</p>
+  <ul>
+    <li><strong>Lire un plan :</strong> Pour comprendre l’environnement d’intervention, localiser rapidement un élément.</li>
+    <li><strong>Coordonnées :</strong> Pour communiquer des positions précises sans ambiguïté.</li>
+    <li><strong>Échelles :</strong> Pour effectuer des calculs fiables à partir de documents réduits.</li>
+  </ul>
+</div>
+
+</body>
+</html>

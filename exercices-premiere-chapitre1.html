@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices - Chapitre 1 - Première MSPC</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script type="text/javascript" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .exercice {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .exercice h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .exercice h3 {
+            color: #764ba2;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .exercice ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .exercice li {
+            margin-bottom: 0.5rem;
+        }
+
+        .objectif {
+            background: #e8f5e9;
+            padding: 0.8rem;
+            border-left: 4px solid #4caf50;
+            margin: 1rem 0;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<script src="script.js" defer></script>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Livret d'exercices – Co-Intervention Maths / MSPC</h1>
+            <p><strong>Chapitre 1 : Lecture de plans et repérage dans l'espace</strong></p>
+            <p>Classe : Première MSPC</p>
+            <p>Activité support : Intervention sur un système de chauffage industriel</p>
+        </div>
+
+        <div class="content">
+            <a href="premiere-maths.html" class="back-link">← Retour au sommaire Première</a>
+
+            <div class="exercice">
+                <h2>📋 Exercice 1 – Lecture de plan et symboles</h2>
+                <div class="objectif">Objectif : Identifier des éléments sur un schéma technique.</div>
+                
+                <p><em>Document fourni par le professeur : plan simplifié d'un système de chauffage.</em></p>
+
+                <p style="margin-top: 1rem;">Indique la signification des symboles suivants présents sur le plan :</p>
+                <ul>
+                    <li>🟦 : ...........................................................</li>
+                    <li>🔻 : ...........................................................</li>
+                    <li>🔧 : ...........................................................</li>
+                </ul>
+
+                <p style="margin-top: 1rem;">Quel est l'élément situé à la position <strong>(6 ; 4)</strong> sur le plan ?</p>
+                <p>Quel composant est situé le plus proche de la chaudière ?</p>
+            </div>
+
+            <div class="exercice">
+                <h2>📐 Exercice 2 – Repérage dans un plan orthonormé</h2>
+                <div class="objectif">Objectif : Savoir utiliser des coordonnées pour localiser des points.</div>
+                
+                <p>Voici les coordonnées de 3 composants :</p>
+                <ul>
+                    <li>Capteur C : (2 ; 1)</li>
+                    <li>Pompe P : (5 ; 1)</li>
+                    <li>Vanne V : (5 ; 4)</li>
+                </ul>
+
+                <ul style="margin-top: 1rem;">
+                    <li>Représente ces points sur le repère fourni.</li>
+                    <li>Trace les segments [C ; P], [P ; V] et [C ; V].</li>
+                    <li>Quel triangle est formé ? Quelle est sa nature (rectangle, isocèle…) ?</li>
+                </ul>
+            </div>
+
+            <div class="exercice">
+                <h2>🔧 Exercice 3 – Calcul de distances sur le plan</h2>
+                <div class="objectif">Objectif : Utiliser la formule mathématique dans un repère orthonormé.</div>
+
+                <p>Utilise la formule :</p>
+                <p style="text-align: center; margin: 1.5rem 0; font-size: 1.2rem;">
+                    \[
+                    AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+                    \]
+                </p>
+
+                <p>Calcule la distance entre :</p>
+                <ul>
+                    <li>Capteur C (2 ; 1) et Pompe P (5 ; 1)</li>
+                    <li>Pompe P (5 ; 1) et Vanne V (5 ; 4)</li>
+                    <li>Capteur C (2 ; 1) et Vanne V (5 ; 4)</li>
+                </ul>
+                <p style="margin-top: 1rem;">Quel est le plus long tuyau à poser ?</p>
+            </div>
+
+            <div class="exercice">
+                <h2>🔢 Exercice 4 – Proportionnalité et échelle</h2>
+                <div class="objectif">Objectif : Calculer la distance réelle à partir d'un plan.</div>
+
+                <p><strong>Données :</strong></p>
+                <ul>
+                    <li>Le plan est à l'échelle 1:25</li>
+                    <li>La distance entre la chaudière et le capteur est de 4,2 cm sur le plan</li>
+                </ul>
+
+                <ul style="margin-top: 1rem;">
+                    <li>Quelle est la distance réelle ?</li>
+                    <li>Si tu dois poser une gaine électrique entre ces deux composants, quelle longueur prévoir en mètre (en tenant compte de 20 % de marge) ?</li>
+                </ul>
+            </div>
+
+            <div class="exercice">
+                <h2>🧪 Exercice 5 – Étude de cas professionnelle</h2>
+                <div class="objectif">Objectif : Travailler sur un cas d'intervention réel.</div>
+
+                <p>Un client appelle pour un dysfonctionnement détecté par le capteur de température.</p>
+                <ul>
+                    <li>Retrouve sa position exacte sur le plan.</li>
+                    <li>Calcule la distance à parcourir depuis le local technique situé en (0 ; 0).</li>
+                    <li>Liste les outils nécessaires pour cette intervention (règle, tournevis, tuyau, etc.).</li>
+                    <li>Propose un devis estimatif (longueur de câble × prix au mètre, main d'œuvre, etc.).</li>
+                </ul>
+            </div>
+
+            <div class="exercice">
+                <h2>🧠 Exercice bonus – Question de synthèse</h2>
+                <ul>
+                    <li>Explique avec tes mots pourquoi il est important, en maintenance, de :</li>
+                    <ul style="margin-left: 2rem;">
+                        <li>Savoir lire un plan</li>
+                        <li>Utiliser des coordonnées</li>
+                        <li>Comprendre les échelles</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <div class="exercice">
+                <h2>🧰 Matériel recommandé</h2>
+                <ul>
+                    <li>Règle graduée</li>
+                    <li>Calculatrice</li>
+                    <li>Rapporteur</li>
+                    <li>Plan technique fourni</li>
+                </ul>
+            </div>
+
+            <div class="image-container">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Plan technique simplifié – Système de chauffage industriel</h3>
+                <img src="annexe_plan_technique_mspc.png" alt="Plan technique MSPC">
+            </div>
+
+            <div class="image-container">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Grille de repérage orthonormée</h3>
+                <img src="annexe_grille_reperage_mspc.png" alt="Grille de repérage MSPC">
+            </div>
+
+            <a href="premiere-maths.html" class="back-link">← Retour au sommaire Première</a>
+        </div>
+
+            <!-- Footer injecté par script.js -->
+    </div>
+</body>
+</html>

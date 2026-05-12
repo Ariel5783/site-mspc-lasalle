@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Lecture de plans et repérage - Seconde MSPC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    
+    <link rel="stylesheet" href="cours.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<script src="script.js" defer></script>
+<body>
+    <!-- Navigation -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html" class="breadcrumb-link">🏠 Accueil</a>
+            <span class="separator">›</span>
+            <a href="seconde-maths.html" class="breadcrumb-link">Seconde Maths</a>
+            <span class="separator">›</span>
+            <span class="current">Cours : Plans et repérage</span>
+        </div>
+    </nav>
+
+    <!-- En-tête du cours -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge">Seconde MSPC</span>
+                <span class="badge">Période 1</span>
+                <span class="badge">Maths & MSPC</span>
+            </div>
+            <h1 class="cours-title">Lecture de plans et repérage dans l'espace</h1>
+            <p class="cours-description">Intervention sur un système de chauffage industriel</p>
+            <p class="cours-meta-info" style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 0.5rem;">
+                Période 1 - Année 2025-2026 - La Salle Saint-Nicolas
+            </p>
+        </div>
+    </header>
+
+    <!-- Sommaire -->
+    <nav class="table-of-contents" style="background: white; padding: 1.5rem; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);">
+        <div class="container">
+            <h2 style="font-family: var(--font-display); color: var(--primary-blue); margin-bottom: 1rem;">📑 Sommaire du cours</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+                <a href="#intro" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">✍️ Introduction</a>
+                <a href="#contexte" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">🔧 Contexte professionnel</a>
+                <a href="#partie1" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">📋 Partie 1 : Lire un plan</a>
+                <a href="#partie2" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">📍 Partie 2 : Repérage</a>
+                <a href="#partie3" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">📏 Partie 3 : Mesures</a>
+                <a href="#partie4" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">📊 Partie 4 : Échelles</a>
+                <a href="#partie5" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">🧪 Partie 5 : Application</a>
+                <a href="#competences" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">🎯 Compétences</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- Section Introduction -->
+            <section id="intro" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">✍️</span>
+                    Introduction
+                </h2>
+                <div class="section-content">
+                    <p>Dans le métier de <strong>technicien de maintenance</strong>, il est essentiel de savoir lire un plan technique ou un schéma d'installation. Que ce soit pour localiser un composant, effectuer une mesure ou intervenir efficacement, les mathématiques (géométrie, repérage, proportionnalité) sont des <strong>outils indispensables</strong>.</p>
+                    
+                    <div class="key-point">
+                        <strong>📚 Dans ce cours, tu vas apprendre à :</strong>
+                        <ul>
+                            <li>Lire et interpréter un plan ou un schéma technique</li>
+                            <li>Utiliser un repère orthonormé pour te situer dans l'espace</li>
+                            <li>Mesurer des longueurs et calculer des distances</li>
+                            <li>Appliquer des échelles de réduction ou d'agrandissement</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Contexte professionnel -->
+            <section id="contexte" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">🔧</span>
+                    Contexte professionnel
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-info">
+                        <strong>👨‍🔧 Situation professionnelle</strong>
+                        <p>Un technicien doit intervenir sur une panne détectée dans un système de chauffage industriel.</p>
+                    </div>
+
+                    <h3>Avant d'intervenir, le technicien doit :</h3>
+                    <div class="checklist">
+                        <ul>
+                            <li>✅ Consulter le <strong>plan d'implantation</strong> des différents composants (chaudière, pompe, vannes, capteurs...)</li>
+                            <li>✅ Repérer la <strong>position exacte</strong> du composant concerné</li>
+                            <li>✅ Mesurer la <strong>distance à parcourir</strong> pour le remplacement</li>
+                            <li>✅ Calculer la <strong>longueur de câble ou de tuyau</strong> nécessaire</li>
+                        </ul>
+                    </div>
+
+                    <div class="note">
+                        <p><strong>💡 Note importante :</strong> Sans plan ni repérage précis, le technicien perdrait du temps et risquerait des erreurs coûteuses.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partie 1 -->
+            <section id="partie1" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    Lire un plan ou un schéma technique
+                </h2>
+                <div class="section-content">
+                    <h3>Qu'est-ce qu'un plan technique ?</h3>
+                    <ul>
+                        <li>Un plan technique est une <strong>représentation graphique</strong> d'un système vu de dessus ou en coupe</li>
+                        <li>Il est souvent accompagné d'une <strong>légende</strong> (symboles normalisés)</li>
+                        <li>Il peut être <strong>à l'échelle</strong> (exemple : 1 cm sur le plan = 1 m dans la réalité)</li>
+                        <li>On y trouve des <strong>repères orthonormés</strong> (axes X et Y)</li>
+                    </ul>
+
+                    <div class="definition-box" style="background: #E3F2FD; padding: 1.5rem; border-left: 4px solid var(--primary-blue); margin: 1.5rem 0; border-radius: 8px;">
+                        <h3 style="margin-top: 0; color: var(--primary-blue);">🧠 À retenir</h3>
+                        <p><strong>Échelle</strong> = rapport entre la distance sur le plan et la distance réelle.</p>
+                        <p class="formula">Exemple : Échelle 1:50 → 1 cm sur le plan = 50 cm dans la réalité</p>
+                        <p style="margin-bottom: 0;"><strong>Symbole technique</strong> : chaque élément a un symbole normalisé (vanne, pompe, chaudière...)</p>
+                    </div>
+
+                    <h3>Symboles courants en maintenance</h3>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Symbole</th>
+                                    <th>Signification</th>
+                                    <th>Utilisation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>□</td>
+                                    <td>Chaudière</td>
+                                    <td>Élément principal de chauffage</td>
+                                </tr>
+                                <tr>
+                                    <td>▼</td>
+                                    <td>Pompe</td>
+                                    <td>Fait circuler le fluide</td>
+                                </tr>
+                                <tr>
+                                    <td>🔧</td>
+                                    <td>Vanne</td>
+                                    <td>Ouvre/ferme un circuit</td>
+                                </tr>
+                                <tr>
+                                    <td>●</td>
+                                    <td>Capteur</td>
+                                    <td>Mesure (température, pression...)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partie 2 -->
+            <section id="partie2" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    Repérage dans un plan orthonormé
+                </h2>
+                <div class="section-content">
+                    <h3>Le repère orthonormé</h3>
+                    <div class="two-columns">
+                        <div>
+                            <p>Un <strong>repère orthonormé</strong> est un système de coordonnées avec deux axes perpendiculaires :</p>
+                            <ul>
+                                <li><strong>Axe X</strong> (horizontal) : les abscisses</li>
+                                <li><strong>Axe Y</strong> (vertical) : les ordonnées</li>
+                            </ul>
+                            <p>Chaque point sur le plan peut être identifié par des <strong>coordonnées (x ; y)</strong>.</p>
+                        </div>
+                        <div class="info-box">
+                            <strong>📝 Exemple pratique</strong>
+                            <p>Un capteur de température est situé en <strong>(6 ; 4)</strong></p>
+                            <p style="margin: 0;">➡️ 6 unités à droite de l'origine<br>➡️ 4 unités vers le haut</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning" style="margin-top: 1.5rem;">
+                        <strong>⚠️ Attention à l'ordre !</strong>
+                        <p>Les coordonnées s'écrivent toujours <strong>(x ; y)</strong> : d'abord l'abscisse, puis l'ordonnée.</p>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Comment placer un point ?</h3>
+                    <div class="calcul-box">
+                        <p><strong>Méthode en 3 étapes :</strong></p>
+                        <ol>
+                            <li>Partir de l'origine (0 ; 0)</li>
+                            <li>Se déplacer horizontalement de <var>x</var> unités (positif = droite, négatif = gauche)</li>
+                            <li>Se déplacer verticalement de <var>y</var> unités (positif = haut, négatif = bas)</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partie 3 -->
+            <section id="partie3" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    Mesurer des longueurs et des distances
+                </h2>
+                <div class="section-content">
+                    <h3>Formule de calcul de distance</h3>
+                    <p>Pour mesurer une distance entre deux points <strong>A</strong> et <strong>B</strong> dans un repère orthonormé, on utilise la formule :</p>
+
+                    <div class="definition-box">
+                        <p class="formula" style="font-size: 1.2rem; text-align: center; padding: 1rem; background: white; border-radius: 8px;">
+                            AB = √[(x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)²]
+                        </p>
+                    </div>
+
+                    <div class="calcul-box" style="margin-top: 1.5rem;">
+                        <h3>📐 Exemple détaillé</h3>
+                        <p>Calculons la distance entre le Capteur C(2 ; 1) et la Pompe P(5 ; 1) :</p>
+                        <ul class="calcul-steps">
+                            <li>x<sub>C</sub> = 2 et y<sub>C</sub> = 1</li>
+                            <li>x<sub>P</sub> = 5 et y<sub>P</sub> = 1</li>
+                            <li>CP = √[(5−2)² + (1−1)²]</li>
+                            <li>CP = √[3² + 0²]</li>
+                            <li>CP = √9 = <strong>3 unités</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="note" style="margin-top: 1.5rem;">
+                        <p><strong>💡 Cas particulier :</strong> Si deux points ont la même ordonnée (même <var>y</var>), la distance est simplement la différence des abscisses. Si deux points ont la même abscisse (même <var>x</var>), la distance est la différence des ordonnées.</p>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Mesurer un angle</h3>
+                    <p>Pour mesurer un angle, on peut utiliser :</p>
+                    <ul>
+                        <li>Un <strong>rapporteur</strong> sur le plan papier</li>
+                        <li>Les <strong>propriétés géométriques</strong> (triangle rectangle, angle droit, etc.)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Partie 4 -->
+            <section id="partie4" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    Proportionnalité et échelles
+                </h2>
+                <div class="section-content">
+                    <h3>Comprendre les échelles</h3>
+                    <p>Les plans sont souvent réduits ou agrandis selon une <strong>échelle</strong>.</p>
+
+                    <div class="examples-grid">
+                        <div class="example-box">
+                            <strong>Échelle 1:100</strong>
+                            <p>1 cm sur le plan = 100 cm (1 m) en réalité</p>
+                        </div>
+                        <div class="example-box">
+                            <strong>Échelle 1:50</strong>
+                            <p>1 cm sur le plan = 50 cm en réalité</p>
+                        </div>
+                        <div class="example-box">
+                            <strong>Échelle 1:25</strong>
+                            <p>1 cm sur le plan = 25 cm en réalité</p>
+                        </div>
+                    </div>
+
+                    <div class="definition-box" style="margin-top: 1.5rem;">
+                        <h3>Formule générale</h3>
+                        <p class="formula">Distance réelle = Distance sur le plan × Coefficient d'échelle</p>
+                    </div>
+
+                    <div class="calcul-box" style="margin-top: 1.5rem;">
+                        <h3>📌 Exemple pratique</h3>
+                        <p><strong>Situation :</strong> Sur un plan à l'échelle 1:50, une longueur mesurée est de 3,5 cm.</p>
+                        <p><strong>Question :</strong> Quelle est la distance réelle ?</p>
+                        <ul class="calcul-steps">
+                            <li>Échelle : 1:50 → 1 cm = 50 cm réel</li>
+                            <li>Distance mesurée : 3,5 cm</li>
+                            <li>Distance réelle = 3,5 × 50 = <strong>175 cm = 1,75 m</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info" style="margin-top: 1.5rem;">
+                        <strong>💡 Astuce professionnelle</strong>
+                        <p>En maintenance, on prévoit toujours une <strong>marge de sécurité</strong> (généralement 10% à 20%) pour les câbles et tuyaux afin de compenser les courbures et fixations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partie 5 -->
+            <section id="partie5" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    Application professionnelle
+                </h2>
+                <div class="section-content">
+                    <div class="alert alert-warning">
+                        <strong>🔧 Situation professionnelle</strong>
+                        <p>Voici un extrait simplifié d'un plan d'installation de chauffage industriel.</p>
+                    </div>
+
+                    <h3>🛠️ Objectifs de l'activité</h3>
+                    <div class="checklist">
+                        <ul>
+                            <li>✅ Identifier les composants sur le plan</li>
+                            <li>✅ Repérer leur position dans un repère (X ; Y)</li>
+                            <li>✅ Mesurer la longueur de tuyau entre deux éléments</li>
+                            <li>✅ Calculer les distances réelles avec l'échelle</li>
+                        </ul>
+                    </div>
+
+                    <div class="note" style="margin-top: 1.5rem;">
+                        <p><strong>👉 Cette activité sera complétée en atelier</strong> avec ton professeur de MSPC.</p>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 1.5rem;">
+                        <strong>🧰 Matériel nécessaire :</strong>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>Règle graduée</li>
+                            <li>Rapporteur</li>
+                            <li>Calculatrice</li>
+                            <li>Plan technique fourni par le professeur</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compétences -->
+            <section id="competences" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">🎯</span>
+                    Compétences mobilisées
+                </h2>
+                <div class="section-content">
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Compétence</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Repérer</strong></td>
+                                    <td>Utiliser des coordonnées dans un repère orthonormé</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mesurer</strong></td>
+                                    <td>Longueurs, angles, distances sur un plan</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Calculer</strong></td>
+                                    <td>Appliquer une formule (distance, échelle)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Appliquer</strong></td>
+                                    <td>Utiliser une échelle de plan pour déterminer une grandeur réelle</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lire</strong></td>
+                                    <td>Interpréter un plan ou un schéma technique</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="key-point" style="margin-top: 2rem;">
+                        <strong>✍️ À faire en autonomie</strong>
+                        <ul>
+                            <li>Revois les formules et définitions de ce cours</li>
+                            <li>Observe un plan fourni par ton enseignant</li>
+                            <li>Localise les composants indiqués</li>
+                            <li>Fais des calculs de distances</li>
+                            <li>Prépare-toi pour les exercices pratiques</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Actions de fin de cours -->
+    <section class="cours-actions">
+        <div class="container">
+            <div class="actions-grid">
+                <a href="exercices-seconde-periode1.html" class="action-card">
+                    <span class="action-icon">✏️</span>
+                    <strong>Exercices d'application</strong>
+                    <p>5 exercices progressifs pour s'entraîner</p>
+                </a>
+                <a href="#" class="action-card" onclick="window.print(); return false;">
+                    <span class="action-icon">🖨️</span>
+                    <strong>Imprimer le cours</strong>
+                    <p>Version optimisée pour l'impression</p>
+                </a>
+                <a href="seconde-maths.html" class="action-card">
+                    <span class="action-icon">📚</span>
+                    <strong>Retour aux cours</strong>
+                    <p>Voir tous les cours de maths</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+      <!-- Footer injecté par script.js -->
+        <!-- Footer injecté par script.js -->
+
+    <script src="script.js"></script>
+</body>
+</html>

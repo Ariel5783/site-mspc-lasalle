@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrigé - Chapitre 1 - Première MSPC</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script type="text/javascript" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .corrige {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 10px;
+            border-left: 6px solid #27ae60;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .corrige h2 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .corrige h3 {
+            color: #229954;
+            margin: 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        .corrige ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .corrige li {
+            margin-bottom: 0.5rem;
+        }
+
+        .correction {
+            background: #e8f5e9;
+            padding: 1rem;
+            border-left: 4px solid #4caf50;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .correction h3 {
+            color: #2e7d32;
+            margin-bottom: 0.8rem;
+        }
+
+        .formule {
+            text-align: center;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ Corrigé – Livret d'exercices</h1>
+            <p><strong>Chapitre 1 – Lecture de plans et repérage dans l'espace</strong></p>
+            <p>Classe : Première MSPC</p>
+        </div>
+
+        <div class="content">
+            <a href="premiere-maths.html" class="back-link">← Retour au sommaire Première</a>
+
+            <div class="corrige">
+                <h2>📋 Exercice 1 – Lecture de plan et symboles</h2>
+                
+                <div class="correction">
+                    <h3>✅ Correction détaillée :</h3>
+                    <ul>
+                        <li><strong>🟦 Chaudière</strong> : C'est l'élément principal qui chauffe l'eau dans le système. Elle est souvent représentée par un carré.</li>
+                        <li><strong>🔻 Pompe</strong> : Permet de faire circuler le fluide dans les tuyaux. Placée à (5;1).</li>
+                        <li><strong>🔧 Vanne</strong> : Sert à ouvrir ou fermer un circuit. Elle est située à (5;4).</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Élément en (5;4)</strong> : Il s'agit de la <em>vanne</em>.</p>
+                    <p><strong>Composant le plus proche de la chaudière (3;2)</strong> : Le capteur en (2;1), car la distance est √((3−2)²+(2−1)²) = √2 ≈ 1,41 unité.</p>
+                </div>
+            </div>
+
+            <div class="corrige">
+                <h2>📐 Exercice 2 – Repérage dans un plan orthonormé</h2>
+                
+                <div class="correction">
+                    <h3>✅ Correction détaillée :</h3>
+                    <p>Les points C(2;1), P(5;1), V(5;4) forment un triangle :</p>
+                    <ul>
+                        <li>[C;P] est horizontal, longueur 3</li>
+                        <li>[P;V] est vertical, longueur 3</li>
+                        <li>[C;V] est en diagonale, longueur √18 ≈ 4,24</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Nature du triangle</strong> : triangle rectangle isocèle (2 côtés égaux, un angle droit).</p>
+                </div>
+            </div>
+
+            <div class="corrige">
+                <h2>🔧 Exercice 3 – Calcul de distances</h2>
+                
+                <div class="correction">
+                    <h3>✅ Correction détaillée :</h3>
+                    <p>Formule utilisée :</p>
+                    <div class="formule">
+                        \[
+                        AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+                        \]
+                    </div>
+                    
+                    <ul>
+                        <li><strong>C → P :</strong>  
+                        \[
+                        \sqrt{(5 - 2)^2 + (1 - 1)^2} = \sqrt{9 + 0} = 3 \text{ unités}
+                        \]</li>
+                        <li><strong>P → V :</strong>  
+                        \[
+                        \sqrt{(5 - 5)^2 + (4 - 1)^2} = \sqrt{0 + 9} = 3 \text{ unités}
+                        \]</li>
+                        <li><strong>C → V :</strong>  
+                        \[
+                        \sqrt{(5 - 2)^2 + (4 - 1)^2} = \sqrt{9 + 9} = \sqrt{18} \approx 4,24 \text{ unités}
+                        \]</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Réponse :</strong> Le tuyau le plus long est entre le Capteur C et la Vanne V.</p>
+                </div>
+            </div>
+
+            <div class="corrige">
+                <h2>🔢 Exercice 4 – Proportionnalité et échelle</h2>
+                
+                <div class="correction">
+                    <h3>✅ Correction détaillée :</h3>
+                    <p><strong>Échelle 1:25</strong> → 1 cm sur le plan = 25 cm en réel.</p>
+                    <p><strong>Distance réelle :</strong>  
+                    \[
+                    4,2 \times 25 = 105 \text{ cm} = 1,05 \text{ m}
+                    \]</p>
+                    <p><strong>Avec 20% de marge :</strong>  
+                    \[
+                    1,05 \times 1,20 = 1,26 \text{ m}
+                    \]</p>
+                    <p><strong>Réponse :</strong> Il faut prévoir environ <strong>1,30 m</strong> de gaine.</p>
+                </div>
+            </div>
+
+            <div class="corrige">
+                <h2>🧪 Exercice 5 – Étude de cas professionnelle</h2>
+                
+                <div class="correction">
+                    <h3>✅ Correction détaillée :</h3>
+                    <ul>
+                        <li><strong>Position du capteur :</strong> (6 ; 4)</li>
+                        <li><strong>Distance depuis (0 ; 0) :</strong>  
+                        \[
+                        \sqrt{(6)^2 + (4)^2} = \sqrt{36 + 16} = \sqrt{52} \approx 7,21 \text{ unités}
+                        \]</li>
+                        <li><strong>Outils nécessaires :</strong> Règle, tournevis, clé à molette, multimètre, câble électrique.</li>
+                        <li><strong>Devis estimatif :</strong>  
+                        <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                            <li>Câble : 7,21 m arrondi à 8 m</li>
+                            <li>Prix câble : 2 €/m → 16 €</li>
+                            <li>Main d'œuvre (1h) : 40 €</li>
+                            <li><strong>Total estimé :</strong> 56 € HT</li>
+                        </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="corrige">
+                <h2>🧠 Exercice bonus – Synthèse</h2>
+                
+                <div class="correction">
+                    <h3>✅ Réponse type attendue :</h3>
+                    <ul>
+                        <li><strong>Lire un plan :</strong> Pour comprendre l'environnement d'intervention, localiser rapidement un élément.</li>
+                        <li><strong>Coordonnées :</strong> Pour communiquer des positions précises sans ambiguïté.</li>
+                        <li><strong>Échelles :</strong> Pour effectuer des calculs fiables à partir de documents réduits.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <a href="premiere-maths.html" class="back-link">← Retour au sommaire Première</a>
+        </div>
+
+            <!-- Footer injecté par script.js -->
+    </div>
+</body>
+</html>

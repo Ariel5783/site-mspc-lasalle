@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonctions & Température d'un Four Industriel - MSPC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    
+    <link rel="stylesheet" href="cours.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<script src="script.js" defer></script>
+<body>
+    <!-- Navigation -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html" class="breadcrumb-link">🏠 Accueil</a>
+            <span class="separator">›</span>
+            <a href="seconde-maths.html" class="breadcrumb-link">Seconde Maths</a>
+            <span class="separator">›</span>
+            <span class="current">Cours : Four Industriel</span>
+        </div>
+    </nav>
+
+    <!-- En-tête du cours -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge">Seconde MSPC</span>
+                <span class="badge">Période 4</span>
+                <span class="badge">Maths & MSPC</span>
+            </div>
+            <h1 class="cours-title">Fonctions & Température d'un Four Industriel</h1>
+            <p class="cours-description">Comprendre la montée en température d'un four industriel à travers l'étude des fonctions</p>
+            <p class="cours-meta-info" style="color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 0.5rem;">
+                Version 2.0 - 07/12/2025 - La Salle Saint-Nicolas
+            </p>
+        </div>
+    </header>
+
+    <!-- Sommaire -->
+    <nav class="table-of-contents" style="background: white; padding: 1.5rem; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);">
+        <div class="container">
+            <h2 style="font-family: var(--font-display); color: var(--primary-blue); margin-bottom: 1rem;">📑 Sommaire du cours</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+                <a href="#intro" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">1. Introduction</a>
+                <a href="#releves" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">2. Relevés</a>
+                <a href="#courbe" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">3. Courbe</a>
+                <a href="#analyse" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">4. Analyse</a>
+                <a href="#taux" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">5. Taux moyen</a>
+                <a href="#fonctions" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">6. Fonctions</a>
+                <a href="#modelisation" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">7. Modélisation</a>
+                <a href="#conclusion" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">8. Conclusion pro</a>
+                <a href="#donnees-csv" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">9. Données CSV</a>
+                <a href="#glossaire" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">10. Glossaire</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- Section 1 -->
+            <section id="intro" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    Pourquoi surveiller la température d'un four en maintenance ?
+                </h2>
+                <div class="section-content">
+                    <div class="key-point" role="note" aria-label="Contexte métier">
+                        <strong>🎯 Contexte professionnel</strong>
+                        <p>En maintenance préventive, la courbe de chauffe garantit qualité, sécurité et durée de vie des équipements.</p>
+                    </div>
+
+                    <p>Dans un atelier industriel, certains équipements comme les <strong>fours</strong>, les <strong>tunnels de chauffe</strong> ou les <strong>chaudières</strong> doivent atteindre une température précise pour fonctionner correctement. Une mauvaise montée en température peut entraîner des défauts de production, une perte de qualité ou révéler un dysfonctionnement matériel.</p>
+                    
+                    <h3>Anomalies possibles et leurs causes</h3>
+
+                    <div class="alert alert-warning" role="alert" aria-label="Montée trop lente">
+                        <strong>⚠️ Montée trop lente peut indiquer :</strong>
+                        <ul>
+                            <li>Résistance fatiguée ou hors service</li>
+                            <li>Perte d'isolation thermique</li>
+                            <li>Alimentation électrique insuffisante</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-danger" role="alert" aria-label="Montée trop rapide">
+                        <strong>🔥 Montée trop rapide peut indiquer :</strong>
+                        <p>Une régulation défaillante ou mal paramétrée</p>
+                    </div>
+
+                    <div class="alert alert-info" role="alert" aria-label="Oscillations">
+                        <strong>📊 Oscillations (montée/descente répétée) peuvent signaler :</strong>
+                        <ul>
+                            <li>Capteur de température défectueux</li>
+                            <li>Boucle de régulation mal réglée</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        <strong>🎯 Le rôle du technicien MSPC</strong>
+                        <p>Vérifier la courbe de chauffe afin d'assurer la sécurité, la fiabilité et la qualité du processus industriel.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section id="releves" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    Comment se font les relevés de température ?
+                </h2>
+                <div class="section-content">
+                    <p>Un relevé de température est effectué <strong>régulièrement</strong> pendant la montée en chauffe. Dans cet exemple, le technicien note la température <strong>toutes les 5 minutes</strong>.</p>
+                    
+                    <div class="data-table" role="region" aria-label="Tableau des mesures de température">
+                        <table>
+                            <caption style="font-weight: 600; margin-bottom: 0.5rem; color: var(--dark-gray);">
+                                Relevé de température du four pendant la phase de chauffe
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Temps (min)</th>
+                                    <th scope="col">0</th>
+                                    <th scope="col">5</th>
+                                    <th scope="col">10</th>
+                                    <th scope="col">15</th>
+                                    <th scope="col">20</th>
+                                    <th scope="col">25</th>
+                                    <th scope="col">30</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Température (°C)</th>
+                                    <td>20</td>
+                                    <td>80</td>
+                                    <td>140</td>
+                                    <td>200</td>
+                                    <td>240</td>
+                                    <td>260</td>
+                                    <td>265</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>📊 Ces données permettent de :</strong>
+                        <ul>
+                            <li>Tracer une courbe représentative</li>
+                            <li>Repérer les zones normales ou suspectes</li>
+                            <li>Effectuer un diagnostic rapide et fiable</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info" role="note" aria-label="Unités de température">
+                        <strong>💡 Important : Unités de température</strong>
+                        <p>On mesure la température en <strong>degrés Celsius (°C)</strong> dans l'industrie française. Le Kelvin (K) est l'unité SI mais n'a <strong>pas</strong> de symbole "°". Exemple : 293 K (et non 293°K).</p>
+                        <p><strong>Conversion :</strong> T(K) = T(°C) + 273,15</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 avec graphique SVG -->
+            <section id="courbe" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    Visualiser la courbe de chauffe
+                </h2>
+                <div class="section-content">
+                    <h3>Pour tracer la courbe :</h3>
+                    <div class="two-columns">
+                        <div>
+                            <ul>
+                                <li>Le <strong>TEMPS</strong> se place sur l'axe horizontal (abscisses)</li>
+                                <li>La <strong>TEMPÉRATURE</strong> se place sur l'axe vertical (ordonnées)</li>
+                            </ul>
+                            <p>Chaque point représente une <strong>mesure réelle</strong> effectuée par le technicien. Relier les points donne la courbe de chauffe complète.</p>
+                        </div>
+                        <div class="checklist">
+                            <strong>✓ Un bon four doit généralement :</strong>
+                            <ul>
+                                <li>Monter rapidement entre 0 et 10 minutes</li>
+                                <li>Atteindre 200°C entre 10 et 20 minutes</li>
+                                <li>Se stabiliser entre 260°C et 270°C</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Graphique SVG -->
+                    <div class="figure" style="margin-top: 2rem;">
+                        <svg viewBox="0 0 700 400" width="100%" height="auto" role="img" aria-labelledby="graphTitle graphDesc" style="background: white; border-radius: 12px; padding: 20px;">
+                            <title id="graphTitle">Courbe T = f(t) - Température en fonction du temps</title>
+                            <desc id="graphDesc">Graphique montrant l'évolution de la température d'un four industriel de 20°C à 265°C sur une période de 30 minutes, avec mesures toutes les 5 minutes</desc>
+                            
+                            <!-- Grille -->
+                            <g stroke="#e5e7eb" stroke-width="1">
+                                <line x1="80" y1="60" x2="80" y2="340"/>
+                                <line x1="80" y1="340" x2="640" y2="340"/>
+                                <!-- Lignes horizontales -->
+                                <line x1="80" y1="60" x2="640" y2="60"/>
+                                <line x1="80" y1="120" x2="640" y2="120"/>
+                                <line x1="80" y1="180" x2="640" y2="180"/>
+                                <line x1="80" y1="240" x2="640" y2="240"/>
+                                <line x1="80" y1="300" x2="640" y2="300"/>
+                            </g>
+                            
+                            <!-- Axes principaux -->
+                            <line x1="80" y1="340" x2="640" y2="340" stroke="#1f2937" stroke-width="2"/>
+                            <line x1="80" y1="60" x2="80" y2="340" stroke="#1f2937" stroke-width="2"/>
+                            
+                            <!-- Labels axe X (temps) -->
+                            <g fill="#374151" font-size="14" text-anchor="middle" font-family="var(--font-body)">
+                                <text x="80" y="365">0</text>
+                                <text x="160" y="365">5</text>
+                                <text x="240" y="365">10</text>
+                                <text x="320" y="365">15</text>
+                                <text x="400" y="365">20</text>
+                                <text x="480" y="365">25</text>
+                                <text x="560" y="365">30</text>
+                                <text x="640" y="365" font-weight="600">min</text>
+                            </g>
+                            
+                            <!-- Labels axe Y (température) -->
+                            <g fill="#374151" font-size="14" text-anchor="end" font-family="var(--font-body)">
+                                <text x="70" y="345">0</text>
+                                <text x="70" y="305">50</text>
+                                <text x="70" y="245">100</text>
+                                <text x="70" y="185">150</text>
+                                <text x="70" y="125">200</text>
+                                <text x="70" y="65">250</text>
+                                <text x="70" y="40" font-weight="600">°C</text>
+                            </g>
+                            
+                            <!-- Courbe de température -->
+                            <polyline 
+                                points="80,323 160,269 240,206 320,143 400,104 480,87 560,83"
+                                fill="none" 
+                                stroke="#0066CC" 
+                                stroke-width="3"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+                            
+                            <!-- Points de mesure -->
+                            <g fill="#0066CC">
+                                <circle cx="80" cy="323" r="5"/>
+                                <circle cx="160" cy="269" r="5"/>
+                                <circle cx="240" cy="206" r="5"/>
+                                <circle cx="320" cy="143" r="5"/>
+                                <circle cx="400" cy="104" r="5"/>
+                                <circle cx="480" cy="87" r="5"/>
+                                <circle cx="560" cy="83" r="5"/>
+                            </g>
+                            
+                            <!-- Annotations -->
+                            <g fill="#0066CC" font-size="12" font-family="var(--font-body)">
+                                <text x="100" y="315" font-style="italic">20°C</text>
+                                <text x="325" y="130" font-style="italic">200°C en 15 min</text>
+                                <text x="565" y="75" font-style="italic">265°C</text>
+                            </g>
+                            
+                            <!-- Zone de stabilisation -->
+                            <rect x="400" y="75" width="170" height="35" fill="#4CAF50" opacity="0.1" stroke="#4CAF50" stroke-width="1" stroke-dasharray="3,3"/>
+                            <text x="485" y="55" fill="#2E7D32" font-size="11" text-anchor="middle" font-weight="600">Zone de stabilisation</text>
+                        </svg>
+                        <p class="caption" style="text-align: center; margin-top: 1rem; color: var(--medium-gray);">
+                            Courbe T = f(t) : Évolution de la température du four pendant la phase de chauffe
+                        </p>
+                    </div>
+
+                    <div class="note">
+                        <p><strong>📝 Note professionnelle :</strong> Dans un rapport de maintenance, la courbe est utilisée pour confirmer que le processus de chauffe respecte les consignes du constructeur.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section id="analyse" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    Analyse de la courbe : explications détaillées
+                </h2>
+                <div class="section-content">
+                    <div class="examples-grid">
+                        <div class="example-box">
+                            <strong>✔ Température à 10 min :</strong>
+                            <p class="highlight-value">140°C</p>
+                        </div>
+                        <div class="example-box">
+                            <strong>✔ Température à 15 min :</strong>
+                            <p class="highlight-value">200°C</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>⚠️ L'évolution n'est PAS régulière :</strong>
+                        <ul>
+                            <li>La montée est <strong>rapide au début</strong> (chauffage maximal)</li>
+                            <li>Puis elle <strong>ralentit</strong> à l'approche de la température visée (régulation stabilisée)</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        <strong>Ce phénomène est NORMAL :</strong>
+                        <p>Un système physique se stabilise progressivement lorsqu'il approche de son point d'équilibre thermique. C'est le principe de la régulation proportionnelle.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section id="taux" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    Taux d'augmentation moyen : explication simple
+                </h2>
+                <div class="section-content">
+                    <p>Le <strong>taux moyen</strong> permet d'évaluer une vitesse <em>approximative</em> de montée en température.</p>
+
+                    <div class="calcul-box">
+                        <h3>📐 Calcul entre 0 min et 15 min :</h3>
+                        <ul class="calcul-steps">
+                            <li>Température initiale : T<sub>initiale</sub> = <strong>20°C</strong></li>
+                            <li>Température finale : T<sub>finale</sub> = <strong>200°C</strong></li>
+                            <li>Durée : Δt = <strong>15 min</strong></li>
+                        </ul>
+                        <p class="formula">
+                            taux moyen = (T<sub>finale</sub> − T<sub>initiale</sub>) / Δt = (200 − 20) / 15 = 180 / 15 = <strong>12 °C/min</strong>
+                        </p>
+                        <div class="resultat">
+                            <p>➡️ Le four gagne en moyenne <strong class="highlight-value">12°C par minute</strong> pendant les 15 premières minutes.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Attention :</strong>
+                        <p>Ce n'est <strong>pas une vitesse constante</strong> ! C'est une estimation utile pour le diagnostic rapide.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>🔍 Utilité professionnelle :</strong>
+                        <p>Ce calcul permet de détecter rapidement une anomalie sans tracer la courbe complète. Si le taux moyen s'écarte trop de la valeur attendue, le technicien sait qu'il faut investiguer.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section id="fonctions" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">6</span>
+                    Rappel de cours : Qu'est-ce qu'une fonction ?
+                </h2>
+                <div class="section-content">
+                    <div class="definition-box" role="region" aria-label="Définition fonction">
+                        <h3>📚 Définition</h3>
+                        <p>Une <strong>fonction</strong> associe une <em>entrée</em> à une <em>sortie</em>.</p>
+                        <ul>
+                            <li>Entrée → le temps <var>t</var> (en minutes)</li>
+                            <li>Sortie → la température <var>T</var> (en °C)</li>
+                        </ul>
+                        <p class="formula">On écrit : <strong>T = f(t)</strong></p>
+                        <p>✔ Cela signifie : <em>la température dépend du temps</em>.</p>
+                    </div>
+
+                    <h3>Fonction affine</h3>
+                    <div class="info-box">
+                        <p class="formula"><strong>T(t) = a × t + b</strong></p>
+                        <p>Où :</p>
+                        <ul>
+                            <li><var>a</var> = <strong>coefficient directeur</strong> (pente) = vitesse de chauffe approximative</li>
+                            <li><var>b</var> = <strong>ordonnée à l'origine</strong> = température initiale</li>
+                            <li><var>t</var> = variable (temps en minutes)</li>
+                            <li><var>T</var> = fonction (température en °C)</li>
+                        </ul>
+                    </div>
+
+                    <div class="note">
+                        <p><strong>📝 Vocabulaire mathématique :</strong> On dit que T est une <em>fonction affine</em> de t si elle s'écrit sous la forme T(t) = at + b avec a et b constants.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section id="modelisation" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">7</span>
+                    Modélisation pas à pas
+                </h2>
+                <div class="section-content">
+                    <p>On utilise <strong>deux points</strong> de la courbe : <strong>(0 ; 20)</strong> et <strong>(15 ; 200)</strong></p>
+
+                    <div class="calcul-box">
+                        <h3>Étape 1 : Calcul du coefficient directeur (pente)</h3>
+                        <p>La formule du coefficient directeur entre deux points (t₁ ; T₁) et (t₂ ; T₂) est :</p>
+                        <p class="formula">
+                            a = (T₂ − T₁) / (t₂ − t₁)
+                        </p>
+                        <p>Application avec nos points (0 ; 20) et (15 ; 200) :</p>
+                        <p class="formula">
+                            a = (200 − 20) / (15 − 0) = 180 / 15 = <strong>12</strong>
+                        </p>
+
+                        <h3>Étape 2 : Calcul de l'ordonnée à l'origine</h3>
+                        <p>À t = 0, on sait que T = 20°C, donc :</p>
+                        <p class="formula">
+                            T(0) = a × 0 + b = b = <strong>20</strong>
+                        </p>
+
+                        <h3>Étape 3 : Fonction affine obtenue</h3>
+                        <p class="formula highlight-value" style="font-size: 1.3rem;">
+                            T(t) = 12t + 20
+                        </p>
+
+                        <h3>Étape 4 : Vérification sur un exemple</h3>
+                        <p>Calculons T(12) avec notre modèle :</p>
+                        <ul class="calcul-steps">
+                            <li>T(12) = 12 × 12 + 20 = 144 + 20 = <strong>164°C</strong></li>
+                            <li>Valeur réelle mesurée (par interpolation) : environ <strong>140°C</strong></li>
+                            <li>➡️ Le modèle <em>surestime</em> légèrement la température</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        <strong>💡 Conclusion importante :</strong>
+                        <p>Un modèle mathématique n'est <strong>jamais parfait</strong> : il simplifie la réalité pour faciliter l'analyse et les calculs prévisionnels. Il faut toujours confronter le modèle aux mesures réelles.</p>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>🔬 Pour aller plus loin :</strong>
+                        <p>La courbe réelle n'est pas linéaire car la vitesse de chauffe diminue avec le temps (phénomène de régulation). Un modèle exponentiel serait plus précis, mais plus complexe à calculer.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section id="conclusion" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">8</span>
+                    Conclusion professionnelle
+                </h2>
+                <div class="section-content">
+                    <p>L'élève doit être capable de rédiger une <strong>conclusion professionnelle</strong> structurée :</p>
+
+                    <div class="rapport-box">
+                        <h3>📋 Exemple de rapport de maintenance</h3>
+                        <ul class="checklist-items">
+                            <li class="valid">La montée en température est <strong>correcte</strong></li>
+                            <li class="valid">Le four atteint 200°C en 15 min, ce qui est <strong>conforme</strong> aux spécifications</li>
+                            <li class="valid">La stabilité entre 260-270°C est <strong>normale</strong></li>
+                            <li class="valid">Aucune anomalie visible : pas de chute, pas d'oscillation</li>
+                            <li class="valid"><strong>Conclusion :</strong> Four opérationnel - Aucune intervention nécessaire</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point">
+                        <strong>🎯 Importance professionnelle</strong>
+                        <p>Une telle analyse est <strong>exigée</strong> en maintenance préventive et conditionnelle. Le technicien MSPC doit savoir interpréter une courbe et rédiger un diagnostic clair et précis.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>✍️ Structure d'un bon rapport :</strong>
+                        <ol>
+                            <li><strong>Observations</strong> : ce qui a été mesuré</li>
+                            <li><strong>Conformité</strong> : comparaison avec les valeurs attendues</li>
+                            <li><strong>Anomalies</strong> : s'il y en a (sinon : "RAS")</li>
+                            <li><strong>Conclusion</strong> : décision (OK / intervention à prévoir)</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9 : Données CSV -->
+            <section id="donnees-csv" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">9</span>
+                    Données à copier (format CSV)
+                </h2>
+                <div class="section-content">
+                    <p>Vous pouvez copier ces données pour les utiliser dans <strong>Excel</strong>, <strong>GeoGebra</strong> ou <strong>Python</strong> :</p>
+
+                    <div class="code" role="region" aria-label="Bloc de données CSV">
+                        <pre>t_min,T_degC
+0,20
+5,80
+10,140
+15,200
+20,240
+25,260
+30,265</pre>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>💻 Utilisation :</strong>
+                        <ul>
+                            <li><strong>Excel/LibreOffice :</strong> Copiez et collez dans une feuille, puis créez un graphique nuage de points</li>
+                            <li><strong>GeoGebra :</strong> Créez une liste de points avec la commande <code>Liste1 = {(0,20), (5,80), ...}</code></li>
+                            <li><strong>Python :</strong> Utilisez pandas ou matplotlib pour tracer la courbe</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 10 : Glossaire -->
+            <section id="glossaire" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">10</span>
+                    Glossaire technique
+                </h2>
+                <div class="section-content">
+                    <dl style="line-height: 1.8;">
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Consigne</dt>
+                        <dd>Valeur visée par la régulation (exemple : 260°C). C'est le point de référence que le système doit atteindre et maintenir.</dd>
+                        
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Stabilisation</dt>
+                        <dd>Période où la température oscille faiblement autour de la consigne. Le système a atteint son équilibre thermique.</dd>
+                        
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Capteur (ou sonde)</dt>
+                        <dd>Dispositif qui mesure la température. Types courants : thermocouple (type K, J...), PT100 (sonde à résistance de platine).</dd>
+                        
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Régulation</dt>
+                        <dd>Boucle de contrôle automatique qui ajuste la puissance de chauffe pour atteindre et maintenir la consigne.</dd>
+                        
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Coefficient directeur (pente)</dt>
+                        <dd>Dans une fonction affine, c'est le nombre <var>a</var> qui représente la variation de température par unité de temps.</dd>
+                        
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Ordonnée à l'origine</dt>
+                        <dd>Dans une fonction affine T(t) = at + b, c'est la valeur <var>b</var>, qui correspond à la température quand t = 0.</dd>
+                        
+                        <dt style="font-weight: 600; color: var(--primary-blue); margin-top: 1rem;">Fonction affine</dt>
+                        <dd>Fonction mathématique de la forme f(x) = ax + b, dont la représentation graphique est une droite.</dd>
+                    </dl>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Actions de fin de cours -->
+    <section class="cours-actions">
+        <div class="container">
+            <div class="actions-grid">
+                <a href="exercices-four-industriel.html" class="action-card">
+                    <span class="action-icon">✏️</span>
+                    <strong>Exercices d'application</strong>
+                    <p>Pratiquer sur des cas similaires</p>
+                </a>
+                <a href="quiz_four_industriel_SECONDE.html" class="action-card">
+                    <span class="action-icon">❓</span>
+                    <strong>Quiz de validation</strong>
+                    <p>Tester vos connaissances</p>
+                </a>
+                <a href="#" class="action-card" onclick="window.print(); return false;">
+                    <span class="action-icon">🖨️</span>
+                    <strong>Imprimer le cours</strong>
+                    <p>Version optimisée pour l'impression</p>
+                </a>
+                <a href="seconde-maths.html" class="action-card">
+                    <span class="action-icon">📚</span>
+                    <strong>Retour aux cours</strong>
+                    <p>Voir tous les cours de maths</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+      <!-- Footer injecté par script.js -->
+        <!-- Footer injecté par script.js -->
+
+    <script src="script.js"></script>
+</body>
+</html>

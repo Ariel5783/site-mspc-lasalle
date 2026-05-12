@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seconde MSPC - Français &amp; MSPC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .info-box {
+            background: #fff3e0;
+            border-left: 5px solid #e67e22;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .info-box h2 {
+            color: #d35400;
+            margin-bottom: 1rem;
+        }
+
+        .info-box ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            color: #d35400;
+            font-size: 2rem;
+            margin: 2rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e67e22;
+        }
+
+        .trimestre {
+            margin-bottom: 3rem;
+        }
+
+        .trimestre-header {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 0;
+        }
+
+        .trimestre-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .trimestre-content {
+            background: #fef5e7;
+            padding: 1.5rem;
+            border-radius: 0 0 10px 10px;
+            border: 2px solid #e67e22;
+            border-top: none;
+        }
+
+        .objectifs {
+            margin-bottom: 1.5rem;
+        }
+
+        .objectifs h4 {
+            color: #d35400;
+            margin-bottom: 0.8rem;
+        }
+
+        .chapitre-card {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid #e67e22;
+        }
+
+        .chapitre-card h4 {
+            color: #e67e22;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .chapitre-details {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .detail-item strong {
+            color: #d35400;
+            min-width: 120px;
+        }
+
+        .production {
+            background: #e8f5e9;
+            padding: 1rem;
+            border-left: 4px solid #4caf50;
+            margin-top: 1rem;
+            border-radius: 5px;
+        }
+
+        .production strong {
+            color: #2e7d32;
+        }
+
+        .liens {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-cours {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-exercices {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .btn:not(.btn-disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .evaluation-box {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .evaluation-box h3 {
+            color: #1565c0;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fef5e7;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+
+            .liens {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<script src="script.js" defer></script>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Seconde MSPC - Français &amp; MSPC</h1>
+            <p>Co-Intervention Français & MSPC</p>
+            <p>Année scolaire 2025-2026</p>
+        </div>
+
+        <div class="content">
+            <a href="index.html" class="back-link">← Retour à l'accueil</a>
+
+            <div class="info-box">
+                <h2>📋 Organisation générale</h2>
+                <ul>
+                    <li><strong>Créneau :</strong> Mardi 17h00-17h55 (semaines impaires)</li>
+                    <li><strong>Modalité :</strong> Séances de 55 min alternant cours guidé, atelier d'écriture pro et mise en voix</li>
+                    <li><strong>Ancrage professionnel :</strong> Documents authentiques (fiches sécurité, notices, CR d'intervention, procédures)</li>
+                    <li><strong>Stages :</strong> 02-20 février 2026 et 01 juin - 03 juillet 2026</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">📚 Progression par trimestre</h2>
+
+            <!-- TRIMESTRE 1 -->
+            <div class="trimestre">
+                <div class="trimestre-header">
+                    <h3>📘 Trimestre 1 - Septembre à Décembre</h3>
+                </div>
+                <div class="trimestre-content">
+                    <div class="objectifs">
+                        <h4>🎯 Objectifs :</h4>
+                        <ul>
+                            <li>Lire et comprendre un document technique et une consigne de sécurité</li>
+                            <li>Enrichir le lexique technique (atelier, EPI, outillage, risques, pictogrammes)</li>
+                            <li>Savoir reformuler pour informer clairement</li>
+                        </ul>
+                    </div>
+
+                    <!-- Chapitre 1 -->
+                    <div class="chapitre-card">
+                        <h4>Chapitre 1 - Lire & reformuler une consigne (Septembre-Octobre)</h4>
+                        <div class="chapitre-details">
+                            <div class="detail-item">
+                                <strong>📚 Contenus :</strong>
+                                <span>FDS, affiches sécurité, pictogrammes, plans/repères</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🔧 Activités :</strong>
+                                <span>Repérage d'infos utiles, glossaire partagé, reformulations guidées</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🎓 Compétences :</strong>
+                                <span>C1 Lecture pro • C2 Vocabulaire technique • C3 Communication visuelle</span>
+                            </div>
+                        </div>
+                        <div class="production">
+                            <strong>📌 Production finale :</strong> Affiche de sécurité ciblée pour un poste de maintenance
+                        </div>
+                        <div class="liens">
+                            <a href="cours-francais-chapitre1-affiche-securite.html" class="btn btn-cours">📖 Cours</a>
+                            <a href="exercices-francais-chapitre1-affiche-securite.html" class="btn btn-exercices">✏️ Exercices</a>
+                        </div>
+                    </div>
+
+                    <!-- Chapitre 2 -->
+                    <div class="chapitre-card">
+                        <h4>Chapitre 2 - Compte-rendu d'intervention (Novembre-Décembre)</h4>
+                        <div class="chapitre-details">
+                            <div class="detail-item">
+                                <strong>📚 Contenus :</strong>
+                                <span>Structure CR (contexte → actions → résultats → suites), temps verbaux utiles</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🔧 Activités :</strong>
+                                <span>Prise de notes, passage oral → écrit, dictée à l'adulte, modèles commentés</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🎓 Compétences :</strong>
+                                <span>C3 Rédiger court & clair • C4 Respect des conventions (temps, connecteurs)</span>
+                            </div>
+                        </div>
+                        <div class="production">
+                            <strong>📌 Production finale :</strong> CR d'intervention sur scénario guidé (panne simple) + grille d'auto-évaluation
+                        </div>
+                        <div class="liens">
+                            <a href="cours_SECONDE_francais_mspc_periode2.html" class="btn btn-cours">📖 Cours</a>
+                            <a href="fiche_CR_convoyeur_eleve_SECONDE.html" class="btn btn-exercices">✏️ Exercices</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRIMESTRE 2 -->
+            <div class="trimestre">
+                <div class="trimestre-header">
+                    <h3>📗 Trimestre 2 - Janvier à Mars</h3>
+                </div>
+                <div class="trimestre-content">
+                    <div class="objectifs">
+                        <h4>🎯 Objectifs :</h4>
+                        <ul>
+                            <li>Expliquer une procédure de maintenance à l'oral (clarté, étapes, sécurité)</li>
+                            <li>S'entraîner à la prise de parole courte et professionnelle (1-2 min)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Chapitre 3 -->
+                    <div class="chapitre-card">
+                        <h4>Chapitre 3 - Expliquer une procédure (Janvier)</h4>
+                        <div class="chapitre-details">
+                            <div class="detail-item">
+                                <strong>📚 Contenus :</strong>
+                                <span>Verbes d'action, étapes numérotées, conditions/sécurité</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🔧 Activités :</strong>
+                                <span>Jeux de rôle (technicien ↔ apprenti), cartes étapes, fiches procédure simplifiées</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🎓 Compétences :</strong>
+                                <span>C5 Expression orale • C2 Lexique opérationnel • C6 Structuration</span>
+                            </div>
+                        </div>
+                        <div class="production">
+                            <strong>📌 Production finale :</strong> Fiche-procédure + capsule audio/vidéo (1 min) d'explication
+                        </div>
+                        <div class="liens">
+                            <a href="#" class="btn btn-disabled">📖 Cours (à venir)</a>
+                            <a href="#" class="btn btn-disabled">✏️ Exercices (à venir)</a>
+                        </div>
+                    </div>
+
+                    <!-- Chapitre 4 -->
+                    <div class="chapitre-card">
+                        <h4>Chapitre 4 - Argumenter un choix technique (Mars)</h4>
+                        <div class="chapitre-details">
+                            <div class="detail-item">
+                                <strong>📚 Contenus :</strong>
+                                <span>Critères (coût, dispo, sécurité, délai), connecteurs logiques</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🔧 Activités :</strong>
+                                <span>Mini-débat « choisir une méthode/pièce », tableau avantages/limites</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🎓 Compétences :</strong>
+                                <span>C7 Argumenter • C5 Oral • C4 Cohésion textuelle</span>
+                            </div>
+                        </div>
+                        <div class="production">
+                            <strong>📌 Production finale :</strong> Écrit argumenté court (8-10 lignes) ou échange oral en binôme
+                        </div>
+                        <div class="liens">
+                            <a href="#" class="btn btn-disabled">📖 Cours (à venir)</a>
+                            <a href="#" class="btn btn-disabled">✏️ Exercices (à venir)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRIMESTRE 3 -->
+            <div class="trimestre">
+                <div class="trimestre-header">
+                    <h3>📕 Trimestre 3 - Avril à Juin</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.5rem;">(Séances réduites par vacances de printemps et stage de juin)</p>
+                </div>
+                <div class="trimestre-content">
+                    <div class="objectifs">
+                        <h4>🎯 Objectifs :</h4>
+                        <ul>
+                            <li>Restituer un mini-projet / préparer un oral pro (diapo simple, plan clair)</li>
+                            <li>Valoriser les acquis en communication professionnelle</li>
+                        </ul>
+                    </div>
+
+                    <!-- Chapitre 5 -->
+                    <div class="chapitre-card">
+                        <h4>Chapitre 5 - Présenter un projet technique (Avril-Mai)</h4>
+                        <div class="chapitre-details">
+                            <div class="detail-item">
+                                <strong>📚 Contenus :</strong>
+                                <span>Plan 3 parties, diapo sobre, vocabulaire pro d'introduction/conclusion</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🔧 Activités :</strong>
+                                <span>Storyboard 5 diapos, entraînements filmés/feedback, checklist de l'oral pro</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>🎓 Compétences :</strong>
+                                <span>C5 Prendre la parole • C6 Structurer • C3 Supports pro</span>
+                            </div>
+                        </div>
+                        <div class="production">
+                            <strong>📌 Production finale :</strong> Présentation orale courte (3-4 min) associée à 3-5 diapos
+                        </div>
+                        <div class="liens">
+                            <a href="#" class="btn btn-disabled">📖 Cours (à venir)</a>
+                            <a href="#" class="btn btn-disabled">✏️ Exercices (à venir)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÉVALUATIONS -->
+            <div class="evaluation-box">
+                <h3>📊 Modalités d'évaluation</h3>
+                
+                <h4 style="color: #1565c0; margin-top: 1rem;">Formatifs (tout au long)</h4>
+                <ul>
+                    <li>Observation en activité (clarté, sécurité, coopération)</li>
+                    <li>Quiz lexique, micro-oraux, relectures croisées</li>
+                </ul>
+
+                <h4 style="color: #1565c0; margin-top: 1rem;">Sommatifs (fin de chapitre)</h4>
+                <ul>
+                    <li><strong>T1 :</strong> Affiche sécurité (critères : lisibilité, exactitude, adaptation atelier)</li>
+                    <li><strong>T2 :</strong> Compte-rendu d'intervention (structure, précision lexicale, temps verbaux)</li>
+                    <li><strong>T2 :</strong> Capsule orale 1 min (procédure claire, étapes, posture)</li>
+                    <li><strong>T3 :</strong> Présentation orale (plan, supports, gestion du temps, langage pro)</li>
+                </ul>
+
+                <h4 style="color: #1565c0; margin-top: 1rem;">Compétences évaluées (C1→C7)</h4>
+                <ul>
+                    <li><strong>C1</strong> Lire un doc technique</li>
+                    <li><strong>C2</strong> Lexique/terminologie</li>
+                    <li><strong>C3</strong> Écrits pro courts</li>
+                    <li><strong>C4</strong> Cohérence/temps/liaisons</li>
+                    <li><strong>C5</strong> Prise de parole</li>
+                    <li><strong>C6</strong> Structuration & supports</li>
+                    <li><strong>C7</strong> Argumentation</li>
+                </ul>
+            </div>
+
+            <!-- TABLEAU SYNTHÈSE -->
+            <h3 style="color: #d35400; margin: 2rem 0 1rem;">📋 Synthèse - Compétences par trimestre</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Trimestre</th>
+                        <th>Chapitres / Productions</th>
+                        <th>Compétences principales</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>T1</strong></td>
+                        <td>Consignes & Affiche sécurité</td>
+                        <td>C1, C2, C3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T2</strong></td>
+                        <td>CR intervention & Procédure orale (capsule)</td>
+                        <td>C3, C4, C5, C6</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T3</strong></td>
+                        <td>Argumentation & Présentation orale</td>
+                        <td>C5, C6, C7</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- MATÉRIEL -->
+            <div class="info-box" style="margin-top: 2rem;">
+                <h2>🧰 Matériel / Ressources</h2>
+                <ul>
+                    <li>FDS, notices, plans simplifiés atelier</li>
+                    <li>Modèles de CR, gabarits d'affiche/diapo</li>
+                    <li>Logiciels simples pour texte/diapo</li>
+                    <li>Enregistrement audio/vidéo (smartphone OK)</li>
+                </ul>
+            </div>
+
+            <a href="index.html" class="back-link">← Retour à l'accueil</a>
+        </div>
+
+            <!-- Footer injecté par script.js -->
+    </div>
+</body>
+</html>

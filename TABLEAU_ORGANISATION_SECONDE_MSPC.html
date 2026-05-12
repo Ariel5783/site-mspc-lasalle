@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation Seconde MSPC - Vue d'ensemble</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #764ba2;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .year {
+            color: #888;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 2em;
+            margin: 40px 0 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 6px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-maths {
+            border-left-color: #764ba2;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f0ff 100%);
+        }
+        
+        .card-francais {
+            border-left-color: #11998e;
+            background: linear-gradient(135deg, #f0fff4 0%, #e0f7fa 100%);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .card-icon {
+            font-size: 2.5em;
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .card-maths .card-title {
+            color: #764ba2;
+        }
+        
+        .card-francais .card-title {
+            color: #11998e;
+        }
+        
+        .card-content {
+            margin: 15px 0;
+        }
+        
+        .periode-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .card-maths .periode-badge {
+            background: #764ba2;
+        }
+        
+        .card-francais .periode-badge {
+            background: #11998e;
+        }
+        
+        .theme {
+            font-weight: 600;
+            color: #333;
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        
+        .file-list {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .file-item {
+            padding: 8px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .file-icon {
+            color: #667eea;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .status-complete {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .summary-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        
+        .summary-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .trimestre-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .summary-table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Seconde MSPC</h1>
+            <p class="subtitle">Organisation des Co-interventions</p>
+            <p class="year">La Salle Saint-Nicolas • Année 2025-2026</p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Types de Co-intervention</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Périodes dans l'année</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Fichiers HTML créés</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Responsive Design</span>
+            </div>
+        </div>
+        
+        <h2 class="section-title">
+            <span>📐</span>
+            Co-intervention Maths / MSPC
+        </h2>
+        
+        <div class="card-container">
+            <div class="card card-maths">
+                <div class="card-header">
+                    <span class="card-icon">🔥</span>
+                    <h3 class="card-title">Période 4</h3>
+                </div>
+                <div class="card-content">
+                    <span class="periode-badge">Mars - Avril</span>
+                    <p class="theme">Fonctions & Température d'un Four Industriel</p>
+                    
+                    <div class="file-list">
+                        <div class="file-item">
+                            <span class="file-icon">📄</span>
+                            <span>cours_SECONDE_maths_mspc_fonctions_four_industriel.html</span>
+                        </div>
+                    </div>
+                    
+                    <span class="status-badge status-complete">✅ Complet</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">
+            <span>✍️</span>
+            Co-intervention Français / MSPC
+        </h2>
+        
+        <div class="card-container">
+            <div class="card card-francais">
+                <div class="card-header">
+                    <span class="card-icon">🛡️</span>
+                    <h3 class="card-title">Période 1</h3>
+                </div>
+                <div class="card-content">
+                    <span class="periode-badge">Septembre - Octobre</span>
+                    <p class="theme">Lire un document technique / Affiche de sécurité</p>
+                    
+                    <div class="file-list">
+                        <div class="file-item">
+                            <span class="file-icon">📘</span>
+                            <span>cours_SECONDE_francais_mspc_periode1.html</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📖</span>
+                            <span>scenario_technique_compresseur_SECONDE.html</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">📝</span>
+                            <span>fiche_maintenance_compresseur_eleve_SECONDE.html</span>
+                        </div>
+                        <div class="file-item">
+                            <span class="file-icon">✔️</span>
+                            <span>fiche_maintenance_compresseur_CORRIGE_SECONDE.html</span>
+                        </div>
+                    </div>
+                    
+                    <span class="status-badge status-complete">✅ Complet (4 fichiers)</span>
+                </div>
+            </div>
+            
+            <div class="card card-francais">
+                <div class="card-header">
+                    <span class="card-icon">📋</span>
+                    <h3 class="card-title">Période 2</h3>
+                </div>
+                <div class="card-content">
+                    <span class="periode-badge">Novembre - Décembre</span>
+                    <p class="theme">Rédiger un compte-rendu d'intervention</p>
+                    
+                    <span class="status-badge status-pending">⏳ À créer</span>
+                </div>
+            </div>
+            
+            <div class="card card-francais">
+                <div class="card-header">
+                    <span class="card-icon">🎤</span>
+                    <h3 class="card-title">Période 3</h3>
+                </div>
+                <div class="card-content">
+                    <span class="periode-badge">Janvier - Février</span>
+                    <p class="theme">Exprimer une consigne à l'oral</p>
+                    
+                    <span class="status-badge status-pending">⏳ À créer</span>
+                </div>
+            </div>
+            
+            <div class="card card-francais">
+                <div class="card-header">
+                    <span class="card-icon">💬</span>
+                    <h3 class="card-title">Période 5</h3>
+                </div>
+                <div class="card-content">
+                    <span class="periode-badge">Mai - Juin</span>
+                    <p class="theme">Présenter un projet technique</p>
+                    
+                    <span class="status-badge status-pending">⏳ À créer</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">
+            <span>📊</span>
+            Tableau récapitulatif annuel
+        </h2>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Trimestre</th>
+                    <th>Période</th>
+                    <th>Co-intervention</th>
+                    <th>Thème</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="trimestre-header">
+                    <td colspan="5"><strong>TRIMESTRE 1</strong> - Septembre à Décembre</td>
+                </tr>
+                <tr>
+                    <td>T1</td>
+                    <td><strong>P1</strong><br>Sept-Oct</td>
+                    <td>Français/MSPC</td>
+                    <td>Affiche de sécurité</td>
+                    <td><span class="status-badge status-complete">✅ 4 fichiers</span></td>
+                </tr>
+                <tr>
+                    <td>T1</td>
+                    <td><strong>P2</strong><br>Nov-Déc</td>
+                    <td>Français/MSPC</td>
+                    <td>Compte-rendu d'intervention</td>
+                    <td><span class="status-badge status-pending">⏳ À créer</span></td>
+                </tr>
+                
+                <tr class="trimestre-header">
+                    <td colspan="5"><strong>TRIMESTRE 2</strong> - Janvier à Mars</td>
+                </tr>
+                <tr>
+                    <td>T2</td>
+                    <td><strong>P3</strong><br>Jan-Fév</td>
+                    <td>Français/MSPC</td>
+                    <td>Procédure orale</td>
+                    <td><span class="status-badge status-pending">⏳ À créer</span></td>
+                </tr>
+                
+                <tr class="trimestre-header">
+                    <td colspan="5"><strong>TRIMESTRE 3</strong> - Avril à Juin</td>
+                </tr>
+                <tr>
+                    <td>T3</td>
+                    <td><strong>P4</strong><br>Mars-Avr</td>
+                    <td>Maths/MSPC</td>
+                    <td>Fonctions & Four industriel</td>
+                    <td><span class="status-badge status-complete">✅ 1 fichier</span></td>
+                </tr>
+                <tr>
+                    <td>T3</td>
+                    <td><strong>P5</strong><br>Mai-Juin</td>
+                    <td>Français/MSPC</td>
+                    <td>Présentation orale</td>
+                    <td><span class="status-badge status-pending">⏳ À créer</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="background: linear-gradient(135deg, #d4edda 0%, #c3f7c3 100%); padding: 30px; border-radius: 15px; margin-top: 40px; border-left: 6px solid #28a745;">
+            <h3 style="color: #155724; margin-bottom: 15px; font-size: 1.5em;">
+                <span style="font-size: 1.5em;">✅</span> Récapitulatif des fichiers créés
+            </h3>
+            <p style="color: #155724; line-height: 1.8; font-size: 1.1em;">
+                <strong>5 fichiers HTML</strong> ont été créés pour la Seconde MSPC :<br><br>
+                <strong>📐 Maths/MSPC (1 fichier) :</strong><br>
+                • cours_SECONDE_maths_mspc_fonctions_four_industriel.html<br><br>
+                <strong>✍️ Français/MSPC (4 fichiers) :</strong><br>
+                • cours_SECONDE_francais_mspc_periode1.html<br>
+                • scenario_technique_compresseur_SECONDE.html<br>
+                • fiche_maintenance_compresseur_eleve_SECONDE.html<br>
+                • fiche_maintenance_compresseur_CORRIGE_SECONDE.html
+            </p>
+        </div>
+    </div>
+</body>
+</html>

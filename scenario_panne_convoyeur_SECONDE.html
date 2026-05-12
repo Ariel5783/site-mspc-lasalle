@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scénario de Panne - Convoyeur à bande</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contexte {
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .mission {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .mission h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+        
+        .dialogue {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .dialogue-line {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        .dialogue-chef {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .dialogue-vous {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+        }
+        
+        .equipement-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+        
+        .equipement-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .spec-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .spec-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .observation {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .observation strong {
+            color: #856404;
+        }
+        
+        .etapes-intervention {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .etape {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .etape-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .etape-numero {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+        
+        .etape-titre {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .indices {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .indices h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        .consigne-finale {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .consigne-finale h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas">
+            </div>
+            <h1>Scénario de Panne Guidée</h1>
+            <span class="badge">📖 Support Pédagogique - Période 2</span>
+            <p style="color: #667eea; font-size: 1.2em; margin-top: 15px; font-weight: 600;">
+                Panne d'un Convoyeur à Bande
+            </p>
+        </div>
+        
+        <div class="contexte">
+            <h2><span class="emoji">🏭</span> Mise en situation</h2>
+            <p>Vous êtes technicien(ne) de maintenance chez <strong>LogiPro Solutions</strong>, une entreprise spécialisée dans la logistique et le stockage. L'entreprise dispose d'un entrepôt équipé de plusieurs convoyeurs à bande pour le déplacement automatisé des colis.</p>
+            
+            <p style="margin-top: 15px;">Ce matin, lundi 18 novembre 2025 à 8h30, le chef d'équipe vous appelle.</p>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">👤</span> Dialogue avec le chef d'équipe</h2>
+            <div class="dialogue">
+                <div class="dialogue-line dialogue-chef">
+                    <p><strong style="color: #2196f3;">Chef d'équipe (M. Dumont) :</strong></p>
+                    <p style="margin-top: 8px;">"Bonjour ! On a un problème avec le convoyeur CB-03 dans la zone de tri. Les opérateurs me disent qu'il s'est arrêté brutalement il y a 10 minutes. Ils ont entendu un claquement avant l'arrêt. Peux-tu aller voir ce qui se passe ?"</p>
+                </div>
+                
+                <div class="dialogue-line dialogue-vous">
+                    <p><strong style="color: #9c27b0;">Vous :</strong></p>
+                    <p style="margin-top: 8px;">"D'accord, je m'en occupe tout de suite. Est-ce qu'il y avait quelque chose de particulier avant l'arrêt ?"</p>
+                </div>
+                
+                <div class="dialogue-line dialogue-chef">
+                    <p><strong style="color: #2196f3;">Chef d'équipe :</strong></p>
+                    <p style="margin-top: 8px;">"Les opérateurs disent que le convoyeur fonctionnait normalement depuis ce matin. Le claquement est venu d'un coup. Vérifie bien tout et remplis une fiche d'intervention, s'il te plaît. On doit garder une trace de tout ce qui se passe sur cet équipement."</p>
+                </div>
+                
+                <div class="dialogue-line dialogue-vous">
+                    <p><strong style="color: #9c27b0;">Vous :</strong></p>
+                    <p style="margin-top: 8px;">"Pas de problème, j'y vais !"</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="equipement-box">
+            <h4><span class="emoji">⚙️</span> Caractéristiques du convoyeur CB-03</h4>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <strong>Type :</strong>
+                    <span>Convoyeur à bande motorisé</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Longueur :</strong>
+                    <span>6 mètres</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Largeur bande :</strong>
+                    <span>50 cm</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Moteur :</strong>
+                    <span>0,75 kW - 230V</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Transmission :</strong>
+                    <span>Courroie trapézoïdale</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Usage :</strong>
+                    <span>Transport de colis (max 25 kg)</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mission">
+            <h3><span class="emoji">🎯</span> Votre mission</h3>
+            <p>Vous devez :</p>
+            <ul>
+                <li>Vous rendre sur place et <strong>sécuriser la zone</strong></li>
+                <li>Effectuer un <strong>diagnostic</strong> de la panne</li>
+                <li>Identifier la <strong>cause</strong> de l'arrêt</li>
+                <li>Effectuer la <strong>réparation</strong> si possible</li>
+                <li>Rédiger un <strong>compte-rendu d'intervention professionnel</strong></li>
+            </ul>
+        </div>
+        
+        <div class="observation">
+            <strong>📌 Ce que vous observez en arrivant sur place (8h45) :</strong>
+            <ul style="margin-top: 10px;">
+                <li>Le convoyeur est à l'arrêt complet</li>
+                <li>Le voyant d'alimentation du moteur est allumé (le courant arrive)</li>
+                <li>Le bouton d'arrêt d'urgence n'est PAS enclenché</li>
+                <li>Il y a 3 colis sur la bande, immobilisés</li>
+                <li>En regardant sous le convoyeur, vous remarquez qu'une courroie pend</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔧</span> Déroulement de votre intervention</h2>
+            
+            <div class="etapes-intervention">
+                <div class="etape">
+                    <div class="etape-header">
+                        <span class="etape-numero">1</span>
+                        <span class="etape-titre">Sécurisation (8h45)</span>
+                    </div>
+                    <p>Vous consignez le convoyeur : mise hors tension et pose d'un panneau "Maintenance en cours".</p>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-header">
+                        <span class="etape-numero">2</span>
+                        <span class="etape-titre">Diagnostic (8h50)</span>
+                    </div>
+                    <p>En inspectant sous le carter de protection, vous constatez que la <strong>courroie trapézoïdale</strong> qui relie le moteur à l'axe d'entraînement de la bande <strong>a cassé</strong>. C'est ce qui a provoqué le "claquement" entendu par les opérateurs.</p>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-header">
+                        <span class="etape-numero">3</span>
+                        <span class="etape-titre">Recherche de pièce (9h00)</span>
+                    </div>
+                    <p>Vous consultez le stock de pièces de rechange. Vous trouvez une <strong>courroie de remplacement</strong> (référence : <strong>CT-SPZ-1250</strong>) dans l'armoire de maintenance.</p>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-header">
+                        <span class="etape-numero">4</span>
+                        <span class="etape-titre">Remplacement (9h10 - 9h35)</span>
+                    </div>
+                    <p>Vous retirez la courroie cassée et installez la nouvelle courroie. Vous ajustez la tension correctement à l'aide du tendeur.</p>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-header">
+                        <span class="etape-numero">5</span>
+                        <span class="etape-titre">Test de fonctionnement (9h40)</span>
+                    </div>
+                    <p>Vous remettez le convoyeur sous tension et effectuez un test. La bande tourne normalement, sans bruit anormal. Vous placez un colis test : il est transporté correctement.</p>
+                </div>
+                
+                <div class="etape">
+                    <div class="etape-header">
+                        <span class="etape-numero">6</span>
+                        <span class="etape-titre">Remise en service (9h45)</span>
+                    </div>
+                    <p>Vous enlevez le panneau de maintenance et informez le chef d'équipe que le convoyeur est de nouveau opérationnel. Vous recommandez une vérification de la tension de courroie dans 1 mois.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="indices">
+            <h3><span class="emoji">💡</span> Informations complémentaires utiles</h3>
+            <ul>
+                <li><strong>Durée totale de l'intervention :</strong> 1 heure (8h45 - 9h45)</li>
+                <li><strong>Pièce remplacée :</strong> Courroie trapézoïdale CT-SPZ-1250</li>
+                <li><strong>Outillage utilisé :</strong> Clé plate 13, tournevis, gants de protection</li>
+                <li><strong>Cause probable :</strong> Usure normale de la courroie (le convoyeur fonctionne depuis 2 ans sans changement de courroie)</li>
+                <li><strong>Impact production :</strong> Arrêt de 1 heure de la zone de tri</li>
+            </ul>
+        </div>
+        
+        <div class="consigne-finale">
+            <h3><span class="emoji">✍️</span> Travail demandé</h3>
+            <p style="line-height: 1.8;">
+                À partir de ce scénario, vous devez rédiger un <strong>compte-rendu d'intervention professionnel</strong> en respectant la structure apprise en cours :
+            </p>
+            <ul style="margin-top: 15px; color: white;">
+                <li><strong>CONTEXTE :</strong> Date, heure, équipement, motif de l'intervention</li>
+                <li><strong>ACTIONS :</strong> Ce que vous avez fait, dans l'ordre chronologique</li>
+                <li><strong>RÉSULTATS :</strong> Ce que vous avez constaté, la panne identifiée</li>
+                <li><strong>SUITES :</strong> État de l'équipement, recommandations</li>
+            </ul>
+            
+            <p style="margin-top: 20px; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                <strong>💡 Conseil :</strong> Utilisez un vocabulaire technique précis, les temps verbaux appropriés (passé composé, imparfait, présent) et des connecteurs logiques pour structurer votre texte.
+            </p>
+            
+            <p style="margin-top: 15px; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                <strong>📝 Pour consulter un exemple de compte-rendu correctement rédigé, demandez à votre enseignant.</strong>
+            </p>
+        </div>
+    
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #ddd;">
+            <a href="seconde-francais.html" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); color: white; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s; box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);">
+                ← Retour au programme Français/MSPC
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compte-rendu - CORRIGÉ ENSEIGNANT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f093fb;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #f093fb;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .badge-corrige {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+        
+        .avertissement {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 6px solid #ff9800;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+        
+        .avertissement h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe0e6 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .info-item {
+            margin: 8px 0;
+        }
+        
+        .info-item strong {
+            color: #f093fb;
+            display: inline-block;
+            min-width: 180px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #f093fb;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #f093fb;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .reponse-complete {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 15px 0;
+            border-left: 4px solid #f093fb;
+        }
+        
+        .reponse-complete h4 {
+            color: #f093fb;
+            margin-bottom: 15px;
+        }
+        
+        .texte-pro {
+            line-height: 1.8;
+            color: #333;
+            padding: 15px;
+            background: #fff9fc;
+            border-radius: 5px;
+        }
+        
+        .annotation {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .annotation strong {
+            color: #1565c0;
+        }
+        
+        .points-positifs {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .points-positifs h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin: 10px 0 10px 30px;
+        }
+        
+        li {
+            margin: 6px 0;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        .note-pedagogique {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .note-pedagogique h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas">
+            </div>
+            <h1>Compte-Rendu d'Intervention</h1>
+            <span class="badge-corrige">📝 CORRIGÉ ENSEIGNANT</span>
+            <p style="color: #f5576c; font-size: 1.2em; margin-top: 15px; font-weight: 600;">
+                Exemple de rédaction professionnelle
+            </p>
+        </div>
+        
+        <div class="avertissement">
+            <h3><span class="emoji">⚠️</span> Document réservé à l'enseignant</h3>
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                Ce corrigé est destiné <strong>exclusivement aux enseignants</strong> pour accompagner 
+                les élèves dans leur progression. Il ne doit <strong>pas être diffusé directement aux apprenants</strong>.
+            </p>
+            <p style="margin-top: 10px; font-style: italic;">
+                💡 <strong>Utilisation recommandée :</strong> Montrez des extraits ciblés, discutez des points forts, 
+                guidez les élèves vers les bonnes pratiques sans leur donner le texte complet à recopier.
+            </p>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <strong>Intervenant :</strong> Thomas MARTIN (Technicien MSPC)
+            </div>
+            <div class="info-item">
+                <strong>Entreprise :</strong> LogiPro Solutions - Entrepôt principal
+            </div>
+            <div class="info-item">
+                <strong>Date de rédaction :</strong> 18 novembre 2025
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">1️⃣</span> CONTEXTE de l'intervention</h2>
+            
+            <div class="reponse-complete">
+                <h4>Exemple de rédaction complète :</h4>
+                <div class="texte-pro">
+                    <p>
+                        <span class="highlight">Le lundi 18 novembre 2025 à 8h45</span>, 
+                        je suis intervenu sur le <span class="highlight">convoyeur à bande CB-03</span> 
+                        situé dans la <span class="highlight">zone de tri de l'entrepôt principal</span>. 
+                        Le chef d'équipe, M. Dumont, m'a appelé à 8h30 pour signaler un 
+                        <span class="highlight">arrêt brutal du convoyeur</span>. Les opérateurs 
+                        avaient entendu un <span class="highlight">claquement juste avant l'arrêt</span>. 
+                        Le convoyeur était en fonctionnement normal depuis le début de la matinée.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="annotation">
+                <strong>📌 Points clés à faire observer :</strong>
+                <ul>
+                    <li>Date et heure précises (jour, date complète, heure)</li>
+                    <li>Identification claire de l'équipement (type + référence + localisation)</li>
+                    <li>Contexte de l'appel (qui a signalé, quand, quel symptôme)</li>
+                    <li>Utilisation du <strong>passé composé</strong> pour les faits : "je suis intervenu", "m'a appelé"</li>
+                    <li>Utilisation de l'<strong>imparfait</strong> pour l'état : "était en fonctionnement"</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">2️⃣</span> ACTIONS réalisées</h2>
+            
+            <div class="reponse-complete">
+                <h4>Exemple de rédaction complète :</h4>
+                <div class="texte-pro">
+                    <p>
+                        <span class="highlight">D'abord</span>, j'ai <span class="highlight">sécurisé la zone</span> 
+                        en consignant le convoyeur (mise hors tension à 8h45 et pose d'un panneau "Maintenance en cours"). 
+                        <span class="highlight">Ensuite</span>, j'ai <span class="highlight">inspecté visuellement</span> 
+                        l'équipement. En regardant sous le carter de protection, j'ai rapidement identifié la cause : 
+                        la <span class="highlight">courroie trapézoïdale</span> reliant le moteur à l'axe d'entraînement 
+                        était <span class="highlight">cassée</span>.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <span class="highlight">Puis</span>, à 9h00, j'ai <span class="highlight">consulté le stock</span> 
+                        de pièces de rechange et trouvé une courroie de remplacement (référence : 
+                        <span class="highlight">CT-SPZ-1250</span>). J'ai <span class="highlight">retiré la courroie 
+                        défectueuse</span> et <span class="highlight">installé la nouvelle courroie</span> entre 9h10 et 9h35, 
+                        en ajustant correctement la tension à l'aide du tendeur.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <span class="highlight">Enfin</span>, à 9h40, j'ai <span class="highlight">effectué un test 
+                        de fonctionnement</span> : le convoyeur a redémarré normalement, sans bruit anormal. 
+                        J'ai placé un colis test qui a été transporté correctement.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="annotation">
+                <strong>📌 Points clés à faire observer :</strong>
+                <ul>
+                    <li><strong>Connecteurs logiques</strong> : "D'abord", "Ensuite", "Puis", "Enfin" → ordre chronologique clair</li>
+                    <li><strong>Passé composé</strong> systématique : "j'ai sécurisé", "j'ai inspecté", "j'ai installé"</li>
+                    <li><strong>Vocabulaire technique précis</strong> : "consignation", "carter de protection", "courroie trapézoïdale", "tension"</li>
+                    <li><strong>Références exactes</strong> : CT-SPZ-1250 (traçabilité des pièces)</li>
+                    <li><strong>Horaires précis</strong> : permet de calculer la durée totale</li>
+                    <li><strong>Description du test</strong> : important pour valider la réparation</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">3️⃣</span> RÉSULTATS / Observations</h2>
+            
+            <div class="reponse-complete">
+                <h4>Exemple de rédaction complète :</h4>
+                <div class="texte-pro">
+                    <p>
+                        Le diagnostic a révélé une <span class="highlight">rupture complète de la courroie trapézoïdale</span> 
+                        d'entraînement. Cette courroie, qui <span class="highlight">n'avait jamais été remplacée depuis 
+                        la mise en service</span> du convoyeur (2 ans), présentait des signes d'<span class="highlight">usure 
+                        normale</span> : craquelures et effilochage sur les bords.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <span class="highlight">Pièce remplacée</span> : Courroie trapézoïdale CT-SPZ-1250<br>
+                        <span class="highlight">Durée totale de l'intervention</span> : 1 heure (8h45 - 9h45)<br>
+                        <span class="highlight">Impact production</span> : Arrêt de la zone de tri pendant 1 heure
+                    </p>
+                </div>
+            </div>
+            
+            <div class="annotation">
+                <strong>📌 Points clés à faire observer :</strong>
+                <ul>
+                    <li><strong>Diagnostic précis</strong> : cause identifiée clairement</li>
+                    <li><strong>Imparfait pour les descriptions</strong> : "n'avait jamais été remplacée", "présentait"</li>
+                    <li><strong>Analyse de la cause</strong> : usure normale (pas de défaut de fabrication)</li>
+                    <li><strong>Informations quantifiées</strong> : durée, impact</li>
+                    <li><strong>Référence de la pièce</strong> : traçabilité</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">4️⃣</span> SUITES à donner</h2>
+            
+            <div class="reponse-complete">
+                <h4>Exemple de rédaction complète :</h4>
+                <div class="texte-pro">
+                    <p>
+                        Le convoyeur CB-03 <span class="highlight">est remis en service</span> et 
+                        <span class="highlight">fonctionne normalement</span>. Les tests effectués 
+                        <span class="highlight">confirment le bon fonctionnement</span> de l'équipement.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <span class="highlight">Recommandations</span> :
+                    </p>
+                    <ul>
+                        <li>Prévoir un <span class="highlight">contrôle mensuel de la tension de courroie</span> 
+                        pour éviter une nouvelle rupture prématurée</li>
+                        <li>Programmer le <span class="highlight">remplacement préventif de la courroie</span> 
+                        dans 18 mois (janvier 2027)</li>
+                        <li>Former les opérateurs à <span class="highlight">signaler tout bruit anormal</span> 
+                        avant la panne</li>
+                    </ul>
+                    <p style="margin-top: 15px;">
+                        <span class="highlight">Prochaine vérification</span> : Décembre 2025
+                    </p>
+                </div>
+            </div>
+            
+            <div class="annotation">
+                <strong>📌 Points clés à faire observer :</strong>
+                <ul>
+                    <li><strong>Présent pour l'état actuel</strong> : "est remis", "fonctionne", "confirment"</li>
+                    <li><strong>Recommandations concrètes</strong> : actions préventives pour éviter une récidive</li>
+                    <li><strong>Planification</strong> : dates précises pour le suivi</li>
+                    <li><strong>Aspect formatif</strong> : formation des opérateurs (prévention)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="points-positifs">
+            <h4><span class="emoji">✅</span> Points forts de ce compte-rendu</h4>
+            <ul>
+                <li><strong>Structure claire</strong> : les 4 parties sont bien distinctes et complètes</li>
+                <li><strong>Précision temporelle</strong> : dates, heures, durées indiquées</li>
+                <li><strong>Vocabulaire professionnel</strong> : termes techniques appropriés</li>
+                <li><strong>Temps verbaux maîtrisés</strong> : passé composé, imparfait, présent utilisés à bon escient</li>
+                <li><strong>Traçabilité</strong> : références des pièces, localisation précise</li>
+                <li><strong>Vision prospective</strong> : recommandations et planification du suivi</li>
+                <li><strong>Factuel et objectif</strong> : pas de jugement, seulement des faits observables</li>
+            </ul>
+        </div>
+        
+        <div class="note-pedagogique">
+            <h3><span class="emoji">📚</span> Notes pédagogiques pour l'enseignant</h3>
+            <p style="line-height: 1.8;">
+                <strong>Comment utiliser ce corrigé avec les élèves :</strong>
+            </p>
+            <ul style="margin-top: 15px; color: white;">
+                <li>Ne pas donner le texte complet à lire/recopier</li>
+                <li>Projeter des extraits ciblés pour illustrer les bonnes pratiques</li>
+                <li>Faire identifier par les élèves : temps verbaux, connecteurs, vocabulaire technique</li>
+                <li>Comparer avec les productions des élèves : qu'est-ce qui manque ? Qu'est-ce qui peut être amélioré ?</li>
+                <li>Utiliser les annotations pour expliciter les critères de réussite</li>
+                <li>Encourager les élèves à s'auto-évaluer avec la grille fournie dans la fiche élève</li>
+            </ul>
+            
+            <p style="margin-top: 20px; background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px;">
+                <strong>💡 Astuce :</strong> Lors de la correction collective, affichez seulement UNE partie à la fois 
+                (ex: le contexte) et demandez aux élèves de comparer avec leur propre rédaction avant de passer à la suite.
+            </p>
+        </div>
+    
+        <div style="text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #ddd;">
+            <a href="seconde-francais.html" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #e67e22 0%, #d35400 100%); color: white; text-decoration: none; border-radius: 25px; font-weight: 600; transition: all 0.3s; box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);">
+                ← Retour au programme Français/MSPC
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scénario Technique - Compresseur d'Atelier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #fa709a;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #fa709a;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .subtitle {
+            color: #ee5a6f;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #fa709a;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #fa709a;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contexte {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .mission {
+            background: linear-gradient(135deg, #e0f7ff 0%, #cff4fc 100%);
+            border-left: 5px solid #0dcaf0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .mission h3 {
+            color: #0a5b6d;
+            margin-bottom: 15px;
+        }
+        
+        .consigne {
+            background: linear-gradient(135deg, #d1f4d1 0%, #c3f7c3 100%);
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .consigne h3 {
+            color: #155724;
+            margin-bottom: 15px;
+        }
+        
+        .equipement-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+        
+        .equipement-box h4 {
+            color: #fa709a;
+            margin-bottom: 10px;
+        }
+        
+        .equipement-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .spec-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #fa709a;
+        }
+        
+        .spec-item strong {
+            color: #fa709a;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .observation {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .observation strong {
+            color: #856404;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        .etape {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #fee140;
+        }
+        
+        .etape-numero {
+            display: inline-block;
+            background: #fa709a;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .equipement-specs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas">
+            </div>
+            <h1>Scénario Technique Fictif</h1>
+            <span class="badge">📖 Support Pédagogique</span>
+            <p class="subtitle">Maintenance d'un Compresseur d'Atelier</p>
+        </div>
+        
+        <div class="contexte">
+            <h2><span class="emoji">🏭</span> Mise en situation</h2>
+            <p>Vous êtes technicien(ne) de maintenance dans l'atelier de production de l'entreprise <strong>TechPro Industries</strong>, spécialisée dans la fabrication de pièces métalliques. L'atelier dispose de plusieurs compresseurs d'air utilisés quotidiennement pour alimenter les outils pneumatiques (clés à chocs, soufflettes, perceuses, etc.).</p>
+            
+            <p style="margin-top: 15px;">Ce matin, votre responsable de maintenance, M. Bertrand, vous confie une mission.</p>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">👤</span> Dialogue avec le responsable</h2>
+            <div style="background: white; padding: 20px; border-radius: 8px; font-style: italic;">
+                <p><strong style="color: #fa709a;">M. Bertrand :</strong> "Bonjour ! J'ai besoin que tu interviennes sur le compresseur ABAC de 200 litres dans l'atelier principal. Il fonctionne toujours, mais depuis quelques jours, j'ai remarqué qu'il fait un bruit un peu plus fort que d'habitude. De plus, la dernière maintenance préventive date de 3 mois, il est temps de faire un contrôle complet."</p>
+                
+                <p style="margin-top: 15px;"><strong style="color: #0dcaf0;">Vous :</strong> "D'accord, je vais m'en occuper. Qu'est-ce que je dois vérifier exactement ?"</p>
+                
+                <p style="margin-top: 15px;"><strong style="color: #fa709a;">M. Bertrand :</strong> "Fais un contrôle général : niveau d'huile, filtre à air, pression, recherche de fuites, état des flexibles et n'oublie pas de purger le réservoir ! Remplis bien la fiche de maintenance pour qu'on garde une trace. Si tu trouves un problème, note-le et on verra ensemble ce qu'il faut faire."</p>
+            </div>
+        </div>
+        
+        <div class="equipement-box">
+            <h4><span class="emoji">⚙️</span> Caractéristiques de l'équipement</h4>
+            <p><strong>Compresseur :</strong> ABAC B5900/200 FT5.5</p>
+            
+            <div class="equipement-specs">
+                <div class="spec-item">
+                    <strong>Capacité :</strong>
+                    <span>200 litres</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Puissance :</strong>
+                    <span>3 CV (2,2 kW)</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Pression max :</strong>
+                    <span>10 bar</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Pression de service :</strong>
+                    <span>8 bar</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Alimentation :</strong>
+                    <span>230V monophasé</span>
+                </div>
+                <div class="spec-item">
+                    <strong>Dernière maintenance :</strong>
+                    <span>15 juin 2025</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mission">
+            <h3><span class="emoji">🎯</span> Votre mission</h3>
+            <p>Vous devez effectuer une <strong>intervention de maintenance préventive</strong> sur ce compresseur. Votre objectif est de :</p>
+            <ul>
+                <li>Vérifier tous les points de contrôle standard</li>
+                <li>Identifier les anomalies éventuelles</li>
+                <li>Effectuer les corrections nécessaires</li>
+                <li>Remplir une fiche de maintenance complète et précise</li>
+            </ul>
+        </div>
+        
+        <div class="observation">
+            <strong>📌 Observations avant intervention :</strong>
+            <ul style="margin-top: 10px;">
+                <li>Le compresseur démarre et fonctionne normalement</li>
+                <li>Un bruit légèrement plus important a été signalé</li>
+                <li>Aucune fuite visible à première vue</li>
+                <li>Le manomètre indique une pression de 8 bar</li>
+            </ul>
+        </div>
+        
+        <div class="consigne">
+            <h3><span class="emoji">✍️</span> Travail demandé</h3>
+            
+            <div class="etape">
+                <span class="etape-numero">1</span>
+                <strong>Sécuriser la zone</strong> : Mettre le compresseur hors tension et le dépressuriser complètement avant toute intervention.
+            </div>
+            
+            <div class="etape">
+                <span class="etape-numero">2</span>
+                <strong>Effectuer les contrôles</strong> : Vérifier chaque point de la liste de contrôle et noter vos observations.
+            </div>
+            
+            <div class="etape">
+                <span class="etape-numero">3</span>
+                <strong>Identifier les problèmes</strong> : Repérer les éléments qui ne sont pas conformes (NOK).
+            </div>
+            
+            <div class="etape">
+                <span class="etape-numero">4</span>
+                <strong>Intervenir</strong> : Effectuer les actions correctives nécessaires (changement de pièces, appoints, nettoyages, etc.).
+            </div>
+            
+            <div class="etape">
+                <span class="etape-numero">5</span>
+                <strong>Remplir la fiche</strong> : Compléter la fiche de maintenance de manière précise et professionnelle.
+            </div>
+            
+            <div class="etape">
+                <span class="etape-numero">6</span>
+                <strong>Conclure</strong> : Remettre (ou non) l'équipement en service et formuler des recommandations pour la suite.
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔍</span> Indices pour vous aider</h2>
+            <p>Lors de votre inspection, vous allez constater les éléments suivants :</p>
+            <ul>
+                <li>Le <strong>niveau d'huile</strong> est au minimum, il faudra faire un appoint</li>
+                <li>Le <strong>filtre à air</strong> est encrassé et doit être remplacé (c'est probablement la cause du bruit anormal)</li>
+                <li>Il y a de <strong>l'eau dans le réservoir</strong>, il faut effectuer une purge</li>
+                <li>Le reste des éléments est en bon état</li>
+            </ul>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 10px; margin-top: 30px;">
+            <h2 style="color: white;"><span class="emoji">💡</span> Objectifs pédagogiques</h2>
+            <p>Ce scénario vous permet de travailler :</p>
+            <ul style="color: white;">
+                <li>La <strong>lecture et compréhension</strong> d'un document technique</li>
+                <li>L'<strong>utilisation du vocabulaire technique</strong> approprié</li>
+                <li>La <strong>rédaction d'un compte-rendu professionnel</strong></li>
+                <li>La <strong>description précise</strong> d'observations et d'actions</li>
+                <li>La <strong>traçabilité</strong> des interventions de maintenance</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

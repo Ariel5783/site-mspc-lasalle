@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Maintenance - CORRIGÉ - Compresseur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #f093fb;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #f093fb;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .badge-corrige {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+        
+        .subtitle {
+            color: #f5576c;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .info-item {
+            margin: 10px 0;
+        }
+        
+        .info-item strong {
+            color: #f093fb;
+            display: inline-block;
+            min-width: 150px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #f093fb;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #f093fb;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #f5576c;
+            font-size: 1.4em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .reponse {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+        
+        .reponse-label {
+            font-weight: 600;
+            color: #f093fb;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .reponse-content {
+            color: #333;
+            padding: 10px;
+            background: #fff3f3;
+            border-left: 3px solid #f5576c;
+            border-radius: 5px;
+        }
+        
+        .tableau {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tableau th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .tableau td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tableau tr:nth-child(even) {
+            background: #fff3f3;
+        }
+        
+        .etat-ok {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .etat-nok {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .note-pedagogique {
+            background: #e7f3ff;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .note-pedagogique strong {
+            color: #1976d2;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .checked {
+            color: #f093fb;
+            font-weight: 600;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .tableau {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas">
+            </div>
+            <h1>Fiche de Maintenance</h1>
+            <span class="badge-corrige">📝 CORRIGÉ ENSEIGNANT</span>
+            <p class="subtitle">Compresseur d'Atelier - Exemple Rempli</p>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-item">
+                <strong>Date :</strong> 15 septembre 2025
+            </div>
+            <div class="info-item">
+                <strong>Technicien :</strong> Martin DURAND (Seconde MSPC)
+            </div>
+            <div class="info-item">
+                <strong>Équipement :</strong> Compresseur d'atelier ABAC - 200L - 3CV
+            </div>
+        </div>
+        
+        <div class="alert">
+            <strong>⚠️ Consignes de sécurité :</strong><br>
+            Avant toute intervention, vérifier que le compresseur est hors tension et dépressurisé.
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">📋</span> Contexte de l'intervention</h2>
+            <div class="reponse">
+                <span class="reponse-label">Motif de l'intervention :</span>
+                <div class="reponse-content">
+                    <p class="checked">☑ Maintenance préventive</p>
+                    <p>☐ Maintenance corrective (panne)</p>
+                    <p>☐ Maintenance améliorative</p>
+                </div>
+            </div>
+            
+            <div class="reponse">
+                <span class="reponse-label">Description du problème constaté :</span>
+                <div class="reponse-content">
+                    <p>Intervention de maintenance préventive programmée. Le compresseur fonctionne normalement mais nécessite un contrôle régulier selon le planning de maintenance. Le niveau sonore semblait légèrement plus élevé que d'habitude lors de la dernière utilisation.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔍</span> Contrôles effectués</h2>
+            <table class="tableau">
+                <thead>
+                    <tr>
+                        <th>Point de contrôle</th>
+                        <th>État</th>
+                        <th>Observations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Niveau d'huile du compresseur</td>
+                        <td><span class="etat-nok">NOK</span></td>
+                        <td>Niveau légèrement bas (au minimum). Nécessite un appoint.</td>
+                    </tr>
+                    <tr>
+                        <td>État du filtre à air</td>
+                        <td><span class="etat-nok">NOK</span></td>
+                        <td>Filtre encrassé, présence de poussières. À remplacer.</td>
+                    </tr>
+                    <tr>
+                        <td>Pression de service (bar)</td>
+                        <td><span class="etat-ok">OK</span></td>
+                        <td>Pression de consigne : 8 bar. Pression mesurée : 8,2 bar. Conforme.</td>
+                    </tr>
+                    <tr>
+                        <td>Vérification des fuites</td>
+                        <td><span class="etat-ok">OK</span></td>
+                        <td>Aucune fuite détectée sur les tuyaux et raccords.</td>
+                    </tr>
+                    <tr>
+                        <td>État des flexibles</td>
+                        <td><span class="etat-ok">OK</span></td>
+                        <td>Flexibles en bon état, pas de craquelures ni d'usure visible.</td>
+                    </tr>
+                    <tr>
+                        <td>Fonctionnement du pressostat</td>
+                        <td><span class="etat-ok">OK</span></td>
+                        <td>Arrêt à 8 bar, redémarrage à 6 bar. Fonctionnement normal.</td>
+                    </tr>
+                    <tr>
+                        <td>Purge du réservoir</td>
+                        <td><span class="etat-nok">NOK</span></td>
+                        <td>Présence d'eau en quantité importante (environ 200 mL). Purge effectuée.</td>
+                    </tr>
+                    <tr>
+                        <td>Niveau sonore</td>
+                        <td><span class="etat-ok">OK</span></td>
+                        <td>Niveau sonore redevenu normal après changement du filtre à air.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔧</span> Actions réalisées</h2>
+            <div class="reponse">
+                <span class="reponse-label">Interventions effectuées :</span>
+                <div class="reponse-content">
+                    <p class="checked">☑ Changement du filtre à air</p>
+                    <p class="checked">☑ Appoint d'huile</p>
+                    <p>☐ Resserrage de raccords</p>
+                    <p class="checked">☑ Purge du réservoir</p>
+                    <p class="checked">☑ Nettoyage général</p>
+                </div>
+            </div>
+            
+            <div class="reponse">
+                <span class="reponse-label">Détails de l'intervention :</span>
+                <div class="reponse-content">
+                    <ul>
+                        <li><strong>Changement du filtre à air :</strong> Filtre d'origine déposé et remplacé par un filtre neuf (référence : F-AIR-200). Fixation correcte vérifiée.</li>
+                        <li><strong>Appoint d'huile :</strong> Ajout de 0,3 L d'huile spéciale compresseur (SAE 30). Niveau maintenant optimal.</li>
+                        <li><strong>Purge du réservoir :</strong> Évacuation de l'eau condensée (environ 200 mL). Robinet de purge refermé correctement.</li>
+                        <li><strong>Nettoyage :</strong> Dépoussiérage du carter, nettoyage de la grille de ventilation du moteur.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="reponse">
+                <span class="reponse-label">Pièces remplacées (références) :</span>
+                <div class="reponse-content">
+                    <p>Filtre à air : réf. F-AIR-200 (stock atelier)</p>
+                </div>
+            </div>
+            
+            <div class="reponse">
+                <span class="reponse-label">Temps d'intervention :</span>
+                <div class="reponse-content">
+                    <p>45 minutes (dont 15 min de contrôles, 30 min d'interventions)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">✅</span> Conclusion</h2>
+            <div class="reponse">
+                <span class="reponse-label">État de l'équipement après intervention :</span>
+                <div class="reponse-content">
+                    <p class="checked">☑ Remis en service</p>
+                    <p>☐ En attente de pièce</p>
+                    <p>☐ Hors service</p>
+                </div>
+            </div>
+            
+            <div class="reponse">
+                <span class="reponse-label">Recommandations / Suites à donner :</span>
+                <div class="reponse-content">
+                    <p>Le compresseur est opérationnel et peut être utilisé sans restriction. Prochaine intervention préventive à programmer dans 3 mois (décembre 2025). Prévoir une vérification mensuelle du niveau d'huile et une purge hebdomadaire du réservoir pour éviter l'accumulation d'eau.</p>
+                </div>
+            </div>
+            
+            <div class="reponse">
+                <span class="reponse-label">Signature du technicien :</span>
+                <div class="reponse-content">
+                    <p>Martin DURAND - 15/09/2025</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="note-pedagogique">
+            <p><strong>📌 Note pédagogique pour l'enseignant :</strong></p>
+            <p>Cette fiche corrigée sert d'exemple pour les élèves. Points clés à faire observer :</p>
+            <ul>
+                <li>Précision du vocabulaire technique</li>
+                <li>Description factuelle et claire des observations</li>
+                <li>Traçabilité des actions (qui, quoi, quand, combien)</li>
+                <li>Importance de la conclusion et des recommandations</li>
+                <li>Utilisation de références précises pour les pièces</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

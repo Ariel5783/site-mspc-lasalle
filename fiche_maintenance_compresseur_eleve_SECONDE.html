@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Maintenance - Support Élève - Compresseur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #11998e;
+        }
+        
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #11998e;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            color: #38ef7d;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .info-item strong {
+            color: #11998e;
+            min-width: 120px;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #11998e;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #11998e;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #38ef7d;
+            font-size: 1.4em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .formulaire {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .champ {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #11998e;
+        }
+        
+        .champ label {
+            display: block;
+            font-weight: 600;
+            color: #11998e;
+            margin-bottom: 8px;
+        }
+        
+        .champ-ligne {
+            border-bottom: 2px dotted #ccc;
+            min-height: 30px;
+            margin-top: 5px;
+            padding: 5px;
+        }
+        
+        .tableau {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tableau th {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .tableau td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tableau tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .tableau tr:hover {
+            background: #e8f4f8;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .alert strong {
+            color: #856404;
+        }
+        
+        .consigne {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .emoji {
+            font-size: 1.3em;
+        }
+        
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .champ-ligne {
+                border-bottom: 1px solid #000;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .info-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .tableau {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas">
+            </div>
+            <h1>Fiche de Maintenance</h1>
+            <p class="subtitle">Support Élève - Compresseur d'Atelier</p>
+        </div>
+
+        <div class="info-box">
+            <div class="info-item">
+                <strong>Date :</strong>
+                <span class="champ-ligne" style="flex: 1;"></span>
+            </div>
+            <div class="info-item">
+                <strong>Technicien :</strong>
+                <span class="champ-ligne" style="flex: 1;"></span>
+            </div>
+            <div class="info-item">
+                <strong>Équipement :</strong>
+                <span>Compresseur d'atelier</span>
+            </div>
+        </div>
+        
+        <div class="alert">
+            <strong>⚠️ Consignes de sécurité :</strong><br>
+            Avant toute intervention, vérifier que le compresseur est hors tension et dépressurisé.
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">📋</span> Contexte de l'intervention</h2>
+            <div class="formulaire">
+                <div class="champ">
+                    <label>Motif de l'intervention :</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="preventive">
+                            <label for="preventive">Maintenance préventive</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="corrective">
+                            <label for="corrective">Maintenance corrective (panne)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ameliorative">
+                            <label for="ameliorative">Maintenance améliorative</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="champ">
+                    <label>Description du problème constaté :</label>
+                    <div class="champ-ligne" style="min-height: 80px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔍</span> Contrôles à effectuer</h2>
+
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">🔧</span> Actions réalisées</h2>
+            <div class="formulaire">
+                <div class="champ">
+                    <label>Interventions effectuées :</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="action1">
+                            <label for="action1">Changement du filtre à air</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="action2">
+                            <label for="action2">Appoint d'huile</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="action3">
+                            <label for="action3">Resserrage de raccords</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="action4">
+                            <label for="action4">Purge du réservoir</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="action5">
+                            <label for="action5">Nettoyage général</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="champ">
+                    <label>Détails de l'intervention :</label>
+                    <div class="champ-ligne" style="min-height: 100px;"></div>
+                </div>
+                
+                <div class="champ">
+                    <label>Pièces remplacées (références) :</label>
+                    <div class="champ-ligne"></div>
+                </div>
+                
+                <div class="champ">
+                    <label>Temps d'intervention :</label>
+                    <div class="champ-ligne"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="emoji">✅</span> Conclusion</h2>
+            <div class="formulaire">
+                <div class="champ">
+                    <label>État de l'équipement après intervention :</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="remis">
+                            <label for="remis">Remis en service</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="attente">
+                            <label for="attente">En attente de pièce</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="horsservice">
+                            <label for="horsservice">Hors service</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="champ">
+                    <label>Recommandations / Suites à donner :</label>
+                    <div class="champ-ligne" style="min-height: 80px;"></div>
+                </div>
+                
+                <div class="champ">
+                    <label>Signature du technicien :</label>
+                    <div class="champ-ligne"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="consigne">
+            <p><strong>💡 Consigne :</strong> Remplissez cette fiche avec précision. Elle servira de trace écrite de votre intervention et permettra un suivi de l'historique de maintenance de l'équipement.</p>
+        </div>
+    </div>
+</body>
+</html>

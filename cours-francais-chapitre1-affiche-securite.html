@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Chapitre 1 - Affiche de sécurité</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #e67e22;
+        }
+
+        .section h2 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            color: #d35400;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        .objectifs {
+            background: #e8f5e9;
+            padding: 1rem;
+            border-left: 4px solid #4caf50;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .objectifs h3 {
+            color: #2e7d32;
+        }
+
+        .mots-cles {
+            background: #fff3e0;
+            padding: 1rem;
+            border-left: 4px solid #ff9800;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .mots-cles strong {
+            color: #f57c00;
+        }
+
+        .affiche-exemple {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .affiche-image {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .affiche-image img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .analyse {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-left: 4px solid #2196f3;
+            margin-top: 1rem;
+            border-radius: 5px;
+        }
+
+        .analyse h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .gabarit {
+            background: #fff;
+            border: 3px dashed #e67e22;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .gabarit-zone {
+            border: 2px solid #bbb;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+
+            .affiche-image img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<script src="script.js" defer></script>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Chapitre 1 - Structure d'une affiche de sécurité</h1>
+            <p>Seconde MSPC - Co-intervention Français &amp; MSPC</p>
+            <p>Professeurs : Eric MORMIN & Marion GUERIN</p>
+        </div>
+
+        <div class="content">
+            <a href="seconde-francais.html" class="back-link">← Retour au sommaire Français</a>
+
+            <div class="objectifs">
+                <h3>🎯 Objectifs</h3>
+                <p><strong>Objectif principal :</strong> Comprendre comment est construite une affiche de sécurité et savoir reformuler une consigne claire et efficace liée à la sécurité électrique.</p>
+                
+                <p style="margin-top: 1rem;"><strong>Objectifs spécifiques :</strong></p>
+                <ul>
+                    <li>Identifier les éléments constitutifs d'une affiche</li>
+                    <li>Comprendre le rôle du texte, des pictogrammes et des couleurs</li>
+                    <li>Reformuler une consigne technique en message clair et impactant</li>
+                </ul>
+            </div>
+
+            <div class="mots-cles">
+                <strong>📌 Mots-clés :</strong> Sécurité • Danger • Pictogramme • Consigne • Lisibilité • Prévention
+            </div>
+
+            <div class="section">
+                <h2>📐 Partie 1 - Les éléments d'une affiche de sécurité</h2>
+                
+                <p>Une affiche de sécurité efficace repose sur <strong>4 éléments essentiels</strong> :</p>
+                
+                <h3>1️⃣ Le titre / slogan</h3>
+                <ul>
+                    <li><strong>Court et percutant</strong> (5 à 10 mots maximum)</li>
+                    <li>Utilise l'<strong>impératif</strong> (ordre direct : "Coupez !", "Portez !", "Attention !")</li>
+                    <li>Écrit en <strong>MAJUSCULES</strong> pour attirer l'œil</li>
+                    <li>Couleur adaptée au type de message (rouge = danger, bleu = obligation)</li>
+                </ul>
+
+                <h3>2️⃣ Le pictogramme / image</h3>
+                <ul>
+                    <li>Symbole <strong>universel</strong> (compréhensible sans texte)</li>
+                    <li>Représente le <strong>danger</strong> ou l'<strong>action attendue</strong></li>
+                    <li>Utilise des <strong>couleurs normalisées</strong> (jaune-noir pour danger, bleu pour obligation)</li>
+                </ul>
+
+                <h3>3️⃣ Le message / consigne</h3>
+                <ul>
+                    <li>Texte court expliquant <strong>pourquoi</strong> ou <strong>comment</strong></li>
+                    <li>Reformulation simple d'une consigne technique</li>
+                    <li>Peut inclure une conséquence ("danger de mort", "risque d'électrocution")</li>
+                </ul>
+
+                <h3>4️⃣ La mise en page</h3>
+                <ul>
+                    <li><strong>Lisibilité</strong> : police grande et simple</li>
+                    <li><strong>Hiérarchie visuelle</strong> : titre → image → texte</li>
+                    <li><strong>Contraste</strong> : fond clair / texte foncé (ou inversement)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🔍 Partie 2 - Analyse d'affiches de sécurité</h2>
+
+                <!-- Affiche 1 -->
+                <div class="affiche-exemple">
+                    <h3>Affiche 1 : Ne touchez pas aux fils électriques !</h3>
+                    <div class="affiche-image">
+                        <img src="Ne_touchez_pas_aux_fils_électriques.png" alt="Affiche Ne touchez pas aux fils électriques">
+                    </div>
+                    <div class="analyse">
+                        <h4>📊 Analyse :</h4>
+                        <ul>
+                            <li><strong>Titre :</strong> Court, impératif, rouge</li>
+                            <li><strong>Image :</strong> Pictogramme de foudre – danger immédiat</li>
+                            <li><strong>Message :</strong> Évite les gestes dangereux</li>
+                            <li><strong>Remarque :</strong> Phrase d'interdiction claire et visuelle</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Affiche 2 -->
+                <div class="affiche-exemple">
+                    <h3>Affiche 2 : Avant toute intervention, coupez le courant</h3>
+                    <div class="affiche-image">
+                        <img src="Avant_toute_intervention_coupez_le_courant.png" alt="Affiche Coupez le courant">
+                    </div>
+                    <div class="analyse">
+                        <h4>📊 Analyse :</h4>
+                        <ul>
+                            <li><strong>Titre :</strong> Injonction technique, majuscules</li>
+                            <li><strong>Image :</strong> Symbole de disjoncteur ouvert</li>
+                            <li><strong>Couleur dominante :</strong> Bleu = obligation</li>
+                            <li><strong>Remarque :</strong> Insiste sur la préparation avant l'action</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Affiche 3 -->
+                <div class="affiche-exemple">
+                    <h3>Affiche 3 : Portez vos EPI avant d'entrer dans l'atelier</h3>
+                    <div class="affiche-image">
+                        <img src="casques__gants__lunettes.png" alt="Affiche Portez vos EPI">
+                    </div>
+                    <div class="analyse">
+                        <h4>📊 Analyse :</h4>
+                        <ul>
+                            <li><strong>Titre :</strong> Informatif et collectif</li>
+                            <li><strong>Image :</strong> Casque, gants, lunettes</li>
+                            <li><strong>But :</strong> Rappeler la responsabilité partagée</li>
+                            <li><strong>Remarque :</strong> Message préventif, non punitif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>✏️ Partie 3 - Atelier de reformulation</h2>
+                
+                <p>Transformer une consigne technique complexe en message clair et percutant :</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Consigne technique (d'origine)</th>
+                            <th>Reformulation claire et percutante</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ne pas manipuler un appareil branché</td>
+                            <td><strong>Débranche avant toute intervention !</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Ne pas toucher les câbles dénudés</td>
+                            <td><strong>Danger : isole les fils avant de réparer.</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Ne pas utiliser de rallonge endommagée</td>
+                            <td><strong>Change la rallonge, ne prends pas de risques.</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Ne pas verser de liquide près d'un appareil électrique</td>
+                            <td><strong>Évite toute éclaboussure : électricité + eau = danger.</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Ne pas ouvrir un boîtier sous tension</td>
+                            <td><strong>Coupez le courant avant d'ouvrir !</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>🎨 Partie 4 - Gabarit d'affiche (format paysage)</h2>
+                
+                <div class="gabarit">
+                    <div class="gabarit-zone" style="background: #ffebee;">
+                        <strong>Zone 1 : Titre / slogan principal (haut)</strong><br>
+                        En MAJUSCULES, impératif, couleur adaptée
+                    </div>
+                    
+                    <div class="gabarit-zone" style="background: #e3f2fd;">
+                        <strong>Zone 2 : Image ou pictogramme (centre)</strong><br>
+                        Grand, visible, symbole normalisé
+                    </div>
+                    
+                    <div class="gabarit-zone" style="background: #f3e5f5;">
+                        <strong>Zone 3 : Texte / consigne reformulée (bas)</strong><br>
+                        Court, clair, explique pourquoi ou comment
+                    </div>
+                    
+                    <div class="gabarit-zone" style="background: #fff9c4;">
+                        <strong>Zone 4 : Signature / logo / nom de l'élève (coin droit)</strong><br>
+                        Petit, discret
+                    </div>
+                </div>
+            </div>
+
+            <a href="seconde-francais.html" class="back-link">← Retour au sommaire Français</a>
+        </div>
+
+            <!-- Footer injecté par script.js -->
+    </div>
+</body>
+</html>

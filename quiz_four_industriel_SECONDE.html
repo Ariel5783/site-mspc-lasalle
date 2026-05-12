@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Fonctions et Four Industriel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .logo {
+            max-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #764ba2;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .info {
+            background: #e8eaf6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f5f7ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .btn-validate {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-validate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .result {
+            display: none;
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .result.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas" class="logo">
+            <h1>Quiz de Validation</h1>
+            <p class="subtitle">Courbe de chauffe & Fonctions (MSPC)</p>
+        </div>
+
+        <div class="info">
+            <p><strong>📌 Consigne :</strong> Répondez aux 8 questions pour valider vos connaissances.</p>
+            <p style="margin-top: 10px;"><strong>✅ Objectif :</strong> Obtenir au moins 6/8 pour réussir.</p>
+        </div>
+
+        <form id="quizForm">
+            <!-- Question 1 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Quelle est la température à 10 minutes dans l'exemple étudié ?
+                </div>
+                <label class="option">
+                    <input type="radio" name="q1" value="0"> 80°C
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="1"> 140°C
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="0"> 200°C
+                </label>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Quel est le taux moyen de montée entre 0 et 15 minutes ?
+                </div>
+                <label class="option">
+                    <input type="radio" name="q2" value="0"> 8°C/min
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="1"> 12°C/min
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="0"> 15°C/min
+                </label>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Que signifie l'expression T = f(t) ?
+                </div>
+                <label class="option">
+                    <input type="radio" name="q3" value="1"> La température dépend du temps.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="0"> Le temps dépend de la température.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="0"> La montée est toujours régulière.
+                </label>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Quel modèle affine décrit la montée initiale du four ?
+                </div>
+                <label class="option">
+                    <input type="radio" name="q4" value="0"> T(t) = 20t + 12
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="1"> T(t) = 12t + 20
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="0"> T(t) = 15t + 8
+                </label>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Une oscillation de température indique souvent :
+                </div>
+                <label class="option">
+                    <input type="radio" name="q5" value="0"> Un four en parfait état
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="1"> Un problème de régulation ou de capteur
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="0"> Une montée trop rapide
+                </label>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    À 30 minutes, la température observée est :
+                </div>
+                <label class="option">
+                    <input type="radio" name="q6" value="0"> 240°C
+                </label>
+                <label class="option">
+                    <input type="radio" name="q6" value="0"> 200°C
+                </label>
+                <label class="option">
+                    <input type="radio" name="q6" value="1"> 265°C
+                </label>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Pourquoi la montée ralentit-elle en fin de phase ?
+                </div>
+                <label class="option">
+                    <input type="radio" name="q7" value="1"> Parce que la régulation approche de la consigne
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="0"> Parce que le four perd sa puissance électrique
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="0"> Parce que la résistance chauffe trop vite
+                </label>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Le modèle T(t) = 12t + 20 :
+                </div>
+                <label class="option">
+                    <input type="radio" name="q8" value="0"> Représente exactement la réalité
+                </label>
+                <label class="option">
+                    <input type="radio" name="q8" value="1"> Est une approximation utile mais imparfaite
+                </label>
+                <label class="option">
+                    <input type="radio" name="q8" value="0"> Est toujours inférieur à la température réelle
+                </label>
+            </div>
+
+            <button type="button" class="btn-validate" onclick="validerQuiz()">✅ Valider le quiz</button>
+        </form>
+
+        <div id="resultat" class="result"></div>
+
+        <div style="text-align: center;">
+            <a href="seconde-maths.html" class="btn-back">← Retour au programme Maths/MSPC</a>
+        </div>
+    </div>
+
+    <script>
+        function validerQuiz() {
+            var score = 0;
+            var total = 8;
+            
+            // Vérifier chaque question
+            for (var i = 1; i <= total; i++) {
+                var reponse = document.querySelector('input[name="q' + i + '"]:checked');
+                if (reponse && reponse.value === "1") {
+                    score++;
+                }
+            }
+            
+            // Afficher le résultat
+            var resultat = document.getElementById("resultat");
+            resultat.style.display = "block";
+            
+            if (score >= 6) {
+                resultat.className = "result success";
+                resultat.innerHTML = "🎉 <strong>Bravo !</strong><br><br>Score : " + score + "/8<br><br>Compétences validées ! Vous maîtrisez les notions de fonctions appliquées au four industriel.";
+            } else {
+                resultat.className = "result fail";
+                resultat.innerHTML = "❌ <strong>Attention !</strong><br><br>Score : " + score + "/8<br><br>Objectif non atteint. Revoyez le cours et refaites le quiz.";
+            }
+            
+            // Scroll vers le résultat
+            resultat.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>

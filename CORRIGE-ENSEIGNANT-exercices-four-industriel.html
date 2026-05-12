@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORRIGÉ ENSEIGNANT - Exercices Four Industriel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="cours.css">
+    <style>
+        .correction {
+            background: #E8F5E9;
+            border-left: 4px solid #4CAF50;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+        .correction h4 {
+            color: #2E7D32;
+            margin-top: 0;
+        }
+        .bareme {
+            background: #FFF3E0;
+            padding: 1rem;
+            border-left: 4px solid #FF9800;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- AVERTISSEMENT -->
+    <div style="background: #F44336; color: white; padding: 1rem; text-align: center; font-weight: 600; font-size: 1.1rem;">
+        ⚠️ CORRIGÉ ENSEIGNANT - NE PAS DIFFUSER AUX ÉLÈVES ⚠️
+    </div>
+
+    <!-- En-tête -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge" style="background: #F44336;">ENSEIGNANT</span>
+                <span class="badge">Corrigés</span>
+                <span class="badge">Maths & MSPC</span>
+            </div>
+            <h1 class="cours-title">Corrigé Exercices : Four Industriel</h1>
+            <p class="cours-description">Corrections détaillées + barèmes + conseils pédagogiques</p>
+        </div>
+    </header>
+
+    <!-- Contenu -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- EXERCICE 1 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    CORRIGÉ - Lecture de courbe
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 :</strong> Température à t = 0 min = <strong>20°C</strong></p>
+                        
+                        <p><strong>Question 2 :</strong> Température à t = 10 min = <strong>140°C</strong></p>
+                        
+                        <p><strong>Question 3 :</strong> Température à t = 25 min = <strong>260°C</strong></p>
+                        
+                        <p><strong>Question 4 :</strong> Le four atteint 200°C à <strong>t = 15 min</strong></p>
+                        
+                        <p><strong>Question 5 :</strong> La température monte le plus rapidement entre <strong>0 et 10 minutes</strong> (ou 0 et 15 minutes).<br>
+                        Justification attendue : La pente de la courbe est plus forte au début, puis elle diminue progressivement.</p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 5 points)</h4>
+                        <ul>
+                            <li>Q1 : 0,5 pt</li>
+                            <li>Q2 : 0,5 pt</li>
+                            <li>Q3 : 0,5 pt</li>
+                            <li>Q4 : 1 pt</li>
+                            <li>Q5 : 2,5 pts (1,5 pt réponse + 1 pt justification)</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li>Q1-Q4 : Lecture directe dans le tableau - accepter ±5°C pour tenir compte d'une interpolation approximative</li>
+                            <li>Q5 : Beaucoup d'élèves auront du mal à identifier où la montée est la plus rapide. Les guider avec "où la pente est-elle la plus raide ?"</li>
+                            <li>Difficulté principale : Comprendre que "rapide" = grande variation sur un court intervalle</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 2 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    CORRIGÉ - Calcul de taux moyen
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 :</strong> Taux moyen entre 0 et 8 min</p>
+                        <p class="formula">Taux = (145 − 25) / (8 − 0) = 120 / 8 = <strong>15 °C/min</strong></p>
+                        
+                        <p><strong>Question 2 :</strong> Taux moyen entre 8 et 16 min</p>
+                        <p class="formula">Taux = (225 − 145) / (16 − 8) = 80 / 8 = <strong>10 °C/min</strong></p>
+                        
+                        <p><strong>Question 3 :</strong> Taux moyen entre 16 et 24 min</p>
+                        <p class="formula">Taux = (245 − 225) / (24 − 16) = 20 / 8 = <strong>2,5 °C/min</strong></p>
+                        
+                        <p><strong>Question 4 :</strong> On constate que le taux diminue au fil du temps : 15 → 10 → 2,5 °C/min.<br>
+                        <strong>Explication :</strong> La vitesse de chauffe ralentit à l'approche de la température de consigne car la régulation réduit progressivement la puissance pour éviter un dépassement. C'est un phénomène normal.</p>
+                        
+                        <p><strong>Question 5 :</strong> Le taux moyen sur les 8 premières minutes est de <strong>15 °C/min</strong>, ce qui est supérieur au minimum requis de 10 °C/min. <strong>Le four est conforme</strong>.</p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 10 points)</h4>
+                        <ul>
+                            <li>Q1 : 2 pts (1 pt formule + 1 pt résultat avec unité)</li>
+                            <li>Q2 : 2 pts (idem)</li>
+                            <li>Q3 : 2 pts (idem)</li>
+                            <li>Q4 : 2 pts (1 pt constat + 1 pt explication)</li>
+                            <li>Q5 : 2 pts (1 pt calcul + 1 pt conclusion)</li>
+                        </ul>
+                        <p><strong>Tolérance :</strong> Accepter des arrondis raisonnables (ex: 2,5 ou 2,6 pour Q3)</p>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li>Erreur fréquente : Oublier l'unité °C/min → retirer 0,5 pt par question</li>
+                            <li>Q4 : Beaucoup diront "ça ralentit" sans expliquer pourquoi → insister sur le rôle de la régulation</li>
+                            <li>Q5 : Certains compareront avec le mauvais intervalle → bien relire l'énoncé</li>
+                            <li>Différenciation : Pour les élèves en difficulté, donner la formule pré-remplie</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 3 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    CORRIGÉ - Modélisation affine
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 :</strong> Coefficient directeur a</p>
+                        <p>Points utilisés : (0 ; 30) et (18 ; 210)</p>
+                        <p class="formula">a = (210 − 30) / (18 − 0) = 180 / 18 = <strong>10</strong></p>
+                        
+                        <p><strong>Question 2 :</strong> Ordonnée à l'origine b</p>
+                        <p>À t = 0, T = 30, donc <strong>b = 30</strong></p>
+                        
+                        <p><strong>Question 3 :</strong> Fonction affine</p>
+                        <p class="formula"><strong>T(t) = 10t + 30</strong></p>
+                        
+                        <p><strong>Question 4 :</strong> Calcul et comparaison</p>
+                        <p class="formula">T(10) = 10 × 10 + 30 = 100 + 30 = <strong>130°C</strong></p>
+                        <p>Valeur réelle : environ 130°C (interpolation entre 90°C à t=6 et 150°C à t=12)<br>
+                        <strong>Constat :</strong> Le modèle est très précis dans ce cas ! La montée semble quasi-linéaire.</p>
+                        
+                        <p><strong>Question 5 :</strong> Estimer t quand T = 250°C</p>
+                        <p>On résout : 250 = 10t + 30</p>
+                        <p class="formula">10t = 250 − 30 = 220<br>
+                        t = 220 / 10 = <strong>22 minutes</strong></p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 10 points)</h4>
+                        <ul>
+                            <li>Q1 : 2 pts (méthode + calcul)</li>
+                            <li>Q2 : 1 pt</li>
+                            <li>Q3 : 2 pts (formule complète correcte)</li>
+                            <li>Q4 : 3 pts (1,5 pt calcul + 1,5 pt comparaison/interprétation)</li>
+                            <li>Q5 : 2 pts (résolution équation)</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li>Q1 : Vérifier que les élèves utilisent bien les bons points et ne se trompent pas dans la soustraction</li>
+                            <li>Q3 : Insister sur la notation T(t) = ... et non juste "y = ..."</li>
+                            <li>Q4 : Accepter des valeurs légèrement différentes selon la méthode d'interpolation (125-135°C)</li>
+                            <li>Q5 : Erreur classique = inverser la formule → faire vérifier en remplaçant t=22 dans la formule</li>
+                            <li>Point fort de cet exercice : le modèle est très proche de la réalité (montée quasi-linéaire)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 4 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    CORRIGÉ - Diagnostic professionnel
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 :</strong> Taux moyen sur 20 minutes</p>
+                        <ul>
+                            <li><strong>Four A :</strong> (240 − 20) / 20 = 220 / 20 = <strong>11 °C/min</strong></li>
+                            <li><strong>Four B :</strong> (90 − 20) / 20 = 70 / 20 = <strong>3,5 °C/min</strong></li>
+                            <li><strong>Four C :</strong> (160 − 20) / 20 = 140 / 20 = <strong>7 °C/min</strong></li>
+                        </ul>
+                        
+                        <p><strong>Question 2 :</strong> Conformité</p>
+                        <ul>
+                            <li><strong>Four A : CONFORME</strong> - Atteint 240°C en 20 min (> 200°C requis)</li>
+                            <li><strong>Four B : NON CONFORME</strong> - Atteint seulement 90°C en 20 min (bien en-dessous des 200°C requis)</li>
+                            <li><strong>Four C : NON CONFORME</strong> - Présente des oscillations importantes (180 → 150 → 190 → 160)</li>
+                        </ul>
+                        
+                        <p><strong>Question 3 :</strong> Type d'anomalie</p>
+                        <ul>
+                            <li><strong>Four B :</strong> Montée trop lente (3,5 °C/min est insuffisant)</li>
+                            <li><strong>Four C :</strong> Oscillations importantes (variation de ±20-30°C)</li>
+                        </ul>
+                        
+                        <p><strong>Question 4 :</strong> Rapport de maintenance pour Four B</p>
+                        <div style="background: white; padding: 1rem; border: 1px solid #ddd; margin-top: 0.5rem;">
+                            <p><strong>Exemple de rapport attendu :</strong></p>
+                            <p><em>"Intervention sur four de production - Référence : Four B. Constat : Montée en température anormalement lente (3,5 °C/min au lieu de 10 °C/min minimum). Le four atteint seulement 90°C après 20 minutes, alors que la consigne est de 200°C. Diagnostic : Dysfonctionnement probable au niveau de la résistance de chauffe ou perte d'isolation thermique importante. Action recommandée : Vérifier l'état de la résistance (test ohmmètre), contrôler l'isolation de la chambre de chauffe. Intervention urgente requise pour éviter l'arrêt de production."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 15 points)</h4>
+                        <ul>
+                            <li>Q1 : 3 pts (1 pt par four)</li>
+                            <li>Q2 : 6 pts (2 pts par four : 1 pt réponse + 1 pt justification)</li>
+                            <li>Q3 : 2 pts (1 pt par anomalie identifiée)</li>
+                            <li>Q4 : 4 pts
+                                <ul>
+                                    <li>1 pt : Contexte/référence</li>
+                                    <li>1 pt : Constat chiffré</li>
+                                    <li>1 pt : Diagnostic/cause probable</li>
+                                    <li>1 pt : Action recommandée</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li><strong>Q1 :</strong> Accepter 3 ou 3,5 pour Four B (selon si on arrondit)</li>
+                            <li><strong>Q2 :</strong> Insister sur la JUSTIFICATION - "Non conforme" sans explication = seulement 1 pt sur 2</li>
+                            <li><strong>Q3 :</strong> Four C peut piéger certains élèves qui voient qu'il monte quand même. Insister sur "oscillations = non stable"</li>
+                            <li><strong>Q4 :</strong> C'est ici que se joue la compétence "Communication professionnelle"
+                                <ul>
+                                    <li>Excellent = vocabulaire technique, structure claire, précis</li>
+                                    <li>Moyen = langage familier, structure désordonnée, vague</li>
+                                    <li>Insuffisant = rapport incompréhensible ou incomplet</li>
+                                </ul>
+                            </li>
+                            <li><strong>Différenciation :</strong> Fournir une trame de rapport aux élèves en difficulté</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 5 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    CORRIGÉ - Cas pratique complet
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ PARTIE 1 : Analyse des données (6 points)</h4>
+                        
+                        <p><strong>Q1 :</strong> Courbe T = f(t)</p>
+                        <p>Points à placer : (0;22), (5;48), (10;74), (15;100), (20;126), (25;152), (30;178), (35;204)</p>
+                        <p><em>Évaluation : Échelle cohérente + points bien placés + courbe tracée</em></p>
+                        
+                        <p><strong>Q2 :</strong> Taux moyen sur 20 min</p>
+                        <p class="formula">Taux = (126 − 22) / (20 − 0) = 104 / 20 = <strong>5,2 °C/min</strong></p>
+                        
+                        <p><strong>Q3 :</strong> Estimation pour atteindre 280°C</p>
+                        <p>Méthode 1 (proportionnalité simple) :</p>
+                        <p class="formula">Si 104°C en 20 min, alors 258°C (280-22) prendrait :<br>
+                        t = (258 × 20) / 104 ≈ <strong>49,6 minutes ≈ 50 minutes</strong></p>
+                        <p>Méthode 2 (via modèle affine - voir Q5) :</p>
+                        <p class="formula">280 = 5,2t + 22 → t ≈ 49,6 min</p>
+                        
+                        <p><strong>Q4 :</strong> Conformité</p>
+                        <p><strong>NON CONFORME.</strong> Le four devrait atteindre 280°C en maximum 25 minutes, mais il faudra environ 50 minutes à ce rythme. La montée en température est trop lente (5,2 °C/min).</p>
+                    </div>
+
+                    <div class="correction">
+                        <h4>✅ PARTIE 2 : Modélisation (4 points)</h4>
+                        
+                        <p><strong>Q5 :</strong> Fonction affine avec points (0 ; 22) et (35 ; 204)</p>
+                        <p class="formula">a = (204 − 22) / (35 − 0) = 182 / 35 ≈ <strong>5,2</strong><br>
+                        b = <strong>22</strong><br>
+                        <strong>T(t) = 5,2t + 22</strong></p>
+                        
+                        <p><strong>Q6 :</strong> Calcul T(12) et comparaison</p>
+                        <p class="formula">T(12) = 5,2 × 12 + 22 = 62,4 + 22 = <strong>84,4°C</strong></p>
+                        <p>Valeur mesurée (interpolation) : environ 80-85°C<br>
+                        <strong>Le modèle est assez précis</strong>, car la montée semble effectivement linéaire dans ce cas.</p>
+                    </div>
+
+                    <div class="correction">
+                        <h4>✅ PARTIE 3 : Diagnostic et solutions (6 points)</h4>
+                        
+                        <p><strong>Q7 :</strong> Constat</p>
+                        <p><em>"Le four présente une montée en température anormalement lente (5,2 °C/min). À ce rythme, il ne pourra pas atteindre la consigne de 280°C dans le temps imparti de 25 minutes."</em></p>
+                        
+                        <p><strong>Q8 :</strong> Deux causes probables</p>
+                        <ul>
+                            <li><strong>Cause 1 :</strong> Résistance de chauffe défectueuse (puissance insuffisante)</li>
+                            <li><strong>Cause 2 :</strong> Isolation thermique dégradée (perte de chaleur excessive)</li>
+                            <li><em>Autres causes acceptables : alimentation électrique insuffisante, ventilation excessive, porte mal fermée...</em></li>
+                        </ul>
+                        
+                        <p><strong>Q9 :</strong> Actions correctives</p>
+                        <ul>
+                            <li><strong>Pour cause 1 :</strong> Mesurer la résistance électrique de la résistance de chauffe avec un ohmmètre. Si hors tolérances constructeur, remplacer la résistance.</li>
+                            <li><strong>Pour cause 2 :</strong> Inspecter visuellement l'isolation de la chambre de chauffe. Remplacer les panneaux isolants endommagés ou déformés.</li>
+                        </ul>
+                    </div>
+
+                    <div class="correction">
+                        <h4>✅ PARTIE 4 : Rapport professionnel (4 points)</h4>
+                        
+                        <p><strong>Q10 :</strong> Rapport de maintenance complet</p>
+                        <div style="background: white; padding: 1.5rem; border: 2px solid #4CAF50; margin-top: 0.5rem;">
+                            <p><strong>Exemple de rapport excellent :</strong></p>
+                            <p><em>"<strong>RAPPORT D'INTERVENTION - Four de recuit</strong></em></p>
+                            <p><em><strong>Contexte :</strong> Suite à la constatation de temps de cycle anormalement longs sur le four de recuit de composants électroniques, une analyse de la courbe de chauffe a été effectuée le 07/12/2025.</em></p>
+                            <p><em><strong>Observations et mesures :</strong> Relevés de température effectués toutes les 5 minutes pendant 35 minutes. Taux moyen de montée en température : 5,2 °C/min. Température atteinte après 35 minutes : 204°C (consigne : 280°C).</em></p>
+                            <p><em><strong>Diagnostic :</strong> Montée en température insuffisante. Le four ne respecte pas les spécifications constructeur (280°C en max 25 min). À ce rythme, il faudrait environ 50 minutes pour atteindre la consigne. Causes probables : résistance de chauffe défectueuse ou isolation thermique dégradée.</em></p>
+                            <p><em><strong>Actions recommandées :</strong> 1) Vérifier la résistance de chauffe au multimètre (test de continuité et mesure ohmique). 2) Inspecter l'état de l'isolation intérieure de la chambre de chauffe. 3) Selon diagnostic, remplacer la pièce défectueuse.</em></p>
+                            <p><em><strong>Conclusion :</strong> Intervention urgente requise. Le four est actuellement hors service pour garantir la qualité de production. Prévoir arrêt machine d'environ 4h pour maintenance corrective."</em></p>
+                        </div>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème détaillé (sur 20 points)</h4>
+                        
+                        <p><strong>Partie 1 (6 pts) :</strong></p>
+                        <ul>
+                            <li>Q1 : 1,5 pt (échelle + points + courbe)</li>
+                            <li>Q2 : 1,5 pt</li>
+                            <li>Q3 : 2 pts (méthode + calcul)</li>
+                            <li>Q4 : 1 pt (réponse + justification)</li>
+                        </ul>
+                        
+                        <p><strong>Partie 2 (4 pts) :</strong></p>
+                        <ul>
+                            <li>Q5 : 2 pts (calcul a + b + formule)</li>
+                            <li>Q6 : 2 pts (calcul + comparaison critique)</li>
+                        </ul>
+                        
+                        <p><strong>Partie 3 (6 pts) :</strong></p>
+                        <ul>
+                            <li>Q7 : 1,5 pt (constat clair et chiffré)</li>
+                            <li>Q8 : 2 pts (2 causes plausibles)</li>
+                            <li>Q9 : 2,5 pts (2 actions concrètes et réalistes)</li>
+                        </ul>
+                        
+                        <p><strong>Partie 4 (4 pts) :</strong></p>
+                        <ul>
+                            <li>Structure et organisation : 1 pt</li>
+                            <li>Vocabulaire technique : 1 pt</li>
+                            <li>Clarté et précision : 1 pt</li>
+                            <li>Conclusion/décision : 1 pt</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques MAJEURS :</strong>
+                        <ul>
+                            <li><strong>Cet exercice est une ÉVALUATION SOMMATIVE</strong> - prévoir 2h en classe</li>
+                            <li><strong>Partie 1 :</strong> Fournir du papier millimétré. Accepter des échelles différentes tant qu'elles sont cohérentes</li>
+                            <li><strong>Q3 :</strong> Accepter les 2 méthodes (proportionnalité ou via modèle). Tolérance ±2 minutes</li>
+                            <li><strong>Partie 3 :</strong> L'important est la LOGIQUE. Même si les causes citées ne sont pas les "bonnes", si elles sont plausibles et cohérentes avec les symptômes → points accordés</li>
+                            <li><strong>Partie 4 :</strong> C'est LA compétence clé du référentiel MSPC
+                                <ul>
+                                    <li>Excellent (4/4) : Structure pro, vocabu technique, précis, actionnable</li>
+                                    <li>Bon (3/4) : Clair mais vocabulaire simple, structure basique</li>
+                                    <li>Moyen (2/4) : Compréhensible mais décousu, manque de rigueur</li>
+                                    <li>Insuffisant (0-1/4) : Incomplet, confus, langage familier</li>
+                                </ul>
+                            </li>
+                            <li><strong>Différenciation :</strong>
+                                <ul>
+                                    <li>Élèves en difficulté : Fournir une trame de rapport pré-remplie</li>
+                                    <li>Élèves avancés : Demander d'estimer le coût de l'intervention (pièces + main d'œuvre)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="key-point" style="margin-top: 2rem;">
+                        <strong>🎯 Grille de notation simplifiée pour correction rapide :</strong>
+                        <ul style="margin-top: 0.5rem;">
+                            <li><strong>16-20/20 :</strong> Excellent - Toutes les compétences maîtrisées, rapport pro de qualité</li>
+                            <li><strong>12-15/20 :</strong> Bon - Calculs corrects, rapport clair mais perfectible</li>
+                            <li><strong>8-11/20 :</strong> Moyen - Compréhension partielle, erreurs de calcul, rapport simple</li>
+                            <li><strong>< 8/20 :</strong> Insuffisant - Difficultés majeures, nécessite un soutien</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONSEILS GÉNÉRAUX -->
+            <section class="cours-section" style="background: #FFF3E0;">
+                <h2 class="section-title" style="border-left-color: #FF9800;">
+                    <span class="section-number">📋</span>
+                    Conseils généraux pour l'enseignant
+                </h2>
+                <div class="section-content">
+                    
+                    <h3>📅 Progression pédagogique recommandée</h3>
+                    <ul>
+                        <li><strong>Séance 1 (1h) :</strong> Cours + Ex 1 en classe entière</li>
+                        <li><strong>Séance 2 (1h) :</strong> Ex 2 + début Ex 3</li>
+                        <li><strong>Séance 3 (1h) :</strong> Fin Ex 3 + Ex 4</li>
+                        <li><strong>Séance 4 (2h) :</strong> Ex 5 en évaluation (prévoir calculatrice + papier millimétré)</li>
+                    </ul>
+
+                    <h3>🎯 Compétences du référentiel MSPC travaillées</h3>
+                    <ul>
+                        <li><strong>C1 :</strong> Collecter des informations (relevés de mesures)</li>
+                        <li><strong>C2 :</strong> Diagnostiquer un dysfonctionnement</li>
+                        <li><strong>C3 :</strong> Rédiger un compte-rendu d'intervention</li>
+                        <li><strong>Maths :</strong> Fonctions affines, taux de variation, modélisation</li>
+                    </ul>
+
+                    <h3>⚠️ Difficultés prévisibles</h3>
+                    <ul>
+                        <li><strong>Ex 1 :</strong> Confusion temps/température sur les axes</li>
+                        <li><strong>Ex 2 :</strong> Oubli des unités (retirer systématiquement 0,5 pt)</li>
+                        <li><strong>Ex 3 :</strong> Inversion dans le calcul de la pente</li>
+                        <li><strong>Ex 4 :</strong> Difficulté à rédiger un rapport structuré</li>
+                        <li><strong>Ex 5 :</strong> Gestion du temps (2h c'est court !)</li>
+                    </ul>
+
+                    <h3>💡 Adaptations possibles</h3>
+                    <ul>
+                        <li><strong>Pour élèves en difficulté :</strong> Fournir les formules, donner des trames de rapport</li>
+                        <li><strong>Pour élèves avancés :</strong> Demander des questions supplémentaires (coût, planning, pièces de rechange)</li>
+                        <li><strong>Travail en binôme :</strong> Ex 1-3 peuvent se faire à 2 (pas Ex 4-5 qui sont évalués)</li>
+                    </ul>
+
+                    <h3>🔧 Matériel nécessaire</h3>
+                    <ul>
+                        <li>Calculatrices (une par élève)</li>
+                        <li>Papier millimétré pour Ex 5</li>
+                        <li>Règles, crayons de couleur (pour tracer les courbes)</li>
+                        <li>Optionnel : Accès à GeoGebra/Excel pour tracer les courbes numériquement</li>
+                    </ul>
+
+                    <div class="key-point" style="margin-top: 2rem;">
+                        <strong>✅ Rappel : Ce corrigé est confidentiel</strong>
+                        <p>Ne jamais le diffuser aux élèves. Utiliser uniquement pour la préparation de cours et la correction des copies.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+      <!-- Footer injecté par script.js -->
+        <!-- Footer injecté par script.js -->
+
+</body>
+</html>

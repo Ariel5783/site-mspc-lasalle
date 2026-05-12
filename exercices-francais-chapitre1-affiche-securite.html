@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices Chapitre 1 - Affiche de sécurité</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .exercice {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 10px;
+            border-left: 5px solid #e67e22;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .exercice h2 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .objectif {
+            background: #e8f5e9;
+            padding: 0.8rem;
+            border-left: 4px solid #4caf50;
+            margin: 1rem 0;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        .consigne {
+            background: #fff3e0;
+            padding: 1rem;
+            border-left: 4px solid #ff9800;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .espace-reponse {
+            background: #f5f5f5;
+            border: 2px dashed #999;
+            padding: 2rem;
+            margin: 1rem 0;
+            min-height: 100px;
+            border-radius: 8px;
+        }
+
+        .espace-reponse p {
+            color: #666;
+            text-align: center;
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .checklist {
+            background: #e3f2fd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .checklist h3 {
+            color: #1565c0;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.8rem 0;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .checkbox {
+            width: 25px;
+            height: 25px;
+            border: 2px solid #1565c0;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<script src="script.js" defer></script>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✏️ Exercices - Chapitre 1 : Affiche de sécurité</h1>
+            <p>Seconde MSPC - Co-intervention Français &amp; MSPC</p>
+        </div>
+
+        <div class="content">
+            <a href="seconde-francais.html" class="back-link">← Retour au sommaire Français</a>
+
+            <!-- Exercice 1 -->
+            <div class="exercice">
+                <h2>📋 Exercice 1 - Identifier les éléments d'une affiche</h2>
+                <div class="objectif">Objectif : Reconnaître les 4 éléments constitutifs d'une affiche de sécurité</div>
+                
+                <div class="consigne">
+                    <strong>Consigne :</strong> Observe les 3 affiches vues en cours. Pour chacune, complète le tableau suivant :
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Élément</th>
+                            <th>Affiche 1</th>
+                            <th>Affiche 2</th>
+                            <th>Affiche 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Titre / Slogan</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pictogramme</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Couleur dominante</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Type de message</strong><br>(interdiction / obligation / information)</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Exercice 2 -->
+            <div class="exercice">
+                <h2>✍️ Exercice 2 - Reformuler une consigne technique</h2>
+                <div class="objectif">Objectif : Transformer une phrase technique en message percutant</div>
+                
+                <div class="consigne">
+                    <strong>Consigne :</strong> Pour chaque consigne technique, écris une reformulation <strong>courte, claire et impactante</strong>. Utilise l'impératif et un vocabulaire simple.
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Consigne technique</th>
+                            <th>Ta reformulation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Il est interdit de manipuler des équipements électriques en présence d'humidité</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>L'utilisation d'outils non isolés est proscrite lors d'interventions sur circuits sous tension</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Le port d'équipements de protection individuelle est obligatoire dans l'atelier</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Il convient de vérifier l'absence de tension avant toute intervention</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Les câbles électriques présentant des signes de détérioration doivent être remplacés</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Exercice 3 -->
+            <div class="exercice">
+                <h2>🎨 Exercice 3 - Concevoir une affiche de sécurité</h2>
+                <div class="objectif">Objectif : Créer une affiche complète sur la sécurité électrique</div>
+                
+                <div class="consigne">
+                    <strong>Consigne :</strong> Tu vas créer une affiche de sécurité destinée à l'atelier MSPC. Choisis l'un des thèmes suivants :
+                    <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                        <li>La consignation électrique</li>
+                        <li>Le port des EPI</li>
+                        <li>Les risques liés à l'eau et l'électricité</li>
+                        <li>La vérification du matériel avant utilisation</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: #e67e22; margin-top: 1.5rem;">Étape 1 : Préparer le contenu</h3>
+                
+                <p><strong>Mon thème choisi :</strong></p>
+                <div class="espace-reponse">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>Mon titre / slogan (court, impératif, percutant) :</strong></p>
+                <div class="espace-reponse">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>Mon pictogramme (description) :</strong></p>
+                <div class="espace-reponse">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>Ma consigne reformulée (1-2 phrases maximum) :</strong></p>
+                <div class="espace-reponse" style="min-height: 80px;">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>Couleur(s) choisie(s) et justification :</strong></p>
+                <div class="espace-reponse">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <h3 style="color: #e67e22; margin-top: 1.5rem;">Étape 2 : Réaliser l'affiche (format A4 paysage)</h3>
+                <p>Sur une feuille A4 en format paysage ou sur ordinateur, réalise ton affiche en respectant la structure vue en cours :</p>
+                <ul style="margin-left: 2rem;">
+                    <li>Zone 1 (haut) : Titre / slogan</li>
+                    <li>Zone 2 (centre) : Pictogramme</li>
+                    <li>Zone 3 (bas) : Consigne reformulée</li>
+                    <li>Zone 4 (coin) : Ton nom</li>
+                </ul>
+            </div>
+
+            <!-- Exercice 4 -->
+            <div class="exercice">
+                <h2>🔍 Exercice 4 - Analyser une affiche professionnelle</h2>
+                <div class="objectif">Objectif : Développer ton esprit critique</div>
+                
+                <div class="consigne">
+                    <strong>Consigne :</strong> Cherche une affiche de sécurité dans ton atelier ou ton lycée. Prends-la en photo et analyse-la en répondant aux questions suivantes :
+                </div>
+
+                <p><strong>1. Quel est le message principal de cette affiche ?</strong></p>
+                <div class="espace-reponse" style="min-height: 60px;">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>2. Quels sont ses points forts (ce qui fonctionne bien) ?</strong></p>
+                <div class="espace-reponse" style="min-height: 80px;">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>3. Quels sont ses points faibles (ce qui pourrait être amélioré) ?</strong></p>
+                <div class="espace-reponse" style="min-height: 80px;">
+                    <p>_________________________________________________</p>
+                </div>
+
+                <p><strong>4. Si tu devais la refaire, que changerais-tu ?</strong></p>
+                <div class="espace-reponse" style="min-height: 80px;">
+                    <p>_________________________________________________</p>
+                </div>
+            </div>
+
+            <!-- Autoévaluation -->
+            <div class="checklist">
+                <h3>✅ Autoévaluation de mon affiche (Exercice 3)</h3>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>Ma consigne est claire et compréhensible</span>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>J'ai respecté la structure d'une affiche (titre, image, texte)</span>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>Mon message est en lien avec la sécurité électrique</span>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>Ma mise en page est lisible et soignée</span>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>J'ai choisi des couleurs et pictogrammes adaptés</span>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>Mon titre utilise l'impératif</span>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <span>J'ai ajouté mon nom sur l'affiche</span>
+                </div>
+            </div>
+
+            <a href="seconde-francais.html" class="back-link">← Retour au sommaire Français</a>
+        </div>
+
+            <!-- Footer injecté par script.js -->
+    </div>
+</body>
+</html>

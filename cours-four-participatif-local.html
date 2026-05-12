@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonctions & Four Industriel - Version Participative | MSPC</title>
+    
+    <!-- CSS externes du site -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="cours.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Styles spécifiques pour la version participative */
+        
+        /* Activity Boxes */
+        .activity {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        }
+
+        .activity h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .activity-icon {
+            font-size: 2rem;
+        }
+
+        /* Question Boxes */
+        .question {
+            background: #fff7ed;
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .question strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Fill-in-the-blank */
+        .fill-blank {
+            background: var(--light);
+            border: 2px dashed var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 150px;
+            border-bottom: 2px solid var(--primary);
+            margin: 0 0.5rem;
+            padding: 0.25rem 0.5rem;
+            background: white;
+        }
+
+        .blank-short {
+            min-width: 80px;
+        }
+
+        .blank-long {
+            min-width: 250px;
+        }
+
+        /* Observation Box */
+        .observe {
+            background: linear-gradient(135deg, #e0f7fa 0%, #e1bee7 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 3px solid #00acc1;
+        }
+
+        .observe h3 {
+            color: #00838f;
+            margin-top: 0;
+        }
+
+        /* Work Area */
+        .work-area {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            min-height: 150px;
+        }
+
+        .work-area-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Graph Placeholder */
+        .graph-area {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .graph-instruction {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: var(--light);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist li:before {
+            content: '☐';
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        /* Learning Path */
+        .learning-path {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .path-step {
+            flex: 1;
+            min-width: 150px;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 3px solid var(--primary);
+            position: relative;
+        }
+
+        .path-step:not(:last-child):after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-item {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Formula Box */
+        .formula {
+            background: #f8f9fa;
+            border: 2px solid var(--dark);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Exercise Box */
+        .exercise {
+            background: #f0f4ff;
+            border: 3px solid var(--primary);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+        }
+
+        .exercise h3 {
+            margin-top: 0;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .activity, .observe, .key-point {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            section {
+                page-break-inside: avoid;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .learning-path {
+                flex-direction: column;
+            }
+            
+            .path-step:not(:last-child):after {
+                content: '↓';
+                right: auto;
+                bottom: -2rem;
+                top: auto;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="index.html" class="breadcrumb-link">🏠 Accueil</a>
+            <span class="separator">›</span>
+            <a href="seconde-maths.html" class="breadcrumb-link">Seconde Maths</a>
+            <span class="separator">›</span>
+            <span class="current">Cours Participatif : Four Industriel</span>
+        </div>
+    </nav>
+
+    <!-- En-tête du cours -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge">Seconde MSPC</span>
+                <span class="badge">Période 4</span>
+                <span class="badge">Version Participative</span>
+            </div>
+            <h1 class="cours-title">🔥 Fonctions & Température d'un Four Industriel</h1>
+            <p class="cours-description">Version Participative - L'élève construit ses savoirs</p>
+            <p class="cours-meta-info">Version 2.0 Participative • Décembre 2025 • La Salle Saint-Nicolas</p>
+        </div>
+    </header>
+
+    <!-- Sommaire -->
+    <nav class="table-of-contents" style="background: white; padding: 1.5rem; margin: 2rem 0; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);">
+        <div class="container">
+            <h2 style="font-family: var(--font-display); color: var(--primary-blue); margin-bottom: 1rem;">📑 Parcours d'apprentissage</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+                <a href="#section1" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">1. Je me questionne</a>
+                <a href="#section2" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">2. J'observe les données</a>
+                <a href="#section3" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">3. Je trace la courbe</a>
+                <a href="#section4" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">4. J'analyse</a>
+                <a href="#section5" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">5. Je calcule</a>
+                <a href="#section6" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">6. Je découvre les fonctions</a>
+                <a href="#section7" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">7. Je modélise</a>
+                <a href="#section8" style="color: var(--primary-blue); text-decoration: none; padding: 0.5rem;">8. Je conclus</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- SECTION 1 : JE ME QUESTIONNE -->
+            <section id="section1" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    Je me questionne : Pourquoi surveiller un four ?
+                </h2>
+
+                <div class="learning-path">
+                    <div class="path-step">
+                        <div class="step-number">1</div>
+                        <strong>Je me questionne</strong>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number">2</div>
+                        <strong>J'observe</strong>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number">3</div>
+                        <strong>Je comprends</strong>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number">4</div>
+                        <strong>J'applique</strong>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">💭</span> Activité de démarrage</h3>
+                    <p><strong>Mise en situation :</strong> Tu es technicien MSPC dans un atelier. Le four de traitement thermique doit monter à 260°C pour traiter des pièces métalliques.</p>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 1 : D'après toi, que se passe-t-il si le four chauffe trop lentement ?</strong>
+                    <div class="work-area">
+                        <p class="work-area-title">📝 Note deux conséquences possibles :</p>
+                        <p>1. <span class="blank blank-long"></span></p>
+                        <p>2. <span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 2 : Et si le four chauffe trop rapidement, quels problèmes peut-on rencontrer ?</strong>
+                    <div class="work-area">
+                        <p class="work-area-title">📝 Note une idée :</p>
+                        <p><span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 3 : Si la température monte et descend sans arrêt (oscillations), quel équipement peut être en cause ?</strong>
+                    <div class="work-area">
+                        <p class="work-area-title">📝 Ta réponse :</p>
+                        <p><span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Ce que je retiens</strong>
+                    <p>Complétons ensemble :</p>
+                    <div class="fill-blank">
+                        <p>En maintenance <span class="blank blank-short"></span>, surveiller la courbe de chauffe permet de garantir :</p>
+                        <ul>
+                            <li>La <span class="blank blank-short"></span> des pièces produites</li>
+                            <li>La <span class="blank blank-short"></span> des opérateurs</li>
+                            <li>La <span class="blank blank-short"></span> de vie des équipements</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>🔧 Vocabulaire professionnel à découvrir</h3>
+                <div class="exercise">
+                    <p><strong>Relie chaque terme à sa définition :</strong></p>
+                    <table>
+                        <tr>
+                            <td><strong>Résistance</strong></td>
+                            <td>_______________________</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Isolation thermique</strong></td>
+                            <td>_______________________</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Régulation</strong></td>
+                            <td>_______________________</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capteur</strong></td>
+                            <td>_______________________</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                        <em>Définitions : Dispositif de mesure / Système de contrôle / Matériau qui limite les pertes / Élément chauffant</em>
+                    </p>
+                </div>
+            </section>
+
+            <!-- SECTION 2 : J'OBSERVE LES DONNÉES -->
+            <section id="section2" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    J'observe : Les relevés de température
+                </h2>
+
+                <div class="observe">
+                    <h3>👀 Observation active</h3>
+                    <p>Voici les relevés effectués par un technicien. Il a mesuré la température toutes les 5 minutes pendant la montée en chauffe du four.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Temps t (min)</th>
+                                <th>0</th>
+                                <th>5</th>
+                                <th>10</th>
+                                <th>15</th>
+                                <th>20</th>
+                                <th>25</th>
+                                <th>30</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Température T (°C)</strong></td>
+                                <td>20</td>
+                                <td>80</td>
+                                <td>140</td>
+                                <td>200</td>
+                                <td>240</td>
+                                <td>260</td>
+                                <td>265</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 4 : Entoure dans le tableau :</strong>
+                    <ul>
+                        <li>En BLEU : la température de départ</li>
+                        <li>En ROUGE : la température maximale atteinte</li>
+                        <li>En VERT : la température à 15 minutes</li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 5 : Entre quels instants la température augmente-t-elle le plus vite ?</strong>
+                    <div class="work-area">
+                        <p>📝 Ma réponse : Entre <span class="blank blank-short"></span> min et <span class="blank blank-short"></span> min</p>
+                        <p>📝 Pourquoi j'ai choisi cette période : <span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 6 : À partir de quel moment la température se stabilise-t-elle ?</strong>
+                    <div class="work-area">
+                        <p>📝 Ma réponse : À partir de <span class="blank blank-short"></span> minutes</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">🔍</span> Mini-débat technique (2 minutes)</h3>
+                    <p><strong>Discute avec ton voisin :</strong></p>
+                    <p>D'après ce tableau, est-ce que le four monte à vitesse constante ? Ou est-ce que la vitesse change ?</p>
+                    <div class="work-area" style="background: rgba(255,255,255,0.2); border-color: white;">
+                        <p style="color: white;">📝 Notez votre conclusion commune :</p>
+                        <p style="color: white;"><span class="blank blank-long" style="border-color: white;"></span></p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Ce que j'observe</strong>
+                    <div class="fill-blank">
+                        <p>La température <span class="blank blank-short"></span> rapidement au début.</p>
+                        <p>Puis elle <span class="blank blank-short"></span> quand on approche de la consigne.</p>
+                        <p>Enfin, elle se <span class="blank blank-short"></span> autour de 260-265°C.</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>ℹ️ Info professionnelle</strong>
+                    <p>Ce comportement est NORMAL : un système ralentit naturellement quand il approche de son point d'équilibre. C'est ce qu'on appelle la <strong>régulation</strong>.</p>
+                </div>
+            </section>
+
+            <!-- SECTION 3 : JE TRACE LA COURBE -->
+            <section id="section3" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    Je trace : Représentation graphique
+                </h2>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">📊</span> Activité pratique : Tracer la courbe</h3>
+                    <p><strong>Matériel nécessaire :</strong> Règle, crayon, gomme</p>
+                </div>
+
+                <h3>Étape 1 : Avant de tracer, je prépare</h3>
+                
+                <div class="question">
+                    <strong>❓ Question 7 : Quelle grandeur doit-on placer sur l'axe horizontal (abscisses) ?</strong>
+                    <label><input type="radio" name="q7"> La température</label><br>
+                    <label><input type="radio" name="q7"> Le temps</label><br>
+                    <label><input type="radio" name="q7"> La puissance du four</label>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 8 : Quelle grandeur doit-on placer sur l'axe vertical (ordonnées) ?</strong>
+                    <label><input type="radio" name="q8"> La température</label><br>
+                    <label><input type="radio" name="q8"> Le temps</label><br>
+                    <label><input type="radio" name="q8"> Le nombre de mesures</label>
+                </div>
+
+                <div class="graph-area">
+                    <p class="graph-instruction">📈 ZONE DE TRACÉ</p>
+                    <p class="graph-instruction">Trace ici ta courbe sur papier quadrillé ou millimétré</p>
+                    <br>
+                    <p style="color: #666; font-size: 0.9rem;">Conseils :</p>
+                    <ul style="text-align: left; color: #666; font-size: 0.9rem;">
+                        <li>Choisis une échelle adaptée (ex: 1 carreau = 5 min en abscisse)</li>
+                        <li>Place d'abord tous les points</li>
+                        <li>Relie-les ensuite avec une ligne fluide</li>
+                    </ul>
+                </div>
+
+                <h3>Étape 2 : Je trace point par point</h3>
+                
+                <div class="exercise">
+                    <p><strong>Checklist de traçage :</strong></p>
+                    <ul class="checklist">
+                        <li>J'ai tracé les deux axes perpendiculaires</li>
+                        <li>J'ai noté les graduations sur l'axe du temps (0, 5, 10, 15...)</li>
+                        <li>J'ai noté les graduations sur l'axe de température (0, 50, 100...)</li>
+                        <li>J'ai placé tous les 7 points du tableau</li>
+                        <li>J'ai relié les points avec une courbe</li>
+                        <li>J'ai écrit le titre : "Température T en fonction du temps t"</li>
+                        <li>J'ai indiqué les unités : (min) et (°C)</li>
+                    </ul>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 9 : Maintenant que tu as tracé ta courbe, décris-la en une phrase :</strong>
+                    <div class="work-area">
+                        <p>📝 Ma courbe : <span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Vocabulaire graphique</strong>
+                    <div class="fill-blank">
+                        <p>Sur un graphique :</p>
+                        <ul>
+                            <li>L'axe <span class="blank blank-short"></span> (horizontal) représente le temps</li>
+                            <li>L'axe <span class="blank blank-short"></span> (vertical) représente la température</li>
+                            <li>Chaque <span class="blank blank-short"></span> représente une mesure réelle</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4 : J'ANALYSE -->
+            <section id="section4" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    J'analyse : Lecture et interprétation
+                </h2>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">🔬</span> Analyse guidée de la courbe</h3>
+                </div>
+
+                <h3>Lecture directe</h3>
+
+                <div class="question">
+                    <strong>❓ Question 10 : En utilisant ta courbe, quelle température obtient-on à 10 minutes ?</strong>
+                    <div class="work-area">
+                        <p>📝 Je lis sur ma courbe : T(10 min) = <span class="blank blank-short"></span> °C</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 11 : Estime la température à 12 minutes (entre deux points)</strong>
+                    <div class="work-area">
+                        <p>📝 Mon estimation : T(12 min) ≈ <span class="blank blank-short"></span> °C</p>
+                        <p>📝 Comment j'ai fait : <span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <h3>Interprétation professionnelle</h3>
+
+                <div class="question">
+                    <strong>❓ Question 12 : D'après ta courbe, le four atteint-il la température cible de 260°C ?</strong>
+                    <label><input type="radio" name="q12"> Oui</label><br>
+                    <label><input type="radio" name="q12"> Non</label><br>
+                    <label><input type="radio" name="q12"> Presque</label>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 13 : En combien de temps le four atteint-il environ 200°C ?</strong>
+                    <div class="work-area">
+                        <p>📝 Ma réponse : Environ <span class="blank blank-short"></span> minutes</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">⚠️</span> Détection d'anomalies</h3>
+                    <p><strong>Exercice professionnel :</strong> Observe ta courbe et coche les affirmations VRAIES :</p>
+                    <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <label style="display: block; margin: 0.5rem 0; color: white;">
+                            <input type="checkbox"> La courbe présente une chute brutale de température
+                        </label>
+                        <label style="display: block; margin: 0.5rem 0; color: white;">
+                            <input type="checkbox"> La courbe oscille fortement
+                        </label>
+                        <label style="display: block; margin: 0.5rem 0; color: white;">
+                            <input type="checkbox"> La courbe monte progressivement puis se stabilise
+                        </label>
+                        <label style="display: block; margin: 0.5rem 0; color: white;">
+                            <input type="checkbox"> La montée est trop lente (pas de montée visible)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Mon analyse</strong>
+                    <div class="fill-blank">
+                        <p>D'après ma courbe, je peux affirmer que :</p>
+                        <ol>
+                            <li>Le four monte en température de façon <span class="blank blank-short"></span></li>
+                            <li>La température se stabilise vers <span class="blank blank-short"></span> °C</li>
+                            <li>Il n'y a <span class="blank blank-short"></span> d'anomalie visible</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5 : JE CALCULE -->
+            <section id="section5" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    Je calcule : Taux d'augmentation moyen
+                </h2>
+
+                <div class="question">
+                    <strong>❓ Question 14 : Avant de calculer, réfléchis...</strong>
+                    <p>Si la température passe de 20°C à 200°C en 15 minutes, quelle est la vitesse moyenne de chauffe ?</p>
+                    <p><em>Essaie d'estimer mentalement avant de calculer !</em></p>
+                    <div class="work-area">
+                        <p>📝 Mon estimation : Environ <span class="blank blank-short"></span> °C par minute</p>
+                    </div>
+                </div>
+
+                <h3>Méthode de calcul guidée</h3>
+
+                <div class="exercise">
+                    <p><strong>Complète le calcul étape par étape :</strong></p>
+                    
+                    <div class="fill-blank">
+                        <p><strong>Étape 1 :</strong> Calculer la variation de température</p>
+                        <p>ΔT = T<sub>finale</sub> - T<sub>initiale</sub></p>
+                        <p>ΔT = <span class="blank blank-short"></span> - <span class="blank blank-short"></span> = <span class="blank blank-short"></span> °C</p>
+                    </div>
+
+                    <div class="fill-blank" style="margin-top: 1rem;">
+                        <p><strong>Étape 2 :</strong> Noter la durée écoulée</p>
+                        <p>Δt = <span class="blank blank-short"></span> minutes</p>
+                    </div>
+
+                    <div class="fill-blank" style="margin-top: 1rem;">
+                        <p><strong>Étape 3 :</strong> Calculer le taux moyen</p>
+                        <p>Taux moyen = ΔT / Δt</p>
+                        <p>Taux moyen = <span class="blank blank-short"></span> / <span class="blank blank-short"></span> = <span class="blank blank-short"></span> °C/min</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 15 : Compare ton résultat avec ton estimation initiale</strong>
+                    <label><input type="radio" name="q15"> Mon estimation était très proche</label><br>
+                    <label><input type="radio" name="q15"> Mon estimation était un peu différente</label><br>
+                    <label><input type="radio" name="q15"> Mon estimation était très éloignée</label>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Attention !</strong>
+                    <p>Ce taux de 12°C/min est une MOYENNE. Cela ne signifie pas que le four chauffe à vitesse constante !</p>
+                    <p>Au début, il chauffe <strong>plus vite</strong> que 12°C/min.</p>
+                    <p>À la fin, il chauffe <strong>moins vite</strong> que 12°C/min.</p>
+                </div>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">🧮</span> Application : Calcule un autre taux</h3>
+                    <p><strong>À ton tour !</strong> Calcule le taux moyen entre 5 min et 15 min.</p>
+                    <div class="work-area" style="background: rgba(255,255,255,0.2); border-color: white;">
+                        <p style="color: white;">📝 Mes calculs :</p>
+                        <p style="color: white;">ΔT = <span class="blank blank-short" style="border-color: white;"></span> °C</p>
+                        <p style="color: white;">Δt = <span class="blank blank-short" style="border-color: white;"></span> min</p>
+                        <p style="color: white;">Taux = <span class="blank blank-short" style="border-color: white;"></span> °C/min</p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Ce que je retiens sur le taux moyen</strong>
+                    <div class="fill-blank">
+                        <p>Le taux moyen permet d'avoir une <span class="blank blank-short"></span> approximative.</p>
+                        <p>Il est utile pour un diagnostic <span class="blank blank-short"></span>.</p>
+                        <p>Mais il ne représente pas une vitesse <span class="blank blank-short"></span>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6 : JE DÉCOUVRE LES FONCTIONS -->
+            <section id="section6" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">6</span>
+                    Je découvre : Les fonctions mathématiques
+                </h2>
+
+                <div class="question">
+                    <strong>❓ Question 16 : D'après toi, qu'est-ce qu'une fonction ?</strong>
+                    <div class="work-area">
+                        <p>📝 Ma définition : <span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">🎯</span> Découverte interactive</h3>
+                    <p><strong>Analogie :</strong> Une fonction, c'est comme une machine :</p>
+                    <div class="comparison">
+                        <div class="comparison-item">
+                            <strong>ENTRÉE</strong>
+                            <p>Tu mets un temps (t)</p>
+                            <p style="font-size: 2rem;">⏱️</p>
+                            <p>Exemple : 10 minutes</p>
+                        </div>
+                        <div class="comparison-item">
+                            <strong>SORTIE</strong>
+                            <p>Tu obtiens une température (T)</p>
+                            <p style="font-size: 2rem;">🌡️</p>
+                            <p>Exemple : 140°C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fill-blank">
+                    <h3>Notation mathématique</h3>
+                    <p>Une fonction associe une <span class="blank blank-short"></span> à une <span class="blank blank-short"></span>.</p>
+                    <p>Dans notre cas :</p>
+                    <ul>
+                        <li>L'entrée est : <span class="blank blank-short"></span></li>
+                        <li>La sortie est : <span class="blank blank-short"></span></li>
+                    </ul>
+                    <p style="margin-top: 1rem;">On écrit : <span class="formula">T = f(t)</span></p>
+                    <p>Cela signifie : la température <span class="blank blank-short"></span> du temps.</p>
+                </div>
+
+                <h3>La fonction affine</h3>
+
+                <div class="question">
+                    <strong>❓ Question 17 : Une fonction affine a pour formule : f(x) = ax + b</strong>
+                    <p>D'après toi, que représente :</p>
+                    <ul>
+                        <li>Le coefficient <strong>a</strong> ? <span class="blank blank-long"></span></li>
+                        <li>Le coefficient <strong>b</strong> ? <span class="blank blank-long"></span></li>
+                    </ul>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Définition à compléter</strong>
+                    <div class="fill-blank">
+                        <p>Une fonction <span class="blank blank-short"></span> a pour formule :</p>
+                        <div class="formula">T(t) = a·t + b</div>
+                        <p>Où :</p>
+                        <ul>
+                            <li><strong>a</strong> = la <span class="blank blank-short"></span> (vitesse approximative)</li>
+                            <li><strong>b</strong> = la température <span class="blank blank-short"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7 : JE MODÉLISE -->
+            <section id="section7" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">7</span>
+                    Je modélise : Créer une formule
+                </h2>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">🧪</span> Objectif : Trouver la formule T(t) = at + b</h3>
+                    <p>Nous allons utiliser deux points de notre courbe : (0 ; 20) et (15 ; 200)</p>
+                </div>
+
+                <h3>Étape 1 : Calcul du coefficient a (la pente)</h3>
+
+                <div class="exercise">
+                    <p><strong>Formule :</strong> a = (y₂ - y₁) / (x₂ - x₁)</p>
+                    
+                    <div class="fill-blank">
+                        <p>Avec nos points :</p>
+                        <ul>
+                            <li>Point 1 : (0 ; 20) donc x₁ = <span class="blank blank-short"></span> et y₁ = <span class="blank blank-short"></span></li>
+                            <li>Point 2 : (15 ; 200) donc x₂ = <span class="blank blank-short"></span> et y₂ = <span class="blank blank-short"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="fill-blank" style="margin-top: 1rem;">
+                        <p><strong>Calcul :</strong></p>
+                        <p>a = (<span class="blank blank-short"></span> - <span class="blank blank-short"></span>) / (<span class="blank blank-short"></span> - <span class="blank blank-short"></span>)</p>
+                        <p>a = <span class="blank blank-short"></span> / <span class="blank blank-short"></span></p>
+                        <p>a = <span class="blank blank-short"></span></p>
+                    </div>
+                </div>
+
+                <h3>Étape 2 : Calcul du coefficient b (l'ordonnée à l'origine)</h3>
+
+                <div class="question">
+                    <strong>❓ Question 18 : Que vaut la température quand t = 0 ?</strong>
+                    <div class="work-area">
+                        <p>📝 D'après le tableau : T(0) = <span class="blank blank-short"></span> °C</p>
+                        <p>📝 Donc b = <span class="blank blank-short"></span></p>
+                    </div>
+                </div>
+
+                <h3>Étape 3 : Écriture de la formule complète</h3>
+
+                <div class="fill-blank">
+                    <p><strong>Notre modèle affine est :</strong></p>
+                    <div class="formula">
+                        T(t) = <span class="blank blank-short"></span> × t + <span class="blank blank-short"></span>
+                    </div>
+                </div>
+
+                <h3>Étape 4 : Vérification du modèle</h3>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">✓</span> Testons notre formule</h3>
+                    <p><strong>Calculons T(12) avec notre formule et comparons à la réalité</strong></p>
+                </div>
+
+                <div class="exercise">
+                    <div class="comparison">
+                        <div class="comparison-item">
+                            <strong>Avec notre formule</strong>
+                            <p>T(12) = <span class="blank"></span> × 12 + <span class="blank"></span></p>
+                            <p>T(12) = <span class="blank"></span></p>
+                            <p>T(12) = <span class="blank"></span> °C</p>
+                        </div>
+                        <div class="comparison-item">
+                            <strong>Valeur réelle estimée</strong>
+                            <p>(à lire sur ta courbe)</p>
+                            <p>T(12) ≈ <span class="blank"></span> °C</p>
+                            <br>
+                            <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">(environ 160-170°C)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <strong>❓ Question 19 : Compare les deux valeurs</strong>
+                    <label><input type="radio" name="q19"> Le modèle donne une valeur plus élevée (surestime)</label><br>
+                    <label><input type="radio" name="q19"> Le modèle donne une valeur plus basse (sous-estime)</label><br>
+                    <label><input type="radio" name="q19"> Le modèle donne exactement la même valeur</label>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>🧪 Réflexion scientifique</strong>
+                    <p><strong>Pourquoi le modèle n'est-il pas parfait ?</strong></p>
+                    <div class="work-area">
+                        <p>📝 Mon explication : <span class="blank blank-long"></span></p>
+                    </div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Ce que je comprends sur la modélisation</strong>
+                    <div class="fill-blank">
+                        <p>Un modèle mathématique <span class="blank blank-short"></span> la réalité.</p>
+                        <p>Il est utile pour faire des <span class="blank blank-short"></span> rapides.</p>
+                        <p>Mais il faut toujours le <span class="blank blank-short"></span> au terrain.</p>
+                        <p>Un modèle n'est jamais <span class="blank blank-short"></span>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8 : JE CONCLUS EN PROFESSIONNEL -->
+            <section id="section8" class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">8</span>
+                    Je conclus : Analyse professionnelle
+                </h2>
+
+                <div class="activity">
+                    <h3><span class="activity-icon">📋</span> Rédaction d'un rapport technique</h3>
+                    <p><strong>Tu es technicien MSPC. Tu dois rédiger un compte-rendu sur l'état du four.</strong></p>
+                </div>
+
+                <h3>Grille d'analyse guidée</h3>
+
+                <div class="exercise">
+                    <p><strong>Complète les phrases en t'aidant de ta courbe et de tes calculs :</strong></p>
+                    
+                    <div class="fill-blank">
+                        <p><strong>1. Montée en température :</strong></p>
+                        <p>La montée en température est <span class="blank blank-long"></span></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">(correcte / trop lente / trop rapide / anormale)</p>
+                    </div>
+
+                    <div class="fill-blank" style="margin-top: 1rem;">
+                        <p><strong>2. Atteinte de la consigne :</strong></p>
+                        <p>Le four atteint environ 200°C en <span class="blank blank-short"></span> minutes, ce qui est <span class="blank blank-long"></span></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">(conforme / non conforme) aux spécifications</p>
+                    </div>
+
+                    <div class="fill-blank" style="margin-top: 1rem;">
+                        <p><strong>3. Stabilisation :</strong></p>
+                        <p>La température se stabilise autour de <span class="blank blank-short"></span>°C, entre <span class="blank blank-short"></span> et <span class="blank blank-short"></span> minutes.</p>
+                    </div>
+
+                    <div class="fill-blank" style="margin-top: 1rem;">
+                        <p><strong>4. Anomalies détectées :</strong></p>
+                        <label><input type="checkbox"> Aucune anomalie visible</label><br>
+                        <label><input type="checkbox"> Chute de température</label><br>
+                        <label><input type="checkbox"> Oscillations importantes</label><br>
+                        <label><input type="checkbox"> Montée trop lente</label><br>
+                        <label><input type="checkbox"> Autre : <span class="blank blank-long"></span></label>
+                    </div>
+                </div>
+
+                <h3>Rédaction finale</h3>
+
+                <div class="work-area" style="min-height: 200px;">
+                    <p class="work-area-title">📝 Rédige ta conclusion professionnelle (5 à 8 lignes)</p>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+                        <em>Structure conseillée : État général → Données chiffrées → Conclusion → Recommandations</em>
+                    </p>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                    <div style="border-bottom: 1px solid #ccc; margin: 0.5rem 0; height: 1.5rem;"></div>
+                </div>
+
+                <div class="key-point">
+                    <strong>✅ Exemple de conclusion professionnelle</strong>
+                    <p><em>(À lire après avoir rédigé ta propre conclusion)</em></p>
+                    <div style="background: white; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <p>"La montée en température du four est correcte. La température cible de 200°C est atteinte en 15 minutes, ce qui est conforme aux spécifications. La stabilisation s'effectue normalement autour de 260-265°C. Aucune anomalie n'a été détectée (pas de chute, pas d'oscillation). Le four fonctionne de manière optimale."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GLOSSAIRE -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">📖</span>
+                    Glossaire professionnel
+                </h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Terme</th>
+                            <th>Définition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Consigne</strong></td>
+                            <td>Valeur visée par la régulation (ex: 260°C)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stabilisation</strong></td>
+                            <td>Période où la température oscille faiblement autour de la consigne</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Capteur</strong></td>
+                            <td>Dispositif qui mesure la température (thermocouple, PT100...)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Régulation</strong></td>
+                            <td>Boucle de contrôle qui ajuste la puissance pour atteindre et maintenir la consigne</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Résistance</strong></td>
+                            <td>Élément chauffant qui transforme l'électricité en chaleur</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Isolation thermique</strong></td>
+                            <td>Matériau qui limite les pertes de chaleur vers l'extérieur</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Taux moyen</strong></td>
+                            <td>Vitesse moyenne de variation calculée sur une période</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Fonction affine</strong></td>
+                            <td>Fonction mathématique de la forme f(x) = ax + b</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Modélisation</strong></td>
+                            <td>Représentation simplifiée de la réalité par une formule mathématique</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #1a1a2e; color: white; padding: 2rem 0; text-align: center; margin-top: 3rem;">
+        <div class="container">
+            <p><strong>La Salle Saint-Nicolas</strong> • Co-intervention Maths / MSPC</p>
+            <p style="opacity: 0.8; margin-top: 0.5rem;">Version Participative 2.0 • Décembre 2025</p>
+            <p style="opacity: 0.7; margin-top: 1rem; font-size: 0.9rem;">
+                <a href="index.html" style="color: #00ccff; text-decoration: none;">🏠 Retour à l'accueil</a> | 
+                <a href="seconde-maths.html" style="color: #00ccff; text-decoration: none;">📚 Seconde Maths</a>
+            </p>
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 1.5rem 0;">
+            <p style="font-size: 0.85rem; opacity: 0.9; line-height: 1.6;">
+                © 2025–2026 Eric MORMIN — Tous droits réservés<br>
+                Édité par <strong>EKM Conseils</strong> (<a href="https://www.ekmconseils.eu" target="_blank" style="color: #00ccff; text-decoration: none;">www.ekmconseils.eu</a>)<br>
+                Ressource pédagogique réalisée pour La Salle Saint-Nicolas, Issy-les-Moulineaux<br>
+                Bac Pro MSPC — Co-intervention Français & Mathématiques
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script externe -->
+    <script src="script.js" defer></script>
+    
+    <!-- Script spécifique -->
+    <script>
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Préparation pour l'impression
+        window.addEventListener('beforeprint', () => {
+            document.body.style.background = 'white';
+        });
+
+        // Message de confirmation pour l'enseignant
+        console.log('📚 Cours Participatif Four Industriel chargé avec succès !');
+        console.log('✅ Version adaptée pour pédagogie active');
+    </script>
+</body>
+</html>

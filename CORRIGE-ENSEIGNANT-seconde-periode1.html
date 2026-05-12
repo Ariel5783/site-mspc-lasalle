@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORRIGÉ ENSEIGNANT - Exercices Période 1 - Seconde MSPC</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="stylesheet" href="cours.css">
+    <style>
+        .correction {
+            background: #E8F5E9;
+            border-left: 6px solid #4CAF50;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+        .correction h4 {
+            color: #2E7D32;
+            margin-top: 0;
+        }
+        .bareme {
+            background: #FFF3E0;
+            padding: 1rem;
+            border-left: 4px solid #FF9800;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- AVERTISSEMENT -->
+    <div style="background: #F44336; color: white; padding: 1rem; text-align: center; font-weight: 600; font-size: 1.1rem;">
+        ⚠️ CORRIGÉ ENSEIGNANT - NE PAS DIFFUSER AUX ÉLÈVES ⚠️
+    </div>
+
+    <!-- En-tête -->
+    <header class="cours-header">
+        <div class="container">
+            <div class="cours-meta">
+                <span class="badge" style="background: #F44336;">ENSEIGNANT</span>
+                <span class="badge">Corrigés</span>
+                <span class="badge">Période 1</span>
+            </div>
+            <h1 class="cours-title">Corrigé : Lecture de plans et repérage</h1>
+            <p class="cours-description">Corrections détaillées + barèmes + conseils pédagogiques</p>
+        </div>
+    </header>
+
+    <!-- Contenu -->
+    <main class="cours-content">
+        <div class="container">
+            
+            <!-- EXERCICE 1 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    CORRIGÉ - Lecture de plan et symboles
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 : Signification des symboles</strong></p>
+                        <ul>
+                            <li><strong>□ (carré) :</strong> Chaudière - C'est l'élément principal qui chauffe l'eau dans le système</li>
+                            <li><strong>▼ (triangle pointant vers le bas) :</strong> Pompe - Permet de faire circuler le fluide dans les tuyaux</li>
+                            <li><strong>🔧 (symbole vanne) :</strong> Vanne - Sert à ouvrir ou fermer un circuit</li>
+                        </ul>
+                        
+                        <p><strong>Question 2 : Élément en (5 ; 4)</strong></p>
+                        <p>Il s'agit de la <strong>vanne</strong> (symbole 🔧)</p>
+                        
+                        <p><strong>Question 3 : Composant le plus proche de la chaudière</strong></p>
+                        <p>La chaudière est située en (3 ; 2). Le composant le plus proche est le <strong>capteur</strong> en (2 ; 1).</p>
+                        <p><strong>Calcul de vérification :</strong></p>
+                        <p class="formula">Distance = √[(3−2)² + (2−1)²] = √[1 + 1] = √2 ≈ 1,41 unité</p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 5 points)</h4>
+                        <ul>
+                            <li>Q1 : 1,5 pt (0,5 pt par symbole correct)</li>
+                            <li>Q2 : 1 pt (identification correcte)</li>
+                            <li>Q3 : 2,5 pts (1 pt réponse + 1,5 pt calcul de distance)</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li>Q1 : Accepter des formulations différentes tant que le sens est correct</li>
+                            <li>Q2 : Lecture directe, pas de piège</li>
+                            <li>Q3 : Beaucoup d'élèves répondront au hasard sans calculer → insister sur la nécessité du calcul</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 2 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    CORRIGÉ - Repérage dans un plan orthonormé
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1-2 : Placement des points et tracé</strong></p>
+                        <p>Les points C(2;1), P(5;1), V(5;4) doivent être correctement placés sur la grille.</p>
+                        <ul>
+                            <li>Segment [C ; P] : horizontal, de longueur 3</li>
+                            <li>Segment [P ; V] : vertical, de longueur 3</li>
+                            <li>Segment [C ; V] : diagonal, de longueur √18 ≈ 4,24</li>
+                        </ul>
+                        
+                        <p><strong>Question 3 : Nature du triangle</strong></p>
+                        <p>Le triangle formé est un <strong>triangle rectangle isocèle</strong></p>
+                        
+                        <p><strong>Question 4 : Justification</strong></p>
+                        <ul>
+                            <li><strong>Rectangle :</strong> L'angle en P est un angle droit car [C;P] est horizontal et [P;V] est vertical (axes perpendiculaires)</li>
+                            <li><strong>Isocèle :</strong> Les deux côtés [C;P] et [P;V] ont la même longueur (3 unités chacun)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 5 points)</h4>
+                        <ul>
+                            <li>Q1-Q2 : 2 pts (1 pt placement + 1 pt tracé correct)</li>
+                            <li>Q3 : 1,5 pt (0,5 pt rectangle + 1 pt isocèle OU 1,5 pt si les deux propriétés sont données)</li>
+                            <li>Q4 : 1,5 pt (justification claire avec arguments géométriques)</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li>Vérifier que les points sont bien placés avant de compter les segments</li>
+                            <li>Accepter "triangle rectangle" seul si l'élève est en difficulté (donner 1 pt sur 1,5)</li>
+                            <li>La justification doit mentionner soit les longueurs égales, soit l'angle droit</li>
+                            <li>Erreur fréquente : dire "équilatéral" → rectifier en montrant les longueurs</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 3 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    CORRIGÉ - Calcul de distances
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 : Distance C → P</strong></p>
+                        <p class="formula">
+                            CP = √[(5−2)² + (1−1)²]<br>
+                            CP = √[3² + 0²]<br>
+                            CP = √9 = <strong>3 unités</strong>
+                        </p>
+                        
+                        <p><strong>Question 2 : Distance P → V</strong></p>
+                        <p class="formula">
+                            PV = √[(5−5)² + (4−1)²]<br>
+                            PV = √[0² + 3²]<br>
+                            PV = √9 = <strong>3 unités</strong>
+                        </p>
+                        
+                        <p><strong>Question 3 : Distance C → V</strong></p>
+                        <p class="formula">
+                            CV = √[(5−2)² + (4−1)²]<br>
+                            CV = √[3² + 3²]<br>
+                            CV = √[9 + 9] = √18 ≈ <strong>4,24 unités</strong>
+                        </p>
+                        
+                        <p><strong>Question 4 : Plus long tuyau</strong></p>
+                        <p>Le plus long tuyau à poser est entre le <strong>Capteur C</strong> et la <strong>Vanne V</strong> (4,24 unités)</p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 8 points)</h4>
+                        <ul>
+                            <li>Q1 : 2 pts (1 pt formule + 1 pt calcul correct)</li>
+                            <li>Q2 : 2 pts (idem)</li>
+                            <li>Q3 : 3 pts (1 pt formule + 1,5 pt calcul + 0,5 pt arrondi)</li>
+                            <li>Q4 : 1 pt (déduction logique)</li>
+                        </ul>
+                        <p><strong>Tolérance :</strong> Accepter 4,2 ou 4,25 pour √18</p>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li><strong>Erreur fréquente Q1-Q2 :</strong> Oublier la racine carrée → revoir la formule</li>
+                            <li><strong>Q3 :</strong> Difficulté avec √18. Montrer que √18 = √(9×2) = 3√2 ≈ 4,24</li>
+                            <li><strong>Calculatrice :</strong> S'assurer que tous les élèves savent utiliser la touche √</li>
+                            <li><strong>Unités :</strong> Rappeler qu'on parle d'unités de plan, pas encore de mètres réels</li>
+                            <li><strong>Différenciation :</strong> Pour élèves en difficulté, donner les étapes intermédiaires pré-remplies</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 4 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    CORRIGÉ - Proportionnalité et échelle
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 : Distance réelle</strong></p>
+                        <p>Échelle 1:25 → 1 cm sur le plan = 25 cm en réalité</p>
+                        <p class="formula">
+                            Distance réelle = 4,2 × 25 = <strong>105 cm = 1,05 m</strong>
+                        </p>
+                        
+                        <p><strong>Question 2 : Longueur de gaine avec marge</strong></p>
+                        <p class="formula">
+                            Distance avec marge = 1,05 × 1,20 = <strong>1,26 m</strong>
+                        </p>
+                        
+                        <p><strong>Question 3 : Longueur à commander</strong></p>
+                        <p>Il faut commander <strong>1,30 m</strong> de gaine (arrondi au-dessus pour sécurité)</p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 5 points)</h4>
+                        <ul>
+                            <li>Q1 : 2 pts (1 pt calcul + 0,5 pt conversion cm→m + 0,5 pt unité)</li>
+                            <li>Q2 : 2 pts (1,5 pt calcul + 0,5 pt unité)</li>
+                            <li>Q3 : 1 pt (arrondi cohérent)</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li><strong>Q1 :</strong> Beaucoup oublient de convertir cm en m → insister sur l'importance des unités</li>
+                            <li><strong>Q2 :</strong> Expliquer pourquoi 20% = ×1,20 (et non ×0,20)</li>
+                            <li><strong>Q3 :</strong> Accepter 1,25 m ou 1,30 m selon l'arrondi (commande réaliste)</li>
+                            <li><strong>Contexte pro :</strong> Rappeler qu'en maintenance, on arrondit TOUJOURS au-dessus pour éviter d'être trop court</li>
+                            <li><strong>Erreur grave :</strong> Multiplier par 0,20 au lieu de 1,20 → perte de 20% au lieu de gain !</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE 5 CORRIGÉ -->
+            <section class="cours-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    CORRIGÉ - Étude de cas professionnelle
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Réponses attendues</h4>
+                        
+                        <p><strong>Question 1 : Position du capteur</strong></p>
+                        <p>Le capteur est situé en <strong>(2 ; 1)</strong> (cercle vert sur le plan)</p>
+                        
+                        <p><strong>Question 2 : Distance depuis le local technique</strong></p>
+                        <p>Local technique : (0 ; 0)</p>
+                        <p class="formula">
+                            Distance = √[(2−0)² + (1−0)²]<br>
+                            Distance = √[4 + 1] = √5 ≈ <strong>2,24 unités</strong>
+                        </p>
+                        <p>Si échelle 1:25 → Distance réelle ≈ 2,24 × 25 = 56 cm ≈ <strong>0,56 m</strong></p>
+                        
+                        <p><strong>Question 3 : Outils et matériels nécessaires</strong></p>
+                        <ul>
+                            <li>Tournevis (différentes tailles)</li>
+                            <li>Câble électrique (environ 0,42 m avec marge)</li>
+                            <li>Multimètre (pour tester le capteur)</li>
+                            <li>Clé à molette</li>
+                            <li>Équipements de sécurité (gants, lunettes)</li>
+                        </ul>
+                        
+                        <p><strong>Question 4 : Devis estimatif</strong></p>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                            <thead>
+                                <tr style="background: #f5f5f5;">
+                                    <th style="border: 1px solid #ddd; padding: 0.5rem;">Élément</th>
+                                    <th style="border: 1px solid #ddd; padding: 0.5rem;">Quantité</th>
+                                    <th style="border: 1px solid #ddd; padding: 0.5rem;">Prix unitaire (€)</th>
+                                    <th style="border: 1px solid #ddd; padding: 0.5rem;">Total (€)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">Câble électrique</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">0,42 m</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">1,50 €/m</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">0,63 €</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">Main d'œuvre</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">30 min (0,5h)</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">30 €/h</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">15,00 €</td>
+                                </tr>
+                                <tr style="background: #f5f5f5; font-weight: 600;">
+                                    <td colspan="3" style="border: 1px solid #ddd; padding: 0.5rem;">Total estimé</td>
+                                    <td style="border: 1px solid #ddd; padding: 0.5rem;">15,63 €</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (sur 7 points)</h4>
+                        <ul>
+                            <li>Q1 : 1 pt (coordonnées correctes)</li>
+                            <li>Q2 : 3 pts (1 pt formule + 1,5 pt calcul + 0,5 pt conversion échelle)</li>
+                            <li>Q3 : 1,5 pt (liste pertinente avec au moins 4 outils)</li>
+                            <li>Q4 : 1,5 pt (0,75 pt câble + 0,75 pt main d'œuvre)</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li><strong>Q1 :</strong> Le capteur est le cercle vert. Si élèves en difficulté, montrer sur le plan projeté</li>
+                            <li><strong>Q2 :</strong> Exercice de synthèse qui combine tout : formule distance + conversion échelle</li>
+                            <li><strong>Q3 :</strong> Accepter toute liste cohérente. L'important est la pertinence professionnelle</li>
+                            <li><strong>Q4 :</strong> Certains élèves auront du mal avec la conversion 30 min = 0,5h. Faire un rappel</li>
+                            <li><strong>Valorisation :</strong> C'est LE moment de valoriser l'approche professionnelle complète</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCICE BONUS CORRIGÉ -->
+            <section class="cours-section" style="background: #E8F5E9;">
+                <h2 class="section-title" style="border-left-color: #4CAF50;">
+                    <span class="section-number">💡</span>
+                    CORRIGÉ - Question de synthèse (bonus)
+                </h2>
+                <div class="section-content">
+                    
+                    <div class="correction">
+                        <h4>✅ Exemples de réponses attendues</h4>
+                        
+                        <p><strong>a) Savoir lire un plan technique :</strong></p>
+                        <p><em>Exemple de réponse :</em> "Lire un plan permet de comprendre l'environnement d'intervention et de localiser rapidement un élément sans perdre de temps à chercher dans tout l'atelier. C'est essentiel pour être efficace."</p>
+                        
+                        <p><strong>b) Utiliser des coordonnées :</strong></p>
+                        <p><em>Exemple de réponse :</em> "Les coordonnées permettent de communiquer des positions précises sans ambiguïté. Quand on dit (5;4), tout le monde comprend exactement où c'est, même sans voir le plan."</p>
+                        
+                        <p><strong>c) Comprendre les échelles :</strong></p>
+                        <p><em>Exemple de réponse :</em> "Les échelles sont nécessaires pour effectuer des calculs fiables à partir de documents réduits. Sans ça, impossible de savoir quelle longueur de câble commander."</p>
+                        
+                        <p><strong>d) Exemple personnel :</strong></p>
+                        <p><em>Exemple de réponse :</em> "En atelier, j'ai suivi un plan pour localiser une pompe à changer. Sans le plan, j'aurais mis plus de temps et peut-être confondu avec une autre pompe."</p>
+                    </div>
+
+                    <div class="bareme">
+                        <h4>📊 Barème (bonus : +3 points maximum)</h4>
+                        <ul>
+                            <li>a, b, c : 0,5 pt chacun si réponse cohérente et personnelle</li>
+                            <li>d : 1,5 pt pour un exemple concret et pertinent</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>💡 Conseils pédagogiques :</strong>
+                        <ul>
+                            <li>Cet exercice évalue la capacité à <strong>réfléchir sur sa pratique</strong></li>
+                            <li>Accepter toute formulation personnelle tant qu'elle montre une compréhension</li>
+                            <li>L'exemple d) est important : il ancre la théorie dans le vécu de l'élève</li>
+                            <li>Ne pas pénaliser les fautes d'orthographe ici (c'est de la réflexion, pas de la dictée)</li>
+                            <li>Valoriser les élèves qui font le lien avec leur stage ou leur atelier</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONSEILS GÉNÉRAUX -->
+            <section class="cours-section" style="background: #FFF3E0;">
+                <h2 class="section-title" style="border-left-color: #FF9800;">
+                    <span class="section-number">📋</span>
+                    Conseils généraux pour l'enseignant
+                </h2>
+                <div class="section-content">
+                    
+                    <h3>📅 Progression pédagogique recommandée</h3>
+                    <ul>
+                        <li><strong>Séance 1 (1h) :</strong> Cours complet + Ex 1 en classe guidée</li>
+                        <li><strong>Séance 2 (1h) :</strong> Ex 2 + Ex 3 (avec aide sur la formule)</li>
+                        <li><strong>Séance 3 (1h) :</strong> Ex 4 + Ex 5 (cas professionnel)</li>
+                        <li><strong>Séance 4 (optionnel) :</strong> Correction collective + exercice bonus</li>
+                    </ul>
+
+                    <h3>🎯 Barème global (sur 30 points + 3 bonus)</h3>
+                    <ul>
+                        <li>Exercice 1 : 5 pts</li>
+                        <li>Exercice 2 : 5 pts</li>
+                        <li>Exercice 3 : 8 pts</li>
+                        <li>Exercice 4 : 5 pts</li>
+                        <li>Exercice 5 : 7 pts</li>
+                        <li><strong>Total : 30 points</strong></li>
+                        <li>Bonus : +3 pts max</li>
+                    </ul>
+
+                    <h3>⚠️ Difficultés prévisibles</h3>
+                    <ul>
+                        <li><strong>Ex 1 :</strong> Confusion entre symboles</li>
+                        <li><strong>Ex 2 :</strong> Inversion x/y dans les coordonnées</li>
+                        <li><strong>Ex 3 :</strong> Oubli de la racine carrée, erreurs avec √18</li>
+                        <li><strong>Ex 4 :</strong> Conversion cm → m, confusion avec les pourcentages</li>
+                        <li><strong>Ex 5 :</strong> Difficulté à synthétiser toutes les compétences</li>
+                    </ul>
+
+                    <h3>💡 Adaptations possibles</h3>
+                    <ul>
+                        <li><strong>Pour élèves en difficulté :</strong> Fournir les formules pré-remplies, travailler en binôme</li>
+                        <li><strong>Pour élèves avancés :</strong> Demander de créer leur propre plan avec 5 composants</li>
+                        <li><strong>Différenciation Ex 5 :</strong> Simplifier le devis (enlever la main d'œuvre) pour les plus faibles</li>
+                    </ul>
+
+                    <h3>🔧 Matériel à prévoir</h3>
+                    <ul>
+                        <li>Calculatrices (une par élève)</li>
+                        <li>Plans imprimés en A3 (idéalement)</li>
+                        <li>Grilles de repérage vierges</li>
+                        <li>Règles, rapporteurs</li>
+                    </ul>
+
+                    <div class="key-point" style="margin-top: 2rem;">
+                        <strong>✅ Rappel : Ce corrigé est confidentiel</strong>
+                        <p>Ne jamais le diffuser aux élèves. Utiliser uniquement pour la préparation de cours et la correction des copies.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+      <!-- Footer injecté par script.js -->
+        <!-- Footer injecté par script.js -->
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercices – Statistiques & Probabilités – Première MSPC</title>
+  <style>
+    :root {
+      --bleu-lsn:   #1A3A5C;
+      --bleu-clair: #2E75B6;
+      --bleu-bg:    #EAF2FB;
+      --vert:       #1E6B3C;
+      --vert-bg:    #E6F4EC;
+      --orange:     #C05200;
+      --orange-bg:  #FFF3E0;
+      --violet:     #5B2D8E;
+      --violet-bg:  #F0EAF8;
+      --gris-clair: #F5F5F5;
+      --gris-bord:  #CCC;
+      --texte:      #1A1A1A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.65; color: var(--texte); background: #fff; }
+
+    header { background: var(--bleu-lsn); color: #fff; padding: 18px 32px; display: flex; align-items: center; gap: 20px; }
+    header img { height: 56px; }
+    header .header-text h1 { font-size: 1.3rem; font-weight: 700; }
+    header .header-text p  { font-size: .85rem; opacity: .85; margin-top: 2px; }
+
+    .bandeau-chapitre {
+      background: linear-gradient(135deg, #C05200, #7B3200);
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+    .bandeau-chapitre .tag { display: inline-block; background: rgba(255,255,255,.2); border-radius: 20px; padding: 3px 14px; font-size: .8rem; margin-bottom: 8px; text-transform: uppercase; }
+    .bandeau-chapitre h2 { font-size: 1.5rem; font-weight: 700; }
+    .bandeau-chapitre p  { font-size: .9rem; opacity: .9; margin-top: 5px; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 32px 24px 60px; }
+
+    .exercice { border: 2px solid var(--bleu-clair); border-radius: 10px; margin-bottom: 32px; overflow: hidden; }
+    .exercice-titre { background: var(--bleu-clair); color: #fff; padding: 12px 20px; font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: 10px; }
+    .exercice-titre.violet { background: var(--violet); }
+    .exo-num { background: rgba(255,255,255,.25); border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; flex-shrink: 0; }
+    .exercice-corps { padding: 18px 20px; }
+
+    .contexte-exo { background: var(--orange-bg); border-left: 4px solid var(--orange); border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; font-size: .9rem; }
+    .contexte-exo strong { color: var(--orange); }
+
+    .question { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; padding: 8px 12px; background: var(--gris-clair); border-radius: 6px; }
+    .q-num { background: var(--bleu-lsn); color: #fff; border-radius: 4px; min-width: 26px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+    .q-num.violet { background: var(--violet); }
+
+    .zone-reponse { border: 1px dashed var(--gris-bord); border-radius: 6px; padding: 10px 14px; min-height: 48px; margin: 8px 0 14px 36px; background: #FAFAFA; font-size: .82rem; color: #888; font-style: italic; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 10px 0; }
+    th { background: var(--bleu-lsn); color: #fff; padding: 8px 12px; text-align: center; font-weight: 600; }
+    td { padding: 8px 12px; border: 1px solid #D0D8E4; text-align: center; }
+    tr:nth-child(even) td { background: var(--bleu-bg); }
+    tr.total td { background: #D5E8F0; font-weight: 700; }
+    td.vide { background: #FFFDE7; min-width: 90px; }
+
+    .box { border-radius: 8px; padding: 14px 18px; margin: 12px 0; }
+    .box-blue   { background: var(--bleu-bg);   border-left: 4px solid var(--bleu-clair); }
+    .box-violet { background: var(--violet-bg);  border-left: 4px solid var(--violet); }
+    .box-title  { font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .box-blue   .box-title { color: var(--bleu-clair); }
+    .box-violet .box-title { color: var(--violet); }
+
+    .difficulte { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 10px; padding: 2px 9px; margin-left: 6px; }
+    .diff-1 { background: #C8E6C9; color: #1B5E20; }
+    .diff-2 { background: #FFF9C4; color: #7B6000; }
+    .diff-3 { background: #FFCCBC; color: #BF360C; }
+
+    .ligne-calcul { border-bottom: 1px solid #CCC; min-height: 28px; margin: 6px 36px 6px 36px; }
+
+    /* ── Fil d'Ariane ───────────────────────────────────────────── */
+    .breadcrumb {
+      background: #fff;
+      padding: .55rem 32px;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-wrap: wrap;
+      font-size: .88rem;
+    }
+    .breadcrumb a { color: #0066cc; text-decoration: none; font-weight: 500; transition: color .2s; }
+    .breadcrumb a:hover { color: #ff6b35; text-decoration: underline; }
+    .breadcrumb .sep { color: #9CA3AF; }
+    .breadcrumb .current-page { color: #1f2937; font-weight: 600; }
+
+    footer { background: var(--bleu-lsn); color: rgba(255,255,255,.75); text-align: center; font-size: .78rem; padding: 14px; margin-top: 40px; }
+    @media (max-width: 600px) { header { flex-direction: column; text-align: center; padding: 16px; } main { padding: 20px 14px; } }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════ FIL D'ARIANE -->
+<nav class="breadcrumb">
+  <a href="index.html">🏠 Accueil</a>
+  <span class="sep">›</span>
+  <a href="premiere-maths.html">Première MSPC — Maths &amp; MSPC</a>
+  <span class="sep">›</span>
+  <a href="cours-premiere-chapitre5-statistiques-probabilites.html">Chapitre 5 — Cours</a>
+  <span class="sep">›</span>
+  <span class="current-page">Exercices</span>
+</nav>
+
+<header>
+  <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas" />
+  <div class="header-text">
+    <h1>Co-Intervention Maths &amp; MSPC — Première MSPC</h1>
+    <p>La Salle Saint-Nicolas — Issy-les-Moulineaux — Année scolaire 2025-2026</p>
+  </div>
+</header>
+
+<div class="bandeau-chapitre">
+  <div class="tag">Chapitre 5 — Exercices d'application</div>
+  <h2>Statistiques et probabilités appliquées</h2>
+  <p>Fiche d'exercices — Atelier MétalProd — Maintenance corrective</p>
+</div>
+
+<main>
+
+  <div class="box box-blue" style="margin-bottom:24px;">
+    <div class="box-title">📌 Rappel des formules</div>
+    <p>
+      <strong>Moyenne :</strong> x̄ = Σxi ÷ n &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Étendue :</strong> e = max − min &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Médiane :</strong> valeur centrale de la série ordonnée &nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>Probabilité :</strong> P ≈ fréquence observée
+    </p>
+  </div>
+
+  <!-- ══ EXERCICE 1 ══════════════════════════════════════════════ -->
+  <div class="exercice">
+    <div class="exercice-titre">
+      <span class="exo-num">1</span>
+      Indicateurs pour les défauts capteurs
+      <span class="difficulte diff-1">★ Niveau 1</span>
+    </div>
+    <div class="exercice-corps">
+      <div class="contexte-exo">
+        <strong>⚙️ Données :</strong> Les 8 interventions pour <em>défaut capteur</em> ont duré (en minutes) :
+        <strong>45 · 60 · 50 · 55 · 48 · 65 · 52 · 58</strong>
+      </div>
+
+      <div class="question">
+        <span class="q-num">1a</span>
+        <p>Calculez la <strong>somme</strong> de toutes les durées, puis la <strong>moyenne</strong>. Détaillez.</p>
+      </div>
+      <div class="zone-reponse">Somme = _____ + _____ + _____ + _____ + _____ + _____ + _____ + _____ = _____<br/>x̄ = _____ ÷ 8 = _____ min</div>
+
+      <div class="question">
+        <span class="q-num">1b</span>
+        <p>Classez les 8 valeurs par ordre croissant, puis déterminez la <strong>médiane</strong>.</p>
+      </div>
+      <div class="zone-reponse">Ordre croissant : ___ · ___ · ___ · ___ · ___ · ___ · ___ · ___<br/>n = 8 (pair) → valeurs centrales : rangs 4 et 5 → Me = (___+___) ÷ 2 = _____ min</div>
+
+      <div class="question">
+        <span class="q-num">1c</span>
+        <p>Calculez l'<strong>étendue</strong>. Que révèle-t-elle sur la régularité de ces interventions ?</p>
+      </div>
+      <div class="zone-reponse">e = max − min = _____ − _____ = _____ min<br/>Interprétation : ___________________________</div>
+
+      <div class="question">
+        <span class="q-num">1d</span>
+        <p>Comparez la moyenne et la médiane. Peut-on dire que la moyenne est représentative ? Justifiez.</p>
+      </div>
+      <div class="zone-reponse" style="min-height:50px;">Réponse…</div>
+    </div>
+  </div>
+
+  <!-- ══ EXERCICE 2 ══════════════════════════════════════════════ -->
+  <div class="exercice">
+    <div class="exercice-titre">
+      <span class="exo-num">2</span>
+      Analyse globale — Toutes pannes confondues
+      <span class="difficulte diff-2">★★ Niveau 2</span>
+    </div>
+    <div class="exercice-corps">
+      <div class="contexte-exo">
+        <strong>⚙️ Rappel :</strong> Le registre recense <strong>30 interventions</strong>.
+        Le tableau ci-dessous résume les durées par type de panne.
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Type de panne</th>
+              <th>Nombre (n)</th>
+              <th>Somme des durées (min)</th>
+              <th>Durée moyenne (min)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Usure d'outil</td><td>12</td><td>250</td><td>20,8</td></tr>
+            <tr><td>Défaut capteur</td><td>8</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr><td>Bourrage matière</td><td>6</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr><td>Défaut alimentation</td><td>4</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr class="total"><td>Toutes pannes</td><td>30</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question">
+        <span class="q-num">2a</span>
+        <p>Complétez le tableau : calculez la somme des durées et la durée moyenne pour chaque type de panne restant.<br/>
+        <em>Bourrage matière : 10+12+8+15+10+12</em> &nbsp;|&nbsp;
+        <em>Défaut alimentation : 90+120+85+105</em></p>
+      </div>
+      <div class="zone-reponse">Détail des calculs…</div>
+
+      <div class="question">
+        <span class="q-num">2b</span>
+        <p>Calculez la <strong>durée totale d'immobilisation</strong> sur 6 mois (somme des 4 sommes)
+        et la <strong>durée moyenne globale</strong> par intervention.</p>
+      </div>
+      <div class="zone-reponse">Total = _____ + _____ + _____ + _____ = _____ min<br/>Moyenne globale = _____ ÷ 30 = _____ min</div>
+
+      <div class="question">
+        <span class="q-num">2c</span>
+        <p>Les défauts d'alimentation ne représentent que 4 interventions sur 30.
+        Quel est leur poids sur la durée totale d'immobilisation (en %) ?
+        Commentez ce résultat par rapport à leur fréquence.</p>
+      </div>
+      <div class="zone-reponse" style="min-height:60px;">Calcul et commentaire…</div>
+    </div>
+  </div>
+
+  <!-- ══ EXERCICE 3 ══════════════════════════════════════════════ -->
+  <div class="exercice" style="border-color:var(--violet);">
+    <div class="exercice-titre violet">
+      <span class="exo-num">3</span>
+      Probabilités et aide à la décision
+      <span class="difficulte diff-2">★★ Niveau 2</span>
+    </div>
+    <div class="exercice-corps">
+      <div class="contexte-exo">
+        <strong>⚙️ Données :</strong> Répartition des 30 pannes par équipement sur 6 mois :
+        Fraiseuse A : 12 &nbsp;|&nbsp; Tour B : 9 &nbsp;|&nbsp; Perceuse C : 6 &nbsp;|&nbsp; Convoyeur D : 3
+      </div>
+
+      <div class="question">
+        <span class="q-num violet">3a</span>
+        <p>Complétez le tableau de fréquences ci-dessous (fréquence = proportion sur 30 pannes).</p>
+      </div>
+      <div style="overflow-x:auto; margin: 8px 0 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Équipement</th>
+              <th>Nombre de pannes</th>
+              <th>Fréquence observée (f)</th>
+              <th>Probabilité estimée (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Fraiseuse CNC A</td><td>12</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr><td>Tour CNC B</td><td>9</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr><td>Perceuse C</td><td>6</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr><td>Convoyeur D</td><td>3</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+            <tr class="total"><td>Total</td><td>30</td><td class="vide">&nbsp;</td><td class="vide">&nbsp;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question">
+        <span class="q-num violet">3b</span>
+        <p>Le mois prochain, on estime qu'il y aura <strong>5 pannes</strong> sur la ligne.
+        Combien peut-on prévoir de pannes sur la <strong>Fraiseuse A</strong> ? Sur la <strong>Perceuse C</strong> ?</p>
+      </div>
+      <div class="zone-reponse">Fraiseuse A : 5 × _____ = _____ panne(s) prévue(s)<br/>Perceuse C : 5 × _____ = _____ panne(s) prévue(s)</div>
+
+      <div class="question">
+        <span class="q-num violet">3c</span>
+        <p>Le responsable peut commander des pièces de rechange pour <strong>un seul équipement</strong>
+        ce mois-ci. Sur quel équipement doit-il concentrer ses stocks ? Justifiez avec les probabilités.</p>
+      </div>
+      <div class="zone-reponse" style="min-height:50px;">Réponse argumentée…</div>
+    </div>
+  </div>
+
+  <!-- ══ EXERCICE 4 — SYNTHÈSE ═══════════════════════════════════ -->
+  <div class="exercice" style="border-color:var(--vert);">
+    <div class="exercice-titre" style="background:var(--vert);">
+      <span class="exo-num">4</span>
+      Exercice de synthèse — Rapport de maintenance
+      <span class="difficulte diff-3">★★★ Niveau 3</span>
+    </div>
+    <div class="exercice-corps">
+      <div class="contexte-exo">
+        <strong>⚙️ Contexte :</strong> Le responsable technique de MétalProd vous demande
+        un <strong>bilan statistique</strong> sur les 6 derniers mois, accompagné de
+        recommandations concrètes pour la période suivante.
+      </div>
+
+      <div class="box box-blue">
+        <div class="box-title">📋 Votre bilan doit contenir</div>
+        <ul style="padding-left:20px; line-height:1.85;">
+          <li>La <strong>durée moyenne globale</strong> d'une intervention et la durée totale d'immobilisation.</li>
+          <li>Le type de panne le plus <strong>long en durée moyenne</strong> et son impact sur la production.</li>
+          <li>L'équipement présentant la <strong>probabilité de panne la plus élevée</strong>.</li>
+          <li>Deux <strong>recommandations</strong> concrètes pour réduire les immobilisations.</li>
+        </ul>
+      </div>
+      <div class="zone-reponse" style="min-height:180px; font-style:normal; color:var(--texte); font-size:.9rem;">
+        <p style="font-style:italic; color:#888; font-size:.82rem; margin-bottom:8px;">Rédigez votre bilan ici…</p>
+      </div>
+
+      <div class="question">
+        <span class="q-num">4b</span>
+        <p>Si l'on parvient à réduire les durées d'intervention pour défaut capteur de 20 %,
+        quelle sera la nouvelle durée moyenne pour ce type de panne ?</p>
+      </div>
+      <div class="zone-reponse">Nouvelle moyenne = ancienne moyenne × (1 − 0,20) = _____ × 0,80 = _____ min</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Eric MORMIN — Tous droits réservés — Édité par EKM Conseils (www.ekmconseils.eu)</p>
+  <p style="margin-top:4px; opacity:.7;">La Salle Saint-Nicolas — Issy-les-Moulineaux — Co-Intervention Maths &amp; MSPC — Première</p>
+</footer>
+
+</body>
+</html>

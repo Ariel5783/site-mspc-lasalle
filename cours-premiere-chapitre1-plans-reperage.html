@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours - Chapitre 1 - Première MSPC</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script type="text/javascript" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.2rem;
+        }
+
+        .section ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .note {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-left: 5px solid #2196f3;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .note strong {
+            color: #1976d2;
+        }
+
+        .example {
+            background: #fff3e0;
+            padding: 1rem;
+            border-left: 5px solid #ff9800;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .example strong {
+            color: #f57c00;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<script src="script.js" defer></script>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📘 Livret de cours – Co-Intervention Maths/MSPC</h1>
+            <p><strong>Chapitre 1 : Lecture de plans et repérage dans l'espace</strong></p>
+            <p>Classe : Première MSPC</p>
+            <p>Thème professionnel : Intervention sur un système de chauffage industriel</p>
+        </div>
+
+        <div class="content">
+            <a href="premiere-maths.html" class="back-link">← Retour au sommaire Première</a>
+
+            <div class="section">
+                <h2>✍️ Introduction</h2>
+                <p>Dans le métier de technicien de maintenance, il est essentiel de savoir lire un plan technique ou un schéma d'installation. Que ce soit pour localiser un composant, effectuer une mesure ou intervenir efficacement, les mathématiques (géométrie, repérage, proportionnalité) sont des outils indispensables.</p>
+                
+                <p style="margin-top: 1rem;"><strong>Dans ce livret, tu vas apprendre à :</strong></p>
+                <ul>
+                    <li>Lire et interpréter un plan ou un schéma.</li>
+                    <li>Utiliser un repère pour te situer dans l'espace.</li>
+                    <li>Mesurer des longueurs et des angles.</li>
+                    <li>Appliquer des échelles de réduction ou d'agrandissement.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>🔧 Contexte professionnel</h2>
+                <p>👨‍🔧 Un technicien doit intervenir sur une panne détectée dans un système de chauffage industriel. Avant d'intervenir :</p>
+                <ul>
+                    <li>Il consulte le plan d'implantation des différents composants (chaudière, pompe, vannes, capteurs...).</li>
+                    <li>Il repère la position exacte du composant concerné.</li>
+                    <li>Il mesure la distance à parcourir pour le remplacement, la longueur de câble ou de tuyau nécessaire, etc.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📐 Partie 1 – Lire un plan ou un schéma technique</h2>
+                <ul>
+                    <li>Un plan technique est une représentation graphique d'un système vu de dessus ou en coupe.</li>
+                    <li>Il est souvent accompagné d'une légende (symboles normalisés).</li>
+                    <li>Il peut être à l'échelle (ex : 1 cm sur le plan = 1 m dans la réalité).</li>
+                    <li>On y trouve des repères orthonormés (axes X et Y).</li>
+                </ul>
+
+                <div class="note">
+                    <strong>🧠 À retenir :</strong><br>
+                    <strong>Échelle</strong> = rapport entre la distance sur le plan et la distance réelle.<br>
+                    Ex : Échelle 1:50 → 1 cm sur le plan = 50 cm dans la réalité.<br><br>
+                    <strong>Symbole technique</strong> : chaque élément a un symbole (vanne, pompe, chaudière...).
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔍 Partie 2 – Repérage dans un plan</h2>
+                <ul>
+                    <li>Un repère orthonormé est un système de coordonnées avec deux axes perpendiculaires : X (horizontal), Y (vertical).</li>
+                    <li>Chaque point sur le plan peut être identifié par des coordonnées (x ; y).</li>
+                </ul>
+
+                <div class="example">
+                    <strong>📍 Exemple :</strong> Un capteur de température est situé en (6 ; 4) → 6 unités à droite de l'origine, 4 unités vers le haut.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📏 Partie 3 – Mesurer des longueurs et des angles</h2>
+                <p>Pour mesurer une distance entre deux points <em>A</em> et <em>B</em> dans un repère orthonormé :</p>
+                <p style="text-align: center; margin: 1.5rem 0; font-size: 1.2rem;">
+                    \[
+                    AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+                    \]
+                </p>
+                <p>Pour mesurer un angle, on peut utiliser un rapporteur ou les propriétés géométriques (triangle rectangle, angle droit, etc.).</p>
+            </div>
+
+            <div class="section">
+                <h2>🔢 Partie 4 – Proportionnalité et échelles</h2>
+                <ul>
+                    <li>Les plans sont souvent réduits ou agrandis selon une échelle.</li>
+                    <li>Échelle 1:100 → 1 cm sur le plan = 100 cm (1 m) en réalité.</li>
+                    <li>Distance réelle = Distance sur le plan × coefficient d'échelle.</li>
+                </ul>
+
+                <div class="example">
+                    <strong>📌 Exemple :</strong><br>
+                    Sur un plan à l'échelle 1:50, une longueur mesurée est de 3,5 cm.<br>
+                    👉 Distance réelle = 3,5 × 50 = <strong>175 cm</strong>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🧪 Partie 5 – Application professionnelle</h2>
+                <p><strong>🔧 Situation :</strong> Voici un extrait simplifié d'un plan d'installation de chauffage industriel.</p>
+                <p><strong>🛠️ Objectifs :</strong></p>
+                <ul>
+                    <li>Identifier les composants sur le plan.</li>
+                    <li>Repérer leur position dans un repère (X ; Y).</li>
+                    <li>Mesurer la longueur de tuyau entre deux éléments.</li>
+                    <li>Calculer les distances réelles avec l'échelle.</li>
+                </ul>
+                <p>👉 Cette activité sera complétée en atelier avec ton professeur de MSPC.</p>
+                <p>🧰 Matériel : règle, rapporteur, calculatrice.</p>
+            </div>
+
+            <div class="section">
+                <h2>🎯 Compétences mobilisées</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Compétence</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Repérer</td>
+                            <td>Utiliser des coordonnées dans un repère orthonormé</td>
+                        </tr>
+                        <tr>
+                            <td>Mesurer</td>
+                            <td>Longueurs, angles, distances sur un plan</td>
+                        </tr>
+                        <tr>
+                            <td>Calculer</td>
+                            <td>Appliquer une formule (distance)</td>
+                        </tr>
+                        <tr>
+                            <td>Appliquer</td>
+                            <td>Utiliser une échelle de plan pour déterminer une grandeur réelle</td>
+                        </tr>
+                        <tr>
+                            <td>Lire</td>
+                            <td>Interpréter un plan ou un schéma technique</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>✏️ À faire en autonomie</h2>
+                <ul>
+                    <li>Revois les formules et définitions de ce livret.</li>
+                    <li>Observe un plan fourni par ton enseignant.</li>
+                    <li>Localise les composants indiqués.</li>
+                    <li>Fais des calculs de distances.</li>
+                    <li>Prépare-toi pour les exercices pratiques.</li>
+                </ul>
+            </div>
+
+            <a href="premiere-maths.html" class="back-link">← Retour au sommaire Première</a>
+        </div>
+
+            <!-- Footer injecté par script.js -->
+    </div>
+</body>
+</html>

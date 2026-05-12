@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices Chapitre 3 - Proportionnalité et pourcentages | Première MSPC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .info-bar {
+            background: #3498db;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .info-item span {
+            margin-left: 8px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .exercise-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .exercise-title {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .question h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .answer-space {
+            background: #f8f9fa;
+            border: 2px dashed #3498db;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            min-height: 80px;
+        }
+
+        .answer-space p {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box h5 {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h5 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .tableau {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tableau th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .tableau td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tableau tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .tableau input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .context-box {
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .btn-container, .info-bar {
+                display: none;
+            }
+
+            .answer-space {
+                min-height: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✏️ Exercices - Proportionnalité et pourcentages appliqués</h1>
+            <p>Chapitre 3 - Co-intervention Maths / MSPC - Première</p>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <span>📝</span>
+                <span>10 exercices progressifs</span>
+            </div>
+            <div class="info-item">
+                <span>⏱️</span>
+                <span>Durée estimée: 2h-3h</span>
+            </div>
+            <div class="info-item">
+                <span>🎯</span>
+                <span>Compétences: Proportionnalité & Pourcentages</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- EXERCICE 1 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 1 - Règle de trois simple
+                    <span class="difficulty difficulty-easy">Facile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Calculs de production avec proportionnalité directe.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 1.1</h4>
+                    <p>Une machine produit 120 pièces en 3 heures. Combien de pièces produit-elle en 7 heures?</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 1.2</h4>
+                    <p>Pour fabriquer 450 pièces, une machine fonctionne pendant 6 heures. Combien de temps faut-il pour fabriquer 675 pièces?</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 1.3</h4>
+                    <p>3 techniciens effectuent une maintenance en 5 heures. Combien de temps faudrait-il à 5 techniciens pour effectuer la même maintenance?</p>
+                    <div class="tip-box">
+                        <h5>💡 Attention</h5>
+                        <p>Il s'agit ici de proportionnalité INVERSE!</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 2 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 2 - Calculs de pourcentages
+                    <span class="difficulty difficulty-easy">Facile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Analyse de production et de rebuts.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 2.1</h4>
+                    <p>Sur une production de 2 500 pièces, 75 sont défectueuses. Quel est le pourcentage de pièces défectueuses?</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 2.2</h4>
+                    <p>Le taux de rebut d'une machine est de 2,5%. Sur une production de 8 000 pièces, combien y a-t-il de pièces défectueuses?</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 2.3</h4>
+                    <p>Une machine a produit 3 200 pièces conformes, ce qui représente 98% de la production totale. Combien de pièces ont été produites au total?</p>
+                    <div class="tip-box">
+                        <h5>💡 Méthode</h5>
+                        <p>Si 3 200 = 98%, alors 100% = ?</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 3 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 3 - Taux d'évolution
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Évolution de la production sur plusieurs mois.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 3.1</h4>
+                    <p>La production mensuelle est passée de 15 000 pièces en janvier à 16 500 pièces en février. Calculer le taux d'évolution.</p>
+                    <div class="tip-box">
+                        <h5>💡 Formule</h5>
+                        <p>Taux = [(Valeur finale - Valeur initiale) / Valeur initiale] × 100</p>
+                    </div>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 3.2</h4>
+                    <p>Le nombre de pannes est passé de 25 en mars à 18 en avril. Calculer le taux d'évolution.</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>Question 3.3</h4>
+                    <p>Le coût mensuel de maintenance a baissé de 15%. Si le coût initial était de 8 400 €, quel est le nouveau coût?</p>
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 4 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 4 - Taux de disponibilité
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Calcul de la disponibilité d'une machine sur une semaine.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 4</h4>
+                    <p>Une machine fonctionne du lundi au vendredi, 24h/24. Sur la semaine (5 jours = 120 heures):</p>
+                    <ul>
+                        <li>Temps de production effective: 102 heures</li>
+                        <li>Temps d'arrêt pour maintenance préventive: 8 heures</li>
+                        <li>Temps d'arrêt pour pannes: 10 heures</li>
+                    </ul>
+                    
+                    <p><strong>Calculer:</strong></p>
+                    <ol>
+                        <li>Le temps total d'arrêt</li>
+                        <li>Le taux de disponibilité de la machine</li>
+                        <li>La part des pannes dans les arrêts totaux (en %)</li>
+                    </ol>
+
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 5 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 5 - Rendement de production
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Analyse du rendement d'une chaîne de production.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 5</h4>
+                    <p>Une machine a une capacité théorique de 200 pièces/heure. Sur une journée de 16 heures de production effective:</p>
+                    <ul>
+                        <li>Production théorique: 200 × 16 = 3 200 pièces</li>
+                        <li>Production réelle: 2 880 pièces</li>
+                    </ul>
+                    
+                    <p><strong>Calculer:</strong></p>
+                    <ol>
+                        <li>Le rendement de la machine (en %)</li>
+                        <li>Le nombre de pièces perdues</li>
+                        <li>Le pourcentage de perte par rapport à la production théorique</li>
+                    </ol>
+
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponses...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 6 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 6 - Analyse de pannes
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Répartition des causes de pannes sur un mois.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 6</h4>
+                    <p>Sur un mois, une machine a subi 50 pannes réparties comme suit:</p>
+                    <ul>
+                        <li>Pannes électriques: 15</li>
+                        <li>Pannes mécaniques: 22</li>
+                        <li>Pannes pneumatiques: 8</li>
+                        <li>Autres pannes: 5</li>
+                    </ul>
+                    
+                    <p><strong>Calculer le pourcentage de chaque type de panne et compléter le tableau:</strong></p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Type de panne</th>
+                            <th>Nombre</th>
+                            <th>Pourcentage</th>
+                        </tr>
+                        <tr>
+                            <td>Électriques</td>
+                            <td>15</td>
+                            <td><input type="text" placeholder="...%"></td>
+                        </tr>
+                        <tr>
+                            <td>Mécaniques</td>
+                            <td>22</td>
+                            <td><input type="text" placeholder="...%"></td>
+                        </tr>
+                        <tr>
+                            <td>Pneumatiques</td>
+                            <td>8</td>
+                            <td><input type="text" placeholder="...%"></td>
+                        </tr>
+                        <tr>
+                            <td>Autres</td>
+                            <td>5</td>
+                            <td><input type="text" placeholder="...%"></td>
+                        </tr>
+                        <tr>
+                            <th>TOTAL</th>
+                            <th>50</th>
+                            <th>100%</th>
+                        </tr>
+                    </table>
+
+                    <p><strong>Question supplémentaire:</strong> Quel type de panne devrait être la priorité pour améliorer la fiabilité?</p>
+
+                    <div class="answer-space">
+                        <p>Espace de calculs et réponse argumentée...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 7 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 7 - Calcul du TRS
+                    <span class="difficulty difficulty-hard">Difficile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Calcul du Taux de Rendement Synthétique d'une ligne de production.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 7</h4>
+                    <p>Une ligne de production fonctionne 24h/24, 7j/7. Sur une semaine (168 heures):</p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Valeur</th>
+                        </tr>
+                        <tr>
+                            <td>Temps total disponible</td>
+                            <td>168 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps de production effective</td>
+                            <td>152 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Capacité théorique</td>
+                            <td>500 pièces/heure</td>
+                        </tr>
+                        <tr>
+                            <td>Production réelle totale</td>
+                            <td>70 000 pièces</td>
+                        </tr>
+                        <tr>
+                            <td>Pièces non conformes</td>
+                            <td>1 400 pièces</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Calculer:</strong></p>
+                    <ol>
+                        <li>Le taux de disponibilité</li>
+                        <li>La production théorique (152h × 500 pièces/h)</li>
+                        <li>Le rendement (production réelle / production théorique)</li>
+                        <li>Le taux de qualité (pièces conformes / production réelle)</li>
+                        <li>Le TRS (Disponibilité × Rendement × Qualité)</li>
+                        <li>Interpréter le résultat (bon, moyen ou faible)</li>
+                    </ol>
+
+                    <div class="tip-box">
+                        <h5>💡 Rappel</h5>
+                        <p>TRS > 85% = Excellent</p>
+                        <p>TRS entre 65% et 85% = Correct</p>
+                        <p>TRS < 65% = Faible, nécessite amélioration</p>
+                    </div>
+
+                    <div class="answer-space">
+                        <p>Espace pour vos calculs détaillés et interprétation...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 8 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 8 - Coûts de maintenance
+                    <span class="difficulty difficulty-medium">Moyen</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Analyse des coûts de maintenance.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 8</h4>
+                    <p>Le budget annuel de maintenance d'un atelier est de 120 000 €, réparti ainsi:</p>
+                    <ul>
+                        <li>Maintenance préventive: 45 000 €</li>
+                        <li>Maintenance corrective: 52 000 €</li>
+                        <li>Pièces de rechange: 18 000 €</li>
+                        <li>Formation du personnel: 5 000 €</li>
+                    </ul>
+                    
+                    <p><strong>Calculer:</strong></p>
+                    <ol>
+                        <li>Le pourcentage de chaque poste de dépense</li>
+                        <li>Si on augmente le budget de maintenance préventive de 20%, quel sera le nouveau montant?</li>
+                        <li>On souhaite réduire la maintenance corrective de 15%. Quelle économie cela représente-t-il?</li>
+                        <li>Rédiger une recommandation professionnelle sur la répartition du budget</li>
+                    </ol>
+
+                    <div class="answer-space">
+                        <p>Espace pour vos calculs et recommandations...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 9 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 9 - Impact des pannes sur la production
+                    <span class="difficulty difficulty-hard">Difficile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Quantification de l'impact économique des pannes.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 9</h4>
+                    <p>Une machine produit des pièces vendues 15 € l'unité. Sa capacité est de 180 pièces/heure.</p>
+                    
+                    <p><strong>Au mois de mars:</strong></p>
+                    <ul>
+                        <li>Temps de production théorique: 500 heures</li>
+                        <li>Temps d'arrêt pour pannes: 35 heures</li>
+                        <li>Temps de production effective: 465 heures</li>
+                    </ul>
+                    
+                    <p><strong>Calculer:</strong></p>
+                    <ol>
+                        <li>La production théorique totale (si aucune panne)</li>
+                        <li>La production réelle totale</li>
+                        <li>Le nombre de pièces perdues à cause des pannes</li>
+                        <li>Le manque à gagner en euros</li>
+                        <li>Le pourcentage de perte de production</li>
+                        <li>Si le coût d'une intervention de maintenance préventive est de 800 €, combien d'heures de panne évitées rentabilisent cette intervention?</li>
+                    </ol>
+
+                    <div class="answer-space">
+                        <p>Espace pour vos calculs détaillés...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXERCICE 10 -->
+            <div class="exercise-section">
+                <h3 class="exercise-title">
+                    📌 Exercice 10 - Rapport d'analyse complet
+                    <span class="difficulty difficulty-hard">Difficile</span>
+                </h3>
+
+                <div class="context-box">
+                    <p><strong>Contexte:</strong> Vous devez rédiger un rapport complet d'analyse de performance pour le responsable maintenance.</p>
+                </div>
+
+                <div class="question">
+                    <h4>Question 10</h4>
+                    <p><strong>Données de la fraiseuse CNC sur le mois d'avril (30 jours):</strong></p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Valeur</th>
+                        </tr>
+                        <tr>
+                            <td>Temps calendaire (30 jours × 24h)</td>
+                            <td>720 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps d'ouverture de l'atelier (hors weekends)</td>
+                            <td>528 heures (22 jours × 24h)</td>
+                        </tr>
+                        <tr>
+                            <td>Maintenance préventive programmée</td>
+                            <td>20 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps d'arrêt pour pannes</td>
+                            <td>32 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Dont pannes électriques</td>
+                            <td>12 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Dont pannes mécaniques</td>
+                            <td>18 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Dont autres pannes</td>
+                            <td>2 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps de production effective</td>
+                            <td>476 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Capacité de production</td>
+                            <td>120 pièces/heure</td>
+                        </tr>
+                        <tr>
+                            <td>Production réelle totale</td>
+                            <td>55 000 pièces</td>
+                        </tr>
+                        <tr>
+                            <td>Pièces non conformes</td>
+                            <td>825 pièces</td>
+                        </tr>
+                        <tr>
+                            <td>Prix de vente unitaire</td>
+                            <td>22 €</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Travail à réaliser:</strong></p>
+                    
+                    <h5>PARTIE 1 - Indicateurs de performance</h5>
+                    <ol>
+                        <li>Calculer le taux de disponibilité</li>
+                        <li>Calculer la production théorique</li>
+                        <li>Calculer le rendement</li>
+                        <li>Calculer le taux de qualité</li>
+                        <li>Calculer le TRS</li>
+                    </ol>
+
+                    <h5>PARTIE 2 - Analyse des pannes</h5>
+                    <ol start="6">
+                        <li>Calculer le pourcentage de chaque type de panne</li>
+                        <li>Identifier le type de panne prioritaire</li>
+                        <li>Calculer la part des pannes dans les arrêts totaux</li>
+                    </ol>
+
+                    <h5>PARTIE 3 - Impact économique</h5>
+                    <ol start="9">
+                        <li>Calculer le nombre de pièces perdues (théorique - réelle)</li>
+                        <li>Calculer le manque à gagner dû aux pertes de production</li>
+                        <li>Calculer le manque à gagner dû aux non-conformités</li>
+                    </ol>
+
+                    <h5>PARTIE 4 - Rapport de synthèse</h5>
+                    <p>Rédiger un rapport professionnel (15-20 lignes) comprenant:</p>
+                    <ul>
+                        <li>Un résumé des indicateurs calculés</li>
+                        <li>Une analyse des points forts et points faibles</li>
+                        <li>Des recommandations d'amélioration concrètes</li>
+                        <li>Une estimation du gain potentiel si les pannes mécaniques étaient réduites de 50%</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <h5>⚠️ Conseils de rédaction</h5>
+                        <p>Utilisez un vocabulaire professionnel, structurez votre rapport clairement, justifiez vos recommandations avec des chiffres.</p>
+                    </div>
+
+                    <div class="answer-space">
+                        <p>Espace pour vos calculs et rapport professionnel complet...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a href="cours-premiere-chapitre3-proportionnalite-pourcentages.html" class="btn btn-secondary">← Retour au cours</a>
+                <a href="premiere-maths.html" class="btn btn-primary">Retour au sommaire →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>La Salle Saint-Nicolas - Issy-les-Moulineaux</strong></p>
+            <p>Co-intervention Maths / MSPC - Première</p>
+            <p>© 2025-2026 - Erick MORMIN - EKM Conseils</p>
+        </div>
+    </div>
+</body>
+</html>

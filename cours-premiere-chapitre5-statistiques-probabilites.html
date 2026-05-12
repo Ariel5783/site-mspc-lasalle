@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistiques & Probabilités – Première MSPC – La Salle Saint-Nicolas</title>
+  <style>
+    :root {
+      --bleu-lsn:   #1A3A5C;
+      --bleu-clair: #2E75B6;
+      --bleu-bg:    #EAF2FB;
+      --vert:       #1E6B3C;
+      --vert-bg:    #E6F4EC;
+      --orange:     #C05200;
+      --orange-bg:  #FFF3E0;
+      --violet:     #5B2D8E;
+      --violet-bg:  #F0EAF8;
+      --gris-clair: #F5F5F5;
+      --gris-bord:  #CCC;
+      --texte:      #1A1A1A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; line-height: 1.65; color: var(--texte); background: #fff; }
+
+    header {
+      background: var(--bleu-lsn);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    header img { height: 56px; }
+    header .header-text h1 { font-size: 1.3rem; font-weight: 700; }
+    header .header-text p  { font-size: .85rem; opacity: .85; margin-top: 2px; }
+
+    .bandeau-chapitre {
+      background: linear-gradient(135deg, var(--bleu-clair), var(--bleu-lsn));
+      color: #fff;
+      text-align: center;
+      padding: 28px 24px;
+    }
+    .bandeau-chapitre .tag {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 3px 14px;
+      font-size: .8rem;
+      margin-bottom: 10px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .bandeau-chapitre h2 { font-size: 1.6rem; font-weight: 700; }
+    .bandeau-chapitre p  { font-size: .95rem; opacity: .9; margin-top: 6px; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 32px 24px 60px; }
+
+    section { margin-bottom: 36px; }
+    section h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--bleu-lsn);
+      border-left: 4px solid var(--bleu-clair);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+
+    .box { border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+    .box-blue   { background: var(--bleu-bg);   border-left: 4px solid var(--bleu-clair); }
+    .box-green  { background: var(--vert-bg);    border-left: 4px solid var(--vert); }
+    .box-orange { background: var(--orange-bg);  border-left: 4px solid var(--orange); }
+    .box-violet { background: var(--violet-bg);  border-left: 4px solid var(--violet); }
+    .box-grey   { background: var(--gris-clair); border-left: 4px solid var(--gris-bord); }
+    .box-title { font-weight: 700; text-transform: uppercase; font-size: .78rem; letter-spacing: .6px; margin-bottom: 8px; }
+    .box-blue   .box-title { color: var(--bleu-clair); }
+    .box-green  .box-title { color: var(--vert); }
+    .box-orange .box-title { color: var(--orange); }
+    .box-violet .box-title { color: var(--violet); }
+
+    .etiquette { display: inline-block; border-radius: 4px; padding: 2px 10px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+    .etiquette-question { background: #FFF9C4; color: #7B6000; border: 1px solid #F9D923; }
+    .etiquette-observe  { background: #E3F2FD; color: #0D47A1; border: 1px solid #90CAF9; }
+    .etiquette-comprend { background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+    .etiquette-applique { background: #FBE9E7; color: #BF360C; border: 1px solid #FFAB91; }
+    .etiquette-synthese { background: #EDE7F6; color: #4527A0; border: 1px solid #B39DDB; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th { background: var(--bleu-lsn); color: #fff; padding: 9px 12px; text-align: center; font-weight: 600; }
+    td { padding: 8px 12px; border: 1px solid #D0D8E4; text-align: center; }
+    tr:nth-child(even) td { background: var(--bleu-bg); }
+    tr.total td { background: #D5E8F0; font-weight: 700; }
+
+    .formule {
+      background: var(--bleu-lsn);
+      color: #fff;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      text-align: center;
+      margin: 16px 0;
+      font-family: 'Courier New', monospace;
+    }
+    .formule em { font-style: normal; color: #FFD700; }
+
+    .formule-violet {
+      background: var(--violet);
+      color: #fff;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      text-align: center;
+      margin: 16px 0;
+      font-family: 'Courier New', monospace;
+    }
+    .formule-violet em { font-style: normal; color: #FFD700; }
+
+    .exemple { border: 2px solid var(--bleu-clair); border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+    .exemple .ex-titre { font-weight: 700; color: var(--bleu-clair); margin-bottom: 10px; font-size: .9rem; text-transform: uppercase; }
+
+    .definition { border: 2px solid var(--vert); border-radius: 8px; padding: 14px 20px; margin: 14px 0; background: var(--vert-bg); }
+    .definition .def-titre { font-weight: 700; color: var(--vert); margin-bottom: 8px; font-size: .85rem; text-transform: uppercase; }
+
+    .pastille { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--bleu-clair); color: #fff; border-radius: 50%; font-size: .8rem; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+    .pastille-violet { background: var(--violet); }
+    .item-numerote { display: flex; align-items: flex-start; margin-bottom: 8px; }
+
+    .a-retenir { background: #FFF8E1; border: 2px solid #F9A825; border-radius: 8px; padding: 16px 20px; margin: 18px 0; }
+    .a-retenir .ar-titre { font-weight: 700; color: #E65100; font-size: .88rem; text-transform: uppercase; margin-bottom: 10px; }
+
+    /* ── Fil d'Ariane ───────────────────────────────────────────── */
+    .breadcrumb {
+      background: #fff;
+      padding: 0.55rem 32px;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-wrap: wrap;
+      font-size: .88rem;
+    }
+    .breadcrumb a { color: #0066cc; text-decoration: none; font-weight: 500; transition: color .2s; }
+    .breadcrumb a:hover { color: #ff6b35; text-decoration: underline; }
+    .breadcrumb .sep { color: #9CA3AF; }
+    .breadcrumb .current-page { color: #1f2937; font-weight: 600; }
+
+    footer { background: var(--bleu-lsn); color: rgba(255,255,255,.75); text-align: center; font-size: .78rem; padding: 14px; margin-top: 40px; }
+    footer a { color: rgba(255,255,255,.85); }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; text-align: center; padding: 16px; }
+      main { padding: 20px 14px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════ FIL D'ARIANE -->
+<nav class="breadcrumb">
+  <a href="index.html">🏠 Accueil</a>
+  <span class="sep">›</span>
+  <a href="premiere-maths.html">Première MSPC — Maths &amp; MSPC</a>
+  <span class="sep">›</span>
+  <span class="current-page">Chapitre 5 — Statistiques &amp; Probabilités</span>
+</nav>
+
+<header>
+  <img src="logolassalestnicolas.png" alt="La Salle Saint-Nicolas" />
+  <div class="header-text">
+    <h1>Co-Intervention Maths &amp; MSPC — Première MSPC</h1>
+    <p>La Salle Saint-Nicolas — Issy-les-Moulineaux — Année scolaire 2025-2026</p>
+  </div>
+</header>
+
+<div class="bandeau-chapitre">
+  <div class="tag">Chapitre 5 — Mai</div>
+  <h2>Statistiques et probabilités appliquées</h2>
+  <p>Analyser des pannes récurrentes — Identifier les risques — Orienter la maintenance corrective</p>
+</div>
+
+<main>
+
+  <!-- ── JE ME QUESTIONNE ─────────────────────────────────────── -->
+  <section>
+    <span class="etiquette etiquette-question">🤔 Je me questionne</span>
+    <h3>Mise en situation industrielle</h3>
+
+    <div class="box box-orange">
+      <div class="box-title">⚙️ Contexte professionnel — Atelier MétalProd</div>
+      <p>
+        Vous êtes technicien(ne) de maintenance en Première MSPC à l'atelier
+        <strong>MétalProd</strong>. Après plusieurs mois de fonctionnement, le responsable
+        technique vous confie le registre des interventions correctives des six derniers mois.
+        Il souhaite savoir :
+      </p>
+      <ul style="margin-top:10px; padding-left:20px; line-height:1.9;">
+        <li>Quelle est la <strong>durée moyenne</strong> d'immobilisation par intervention ?</li>
+        <li>Y a-t-il des durées <strong>atypiques</strong> qui tirent la moyenne vers le haut ?</li>
+        <li>Peut-on <strong>prévoir</strong> la probabilité qu'une panne survienne sur un équipement donné ?</li>
+      </ul>
+    </div>
+
+    <div class="box box-blue">
+      <div class="box-title">💬 Questions préliminaires</div>
+      <ul style="padding-left:20px; line-height:1.9;">
+        <li>Qu'est-ce qu'une « valeur moyenne » ? Est-ce toujours représentatif de la réalité ?</li>
+        <li>Deux ateliers ont la même durée moyenne d'arrêt. Cela signifie-t-il qu'ils fonctionnent
+        de la même façon ? Justifiez.</li>
+        <li>Peut-on mathématiquement « prédire » une panne future à partir de données passées ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── J'OBSERVE ────────────────────────────────────────────── -->
+  <section>
+    <span class="etiquette etiquette-observe">👁️ J'observe</span>
+    <h3>Les données du registre de maintenance</h3>
+
+    <p style="margin-bottom:12px;">
+      Le registre recense <strong>30 interventions correctives</strong> sur la ligne CNC
+      au cours des six derniers mois. Les durées d'immobilisation (en minutes) ont été
+      relevées pour chaque intervention.
+    </p>
+
+    <h4 style="color:var(--bleu-lsn); margin-bottom:8px; font-size:.95rem;">
+      Tableau 1 — Durées d'immobilisation par type de panne (en minutes)
+    </h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Type de panne</th>
+            <th>Nombre d'interventions</th>
+            <th>Durées relevées (min)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Usure d'outil</td><td>12</td><td>15 · 20 · 18 · 25 · 22 · 15 · 30 · 20 · 18 · 25 · 20 · 22</td></tr>
+          <tr><td>Défaut capteur</td><td>8</td><td>45 · 60 · 50 · 55 · 48 · 65 · 52 · 58</td></tr>
+          <tr><td>Bourrage matière</td><td>6</td><td>10 · 12 · 8 · 15 · 10 · 12</td></tr>
+          <tr><td>Défaut alimentation</td><td>4</td><td>90 · 120 · 85 · 105</td></tr>
+          <tr class="total"><td>Total</td><td>30</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 style="color:var(--bleu-lsn); margin-bottom:8px; margin-top:20px; font-size:.95rem;">
+      Tableau 2 — Répartition des pannes par équipement (6 mois)
+    </h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Équipement</th>
+            <th>Nombre de pannes</th>
+            <th>Fréquence observée</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Fraiseuse CNC A</td><td>12</td><td>—</td></tr>
+          <tr><td>Tour CNC B</td><td>9</td><td>—</td></tr>
+          <tr><td>Perceuse C</td><td>6</td><td>—</td></tr>
+          <tr><td>Convoyeur D</td><td>3</td><td>—</td></tr>
+          <tr class="total"><td>Total</td><td>30</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-blue" style="margin-top:16px;">
+      <div class="box-title">📌 Ce que vous observez</div>
+      <ul style="padding-left:20px; line-height:1.9;">
+        <li>Quel type de panne entraîne les durées d'arrêt les plus longues en valeur individuelle ?</li>
+        <li>Quel équipement tombe le plus souvent en panne ?</li>
+        <li>Ces deux constats suffisent-ils pour planifier la maintenance ? Pourquoi ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── JE COMPRENDS ──────────────────────────────────────────── -->
+  <section>
+    <span class="etiquette etiquette-comprend">📖 Je comprends</span>
+    <h3>Cours — Statistiques descriptives et probabilités</h3>
+
+    <!-- PARTIE A : Indicateurs de position -->
+    <div class="box box-blue">
+      <div class="box-title">📐 Partie A — Indicateurs de position</div>
+    </div>
+
+    <div class="definition">
+      <div class="def-titre">La moyenne (x̄)</div>
+      <p>La moyenne est la valeur que chaque individu aurait si la totalité était répartie équitablement.</p>
+    </div>
+    <div class="formule">
+      <em>x̄</em> = (somme de toutes les valeurs) ÷ (nombre de valeurs) = Σxi ÷ n
+    </div>
+    <div class="exemple">
+      <div class="ex-titre">📋 Exemple — Usure d'outil (12 interventions)</div>
+      <p>Somme : 15+20+18+25+22+15+30+20+18+25+20+22 = <strong>250 min</strong></p>
+      <p style="margin-top:6px;">x̄ = 250 ÷ 12 ≈ <strong>20,8 min</strong></p>
+      <p style="margin-top:6px; color:var(--vert); font-weight:600;">
+        ✔ En moyenne, une intervention pour usure d'outil immobilise la machine environ 21 minutes.
+      </p>
+    </div>
+
+    <div class="definition" style="margin-top:16px;">
+      <div class="def-titre">La médiane (Me)</div>
+      <p>La médiane est la valeur qui <strong>partage la série ordonnée en deux moitiés égales</strong> :
+      la moitié des valeurs lui est inférieure ou égale, l'autre moitié lui est supérieure ou égale.</p>
+    </div>
+    <div class="box box-blue">
+      <div class="box-title">📏 Méthode de calcul de la médiane</div>
+      <div class="item-numerote">
+        <span class="pastille">1</span>
+        <p>Classer les valeurs par ordre <strong>croissant</strong>.</p>
+      </div>
+      <div class="item-numerote">
+        <span class="pastille">2</span>
+        <p>Si n est <strong>impair</strong> : la médiane est la valeur centrale (rang (n+1)/2).</p>
+      </div>
+      <div class="item-numerote">
+        <span class="pastille">3</span>
+        <p>Si n est <strong>pair</strong> : la médiane est la moyenne des deux valeurs centrales (rangs n/2 et n/2+1).</p>
+      </div>
+    </div>
+    <div class="exemple">
+      <div class="ex-titre">📋 Exemple — Usure d'outil, n = 12 (pair)</div>
+      <p>Valeurs ordonnées : 15 · 15 · 18 · 18 · 20 · <strong>20 · 20</strong> · 22 · 22 · 25 · 25 · 30</p>
+      <p style="margin-top:8px;">
+        Valeurs centrales : rangs 6 et 7 → 20 et 20<br />
+        Me = (20 + 20) ÷ 2 = <strong>20 min</strong>
+      </p>
+    </div>
+
+    <div class="definition" style="margin-top:16px;">
+      <div class="def-titre">L'étendue (e)</div>
+      <p>L'étendue mesure la <strong>dispersion</strong> de la série : c'est la différence entre la valeur maximale et la valeur minimale.</p>
+    </div>
+    <div class="formule">
+      <em>e</em> = valeur maximale − valeur minimale
+    </div>
+    <div class="exemple">
+      <div class="ex-titre">📋 Exemple — Usure d'outil</div>
+      <p>Max = 30 min &nbsp;|&nbsp; Min = 15 min &nbsp;→&nbsp; e = 30 − 15 = <strong>15 min</strong></p>
+    </div>
+
+    <div class="box box-orange" style="margin-top:16px;">
+      <div class="box-title">⚠️ Moyenne vs Médiane — Quand préférer l'une à l'autre ?</div>
+      <p>
+        La moyenne est <strong>sensible aux valeurs extrêmes</strong> (valeurs aberrantes).
+        Une seule panne très longue peut « tirer » la moyenne vers le haut et donner une image
+        trompeuse de la durée habituelle d'intervention.
+      </p>
+      <p style="margin-top:8px;">
+        La médiane est plus <strong>robuste</strong> : elle reste représentative même si quelques
+        durées sont anormalement élevées (ex. : panne sur défaut alimentation à 120 min).
+      </p>
+      <p style="margin-top:8px; font-weight:600; color:var(--orange);">
+        👉 En maintenance, on compare toujours moyenne et médiane pour détecter les interventions atypiques.
+      </p>
+    </div>
+
+    <!-- PARTIE B : Probabilités -->
+    <div class="box box-violet" style="margin-top:24px;">
+      <div class="box-title">🎲 Partie B — Initiation aux probabilités</div>
+    </div>
+
+    <div class="definition" style="border-color: var(--violet); background: var(--violet-bg);">
+      <div class="def-titre" style="color:var(--violet);">Probabilité et fréquence observée</div>
+      <p>
+        En maintenance, on ne peut pas prédire <em>quand</em> une panne va survenir,
+        mais on peut estimer la <strong>probabilité qu'elle survienne</strong>
+        en s'appuyant sur les données historiques.
+      </p>
+      <p style="margin-top:8px;">
+        La <strong>fréquence observée</strong> d'un événement passé sert d'estimation
+        de sa probabilité future lorsque le nombre d'observations est suffisant.
+      </p>
+    </div>
+
+    <div class="formule-violet">
+      P(événement) ≈ <em>nombre de fois où l'événement s'est produit</em> ÷ <em>nombre total d'observations</em>
+    </div>
+
+    <div class="exemple" style="border-color: var(--violet);">
+      <div class="ex-titre" style="color:var(--violet);">📋 Exemple — Fraiseuse CNC A</div>
+      <p>Sur 30 pannes recensées, 12 concernent la Fraiseuse CNC A.</p>
+      <p style="margin-top:8px;">
+        P(panne sur Fraiseuse A) = 12 ÷ 30 = <strong>0,40</strong> soit <strong>40 %</strong>
+      </p>
+      <p style="margin-top:8px; color:var(--violet); font-weight:600;">
+        ✔ Si la tendance se maintient, 4 pannes sur 10 concerneront la Fraiseuse A.
+        Cet équipement est prioritaire pour la maintenance préventive.
+      </p>
+    </div>
+
+    <div class="box box-violet">
+      <div class="box-title">📌 Lien avec la maintenance préventive</div>
+      <p>
+        Ces probabilités permettent de <strong>planifier les ressources</strong> :
+        si la fraiseuse A tombe en panne avec une probabilité de 40 %, il est pertinent
+        d'avoir en stock les pièces d'usure correspondantes et de prévoir des plages
+        d'intervention préventive régulières pour cet équipement.
+      </p>
+    </div>
+
+    <!-- À retenir -->
+    <div class="a-retenir" style="margin-top:20px;">
+      <div class="ar-titre">⭐ À retenir — Les indicateurs clés</div>
+      <div class="item-numerote">
+        <span class="pastille">1</span>
+        <p><strong>Moyenne x̄ = Σxi ÷ n</strong> — valeur de référence, sensible aux extrêmes.</p>
+      </div>
+      <div class="item-numerote">
+        <span class="pastille">2</span>
+        <p><strong>Médiane Me</strong> — valeur centrale de la série ordonnée, robuste aux valeurs extrêmes.</p>
+      </div>
+      <div class="item-numerote">
+        <span class="pastille">3</span>
+        <p><strong>Étendue e = max − min</strong> — mesure la dispersion, révèle les interventions atypiques.</p>
+      </div>
+      <div class="item-numerote">
+        <span class="pastille pastille-violet">4</span>
+        <p><strong>Probabilité P ≈ fréquence observée</strong> — outil d'aide à la décision en maintenance préventive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── J'APPLIQUE ────────────────────────────────────────────── -->
+  <section>
+    <span class="etiquette etiquette-applique">✏️ J'applique</span>
+    <h3>Activités — À compléter</h3>
+
+    <div class="box box-grey">
+      <div class="box-title">📝 Activité 1 — Indicateurs pour les défauts capteurs</div>
+      <p>
+        Pour les 8 interventions sur <strong>défaut capteur</strong> (durées : 45 · 60 · 50 · 55 · 48 · 65 · 52 · 58 min) :
+      </p>
+      <ul style="padding-left:20px; margin-top:8px; line-height:1.9;">
+        <li>Calculez la <strong>moyenne</strong>. Détaillez votre calcul.</li>
+        <li>Classez les valeurs par ordre croissant, puis calculez la <strong>médiane</strong>.</li>
+        <li>Calculez l'<strong>étendue</strong>. Que révèle-t-elle ?</li>
+      </ul>
+    </div>
+
+    <div class="box box-grey" style="margin-top:16px;">
+      <div class="box-title">📝 Activité 2 — Durées globales et comparaison</div>
+      <p>
+        En utilisant <em>toutes les 30 durées</em> du Tableau 1 :
+      </p>
+      <ul style="padding-left:20px; margin-top:8px; line-height:1.9;">
+        <li>Calculez la <strong>durée totale d'immobilisation</strong> sur 6 mois (somme de toutes les durées).</li>
+        <li>Calculez la <strong>durée moyenne par intervention</strong> toutes pannes confondues.</li>
+        <li>Comparez la moyenne globale avec la moyenne des seules <em>usures d'outil</em> (20,8 min) :
+        que peut-on conclure sur l'impact des défauts d'alimentation ?</li>
+      </ul>
+    </div>
+
+    <div class="box box-grey" style="margin-top:16px;">
+      <div class="box-title">📝 Activité 3 — Probabilités et aide à la décision</div>
+      <p>À partir du Tableau 2 (répartition par équipement) :</p>
+      <ul style="padding-left:20px; margin-top:8px; line-height:1.9;">
+        <li>Complétez les fréquences observées du Tableau 2 (colonne vide).</li>
+        <li>Estimez la probabilité qu'une prochaine panne concerne le <strong>Tour CNC B</strong>.</li>
+        <li>Lors du prochain mois, on prévoit <strong>5 pannes</strong> sur la ligne.
+        Combien peut-on estimer qu'il y en aura sur la Fraiseuse CNC A ?
+        Sur la Perceuse C ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── SYNTHÈSE ──────────────────────────────────────────────── -->
+  <section>
+    <span class="etiquette etiquette-synthese">🔵 Synthèse</span>
+    <h3>Bilan — Ce que je dois savoir faire</h3>
+
+    <div class="box box-blue">
+      <div class="box-title">📌 Compétences mobilisées</div>
+      <div class="item-numerote"><span class="pastille">1</span><p>Calculer la <strong>moyenne</strong> d'une série statistique.</p></div>
+      <div class="item-numerote"><span class="pastille">2</span><p>Déterminer la <strong>médiane</strong> d'une série ordonnée.</p></div>
+      <div class="item-numerote"><span class="pastille">3</span><p>Calculer et interpréter l'<strong>étendue</strong>.</p></div>
+      <div class="item-numerote"><span class="pastille">4</span><p>Distinguer l'apport de la moyenne et de la médiane pour l'analyse d'une série avec valeurs extrêmes.</p></div>
+      <div class="item-numerote"><span class="pastille pastille-violet">5</span><p>Estimer une <strong>probabilité</strong> à partir des fréquences observées et l'interpréter en contexte de maintenance.</p></div>
+    </div>
+
+    <div class="a-retenir" style="margin-top:16px;">
+      <div class="ar-titre">💡 L'essentiel à mémoriser</div>
+      <p style="margin-bottom:8px;">
+        <strong>x̄ = Σxi ÷ n</strong> &nbsp;|&nbsp;
+        <strong>Me = valeur centrale de la série ordonnée</strong> &nbsp;|&nbsp;
+        <strong>e = max − min</strong>
+      </p>
+      <p><strong>P(événement) ≈ fréquence observée</strong> : plus on dispose de données historiques, plus l'estimation est fiable.</p>
+      <p style="margin-top:10px;">
+        Ces outils permettent de <strong>hiérarchiser les équipements à risque</strong>,
+        d'optimiser les stocks de pièces détachées et de planifier la maintenance préventive
+        pour réduire les immobilisations non planifiées.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Eric MORMIN — Tous droits réservés — Édité par EKM Conseils (www.ekmconseils.eu)</p>
+  <p style="margin-top:4px; opacity:.7;">La Salle Saint-Nicolas — Issy-les-Moulineaux — Co-Intervention Maths &amp; MSPC — Première</p>
+</footer>
+
+</body>
+</html>

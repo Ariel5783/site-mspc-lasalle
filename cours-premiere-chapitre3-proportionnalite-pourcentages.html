@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 3 - Proportionnalité et pourcentages appliqués | Première MSPC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .info-bar {
+            background: #3498db;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .info-item span {
+            margin-left: 8px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .subsection-title {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #3498db;
+        }
+
+        .objectif-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .objectif-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .objectif-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .objectif-box li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .objectif-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .pedagogy-box {
+            background: #f8f9fa;
+            border-left: 5px solid #e74c3c;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .pedagogy-box h4 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .question-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .question-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .observe-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .observe-box h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .comprehension-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .comprehension-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .application-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .application-box h4 {
+            color: #721c24;
+            margin-bottom: 10px;
+        }
+
+        .tableau {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tableau th {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .tableau td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tableau tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .tableau tr:hover {
+            background: #e9ecef;
+        }
+
+        .example-box {
+            background: #e7f3ff;
+            border: 2px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .example-box h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .formula {
+            background: #fff;
+            border: 2px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .tip-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .context-pro {
+            background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .context-pro h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .btn-container, .info-bar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+            }
+
+            .info-bar {
+                flex-direction: column;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Chapitre 3 - Proportionnalité et pourcentages appliqués</h1>
+            <p>Co-intervention Maths / MSPC - Première</p>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <span>📅</span>
+                <span>Janvier</span>
+            </div>
+            <div class="info-item">
+                <span>⏱️</span>
+                <span>Durée: 6-8 séances</span>
+            </div>
+            <div class="info-item">
+                <span>🎯</span>
+                <span>Niveau: Première MSPC</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="objectif-box">
+                <h3>🎯 Objectifs du chapitre</h3>
+                <ul>
+                    <li>Maîtriser les règles de proportionnalité directe et inverse</li>
+                    <li>Calculer des pourcentages et des taux d'évolution</li>
+                    <li>Analyser le rendement et les pertes d'une machine</li>
+                    <li>Calculer le taux de disponibilité d'un équipement</li>
+                    <li>Interpréter des statistiques simples de maintenance</li>
+                </ul>
+            </div>
+
+            <div class="context-pro">
+                <h3>🔧 Contexte professionnel</h3>
+                <p><strong>Situation de maintenance:</strong> Vous devez analyser les performances d'une machine-outil sur un mois de production. Le service maintenance vous demande de calculer le taux de disponibilité, d'identifier les principales causes de panne et de quantifier les pertes de production.</p>
+            </div>
+
+            <!-- SECTION 1: JE ME QUESTIONNE -->
+            <div class="section">
+                <h2 class="section-title">1️⃣ Je me questionne</h2>
+                
+                <div class="question-box">
+                    <h4>❓ Questions de départ</h4>
+                    <p><strong>Question 1:</strong> Comment évaluer l'efficacité d'une machine de production?</p>
+                    <p><strong>Question 2:</strong> Qu'est-ce qu'un bon taux de disponibilité pour une machine industrielle?</p>
+                    <p><strong>Question 3:</strong> Comment quantifier l'impact des pannes sur la production?</p>
+                    <p><strong>Question 4:</strong> Quels indicateurs utilise-t-on en maintenance préventive?</p>
+                </div>
+
+                <div class="pedagogy-box">
+                    <h4>💡 Réflexion guidée</h4>
+                    <p>Dans votre atelier, avez-vous déjà observé une machine arrêtée? Combien de temps est-elle restée en panne? Comment cet arrêt a-t-il impacté la production? Prenez 5 minutes pour réfléchir à ces situations.</p>
+                </div>
+            </div>
+
+            <!-- SECTION 2: J'OBSERVE -->
+            <div class="section">
+                <h2 class="section-title">2️⃣ J'observe</h2>
+
+                <div class="observe-box">
+                    <h4>🔍 Observation de données réelles</h4>
+                    <p>Voici les données de fonctionnement d'une machine-outil sur le mois de janvier (31 jours, 24h/jour):</p>
+                    
+                    <table class="tableau">
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Valeur</th>
+                        </tr>
+                        <tr>
+                            <td>Temps total du mois</td>
+                            <td>744 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps de production</td>
+                            <td>680 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps d'arrêt pour maintenance préventive</td>
+                            <td>24 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps d'arrêt pour pannes</td>
+                            <td>40 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Production théorique</td>
+                            <td>1 000 pièces/heure</td>
+                        </tr>
+                        <tr>
+                            <td>Production réelle</td>
+                            <td>650 000 pièces</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="question-box">
+                    <h4>❓ Questions d'observation</h4>
+                    <ol>
+                        <li>Quelle proportion du temps la machine a-t-elle produit?</li>
+                        <li>Quelle est la part des pannes dans les arrêts totaux?</li>
+                        <li>La production réelle correspond-elle à la production théorique?</li>
+                        <li>Comment quantifier ces écarts en pourcentages?</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- SECTION 3: JE COMPRENDS -->
+            <div class="section">
+                <h2 class="section-title">3️⃣ Je comprends</h2>
+
+                <h3 class="subsection-title">A. La proportionnalité directe</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Définition et propriétés</h4>
+                    <p><strong>Deux grandeurs sont proportionnelles</strong> si le quotient de leurs valeurs est constant.</p>
+                    <p>On dit que y est proportionnel à x si: <strong>y = k × x</strong></p>
+                    <p>où k est le <strong>coefficient de proportionnalité</strong></p>
+                    
+                    <div class="example-box">
+                        <h4>📖 Exemple industriel</h4>
+                        <p>Une machine produit 50 pièces en 1 heure.</p>
+                        <table class="tableau">
+                            <tr>
+                                <th>Temps (h)</th>
+                                <td>1</td>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>5</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <th>Pièces produites</th>
+                                <td>50</td>
+                                <td>100</td>
+                                <td>150</td>
+                                <td>250</td>
+                                <td>400</td>
+                            </tr>
+                        </table>
+                        <p>Coefficient de proportionnalité: k = 50 pièces/heure</p>
+                        <div class="formula">Nombre de pièces = 50 × Temps (en heures)</div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <h4>✅ Méthode de la règle de trois</h4>
+                    <p>Pour résoudre un problème de proportionnalité:</p>
+                    <ol>
+                        <li>Identifier les deux grandeurs proportionnelles</li>
+                        <li>Poser le tableau de proportionnalité</li>
+                        <li>Utiliser le produit en croix: a/b = c/x → x = (b × c) / a</li>
+                    </ol>
+                    
+                    <div class="example-box">
+                        <h4>📖 Exemple</h4>
+                        <p>Si 3 heures de maintenance coûtent 450 €, combien coûtent 7 heures?</p>
+                        <table class="tableau">
+                            <tr>
+                                <th>Temps (h)</th>
+                                <td>3</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <th>Coût (€)</th>
+                                <td>450</td>
+                                <td>x</td>
+                            </tr>
+                        </table>
+                        <div class="formula">
+                            x = (7 × 450) / 3 = 3 150 / 3 = 1 050 €
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">B. La proportionnalité inverse</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Définition</h4>
+                    <p>Deux grandeurs sont <strong>inversement proportionnelles</strong> si leur produit est constant.</p>
+                    <div class="formula">x × y = k (constante)</div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Exemple industriel</h4>
+                        <p>Un stock de 240 pièces doit être réparti équitablement.</p>
+                        <table class="tableau">
+                            <tr>
+                                <th>Nombre de techniciens</th>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>6</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <th>Pièces par technicien</th>
+                                <td>120</td>
+                                <td>80</td>
+                                <td>60</td>
+                                <td>40</td>
+                                <td>30</td>
+                            </tr>
+                        </table>
+                        <p>Le produit est constant: 2 × 120 = 3 × 80 = 4 × 60 = 240</p>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">C. Les pourcentages</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Calculs de base</h4>
+                    
+                    <p><strong>1. Calculer un pourcentage d'une quantité:</strong></p>
+                    <div class="formula">Résultat = Quantité × (Pourcentage / 100)</div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Exemple 1</h4>
+                        <p>Calculer 15% de 800 pièces:</p>
+                        <div class="formula">
+                            15% de 800 = 800 × (15/100) = 800 × 0,15 = 120 pièces
+                        </div>
+                    </div>
+
+                    <p><strong>2. Calculer un pourcentage à partir de deux valeurs:</strong></p>
+                    <div class="formula">Pourcentage = (Partie / Total) × 100</div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Exemple 2</h4>
+                        <p>Sur 680 heures de production, 40 heures sont des arrêts pour pannes. Quel pourcentage?</p>
+                        <div class="formula">
+                            Pourcentage = (40 / 680) × 100 ≈ 5,88%
+                        </div>
+                    </div>
+
+                    <p><strong>3. Calculer un taux d'évolution:</strong></p>
+                    <div class="formula">Taux d'évolution (%) = [(Valeur finale - Valeur initiale) / Valeur initiale] × 100</div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Exemple 3</h4>
+                        <p>La production est passée de 12 000 à 13 500 pièces. Quelle est l'évolution?</p>
+                        <div class="formula">
+                            Taux = [(13 500 - 12 000) / 12 000] × 100<br>
+                            = (1 500 / 12 000) × 100<br>
+                            = 0,125 × 100 = 12,5%
+                        </div>
+                        <p>La production a <strong>augmenté de 12,5%</strong></p>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">D. Indicateurs de maintenance</h3>
+
+                <div class="comprehension-box">
+                    <h4>📚 Le taux de disponibilité</h4>
+                    <p>C'est l'indicateur principal de performance d'une machine.</p>
+                    <div class="formula">
+                        Taux de disponibilité (%) = (Temps de fonctionnement / Temps total requis) × 100
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Calcul du taux de disponibilité</h4>
+                        <p><strong>Données:</strong></p>
+                        <ul>
+                            <li>Temps total du mois: 744 heures</li>
+                            <li>Temps de production: 680 heures</li>
+                            <li>Temps d'arrêt: 64 heures (dont 40h de pannes et 24h de maintenance préventive)</li>
+                        </ul>
+                        
+                        <p><strong>Méthode 1: Avec le temps de fonctionnement</strong></p>
+                        <div class="formula">
+                            Disponibilité = (680 / 744) × 100 ≈ 91,4%
+                        </div>
+
+                        <p><strong>Méthode 2: Avec les arrêts</strong></p>
+                        <div class="formula">
+                            Disponibilité = [(744 - 64) / 744] × 100 = (680 / 744) × 100 ≈ 91,4%
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comprehension-box">
+                    <h4>📚 Le rendement</h4>
+                    <p>Le rendement compare la production réelle à la production théorique.</p>
+                    <div class="formula">
+                        Rendement (%) = (Production réelle / Production théorique) × 100
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Calcul du rendement</h4>
+                        <p><strong>Données:</strong></p>
+                        <ul>
+                            <li>Production théorique: 1 000 pièces/heure</li>
+                            <li>Temps de production: 680 heures</li>
+                            <li>Production théorique totale: 680 × 1 000 = 680 000 pièces</li>
+                            <li>Production réelle: 650 000 pièces</li>
+                        </ul>
+                        
+                        <div class="formula">
+                            Rendement = (650 000 / 680 000) × 100 ≈ 95,6%
+                        </div>
+                        
+                        <p><strong>Interprétation:</strong> La machine produit à 95,6% de sa capacité théorique, soit une perte de 4,4%.</p>
+                    </div>
+                </div>
+
+                <div class="comprehension-box">
+                    <h4>📚 Le TRS (Taux de Rendement Synthétique)</h4>
+                    <p>Le TRS combine disponibilité, performance et qualité.</p>
+                    <div class="formula">
+                        TRS = Disponibilité × Rendement × Qualité
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>📖 Calcul du TRS</h4>
+                        <p><strong>Données:</strong></p>
+                        <ul>
+                            <li>Disponibilité: 91,4%</li>
+                            <li>Rendement: 95,6%</li>
+                            <li>Qualité (pièces conformes): 98%</li>
+                        </ul>
+                        
+                        <div class="formula">
+                            TRS = 0,914 × 0,956 × 0,98 ≈ 0,856 = 85,6%
+                        </div>
+                        
+                        <p><strong>Interprétation:</strong> Un TRS de 85,6% est considéré comme bon en industrie (objectif: > 85%).</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Erreurs fréquentes</h4>
+                    <ul>
+                        <li>Confondre disponibilité et rendement</li>
+                        <li>Oublier de convertir les pourcentages en décimales pour les multiplications</li>
+                        <li>Ne pas tenir compte du temps total requis (weekends, jours fériés)</li>
+                        <li>Comparer des périodes de durées différentes sans normaliser</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 4: J'APPLIQUE -->
+            <div class="section">
+                <h2 class="section-title">4️⃣ J'applique</h2>
+
+                <div class="application-box">
+                    <h4>🔧 Situation professionnelle complète</h4>
+                    <p><strong>Contexte:</strong> Vous analysez les performances d'une fraiseuse CNC sur le mois de février (28 jours).</p>
+                    
+                    <h4>Données fournies:</h4>
+                    <table class="tableau">
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Valeur</th>
+                        </tr>
+                        <tr>
+                            <td>Temps calendaire total</td>
+                            <td>672 heures (28 jours × 24h)</td>
+                        </tr>
+                        <tr>
+                            <td>Temps d'ouverture (hors weekends)</td>
+                            <td>480 heures (20 jours × 24h)</td>
+                        </tr>
+                        <tr>
+                            <td>Temps de maintenance préventive</td>
+                            <td>16 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps d'arrêt pour pannes</td>
+                            <td>28 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Temps de production effectif</td>
+                            <td>436 heures</td>
+                        </tr>
+                        <tr>
+                            <td>Capacité de production</td>
+                            <td>150 pièces/heure</td>
+                        </tr>
+                        <tr>
+                            <td>Production réelle totale</td>
+                            <td>62 000 pièces</td>
+                        </tr>
+                        <tr>
+                            <td>Pièces non conformes (rebuts)</td>
+                            <td>1 240 pièces</td>
+                        </tr>
+                    </table>
+
+                    <h4>Travail à réaliser:</h4>
+                    <ol>
+                        <li>Calculer le taux de disponibilité de la machine</li>
+                        <li>Calculer le rendement de production</li>
+                        <li>Calculer le taux de qualité (pièces conformes)</li>
+                        <li>Calculer le TRS (Taux de Rendement Synthétique)</li>
+                        <li>Calculer la part des pannes dans les arrêts totaux (en %)</li>
+                        <li>Estimer le nombre de pièces perdues à cause des pannes</li>
+                        <li>Rédiger une conclusion professionnelle avec recommandations</li>
+                    </ol>
+                </div>
+
+                <div class="tip-box">
+                    <h4>💡 Conseils pour la résolution</h4>
+                    <ul>
+                        <li>Organisez vos calculs étape par étape</li>
+                        <li>Vérifiez la cohérence de vos résultats (un pourcentage doit être entre 0 et 100%)</li>
+                        <li>Utilisez des calculs intermédiaires clairs</li>
+                        <li>Comparez vos résultats aux standards industriels (TRS > 85% = bon)</li>
+                        <li>Présentez vos conclusions de manière professionnelle</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SECTION 5: SYNTHÈSE -->
+            <div class="section">
+                <h2 class="section-title">5️⃣ Synthèse professionnelle</h2>
+
+                <div class="comprehension-box">
+                    <h4>📝 Points clés à retenir</h4>
+                    <ol>
+                        <li>La proportionnalité est essentielle pour les calculs de production et de coûts</li>
+                        <li>Les pourcentages permettent de quantifier performances, écarts et évolutions</li>
+                        <li>Le taux de disponibilité mesure le temps de fonctionnement effectif</li>
+                        <li>Le rendement compare production réelle et théorique</li>
+                        <li>Le TRS est l'indicateur global de performance d'une machine</li>
+                        <li>L'analyse des statistiques guide les décisions de maintenance</li>
+                    </ol>
+                </div>
+
+                <div class="context-pro">
+                    <h3>🎯 Compétences professionnelles développées</h3>
+                    <ul>
+                        <li>✓ Analyse de performance des équipements</li>
+                        <li>✓ Calcul d'indicateurs de maintenance</li>
+                        <li>✓ Quantification des pertes et gains</li>
+                        <li>✓ Communication de résultats chiffrés</li>
+                        <li>✓ Aide à la décision basée sur des données</li>
+                    </ul>
+                </div>
+
+                <div class="comprehension-box">
+                    <h4>📊 Valeurs de référence en industrie</h4>
+                    <table class="tableau">
+                        <tr>
+                            <th>Indicateur</th>
+                            <th>Valeur faible</th>
+                            <th>Valeur correcte</th>
+                            <th>Valeur excellente</th>
+                        </tr>
+                        <tr>
+                            <td>Taux de disponibilité</td>
+                            <td>< 80%</td>
+                            <td>80-90%</td>
+                            <td>> 90%</td>
+                        </tr>
+                        <tr>
+                            <td>Rendement</td>
+                            <td>< 85%</td>
+                            <td>85-95%</td>
+                            <td>> 95%</td>
+                        </tr>
+                        <tr>
+                            <td>TRS</td>
+                            <td>< 65%</td>
+                            <td>65-85%</td>
+                            <td>> 85%</td>
+                        </tr>
+                        <tr>
+                            <td>Taux de qualité</td>
+                            <td>< 95%</td>
+                            <td>95-98%</td>
+                            <td>> 98%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a href="premiere-maths.html" class="btn btn-secondary">← Retour au sommaire</a>
+                <a href="exercices-premiere-chapitre3-proportionnalite-pourcentages.html" class="btn btn-primary">Accéder aux exercices →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>La Salle Saint-Nicolas - Issy-les-Moulineaux</strong></p>
+            <p>Co-intervention Maths / MSPC - Première</p>
+            <p>© 2025-2026 - Erick MORMIN - EKM Conseils</p>
+        </div>
+    </div>
+</body>
+</html>
